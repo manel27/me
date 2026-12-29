@@ -39,6 +39,17 @@ test('TMDB seasons use the season poster and year', async () => {
     url: 'https://www.themoviedb.org/tv/5/season/2',
   })
 })
+test('the game search leaves out packs, seasons and special editions', async () => {
+  let query = ''
+  globalThis.fetch = (async (input: any, init: any) => {
+    if (String(input).includes('oauth2/token')) return Response.json({ access_token: 'x' })
+    query = init.body
+    return Response.json([])
+  }) as typeof fetch
+  await search('game', 'Overwatch "2"')
+  assert.match(query, /^search "Overwatch  2 "; /)
+  assert.match(query, /where game_type != \(1,5,7,13,14\) & version_parent = null;/)
+})
 test('IGDB games and Comic Vine books are read', async () => {
   answer({
     'oauth2/token': { access_token: 'x' },
