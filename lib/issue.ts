@@ -1,7 +1,7 @@
 // The phone forms. Decides what to do with a new issue or a reply; scripts/issue.ts carries it out.
 import { ADD_LABELS, changes, draft, fields, UPDATE_LABELS } from './form.ts'
 import { change, type Item, name } from './item.ts'
-import type { Match } from './sources.ts'
+import { type Match, searchPage, SOURCES } from './sources.ts'
 import { type Entry, find } from './store.ts'
 
 export interface Event {
@@ -26,9 +26,19 @@ export type Result =
   | { do: 'ask'; question: string; ids: string[] }
   | { do: 'ignore' }
 
-const list = (rows: string[]) => rows.map((r, n) => `${n + 1}. ${escape(r)}`).join('\n')
+const list = (rows: string[]) => rows.map((r, n) => `${n + 1}. ${r}`).join('\n')
 /** Titles come from other sites: no links, mentions or formatting from them. */
 const escape = (s: string) => s.replace(/[\\`*_{}[\]<>#|~]/g, '\\$&').replaceAll('@', '@\u200b')
+
+/** The title opens its page at the source, to check it is the right one. */
+const row = (m: Match) => {
+  const title = /^https:\/\/[^\s<>()]+$/.test(m.url ?? '')
+    ? `[${escape(m.title)}](${m.url})`
+    : escape(m.title)
+  return m.hint ? `${title} (${escape(m.hint)})` : title
+}
+const elsewhere = (type: Item['type'], text: string) =>
+  `[Search ${SOURCES[type].name}](${searchPage(type, text)}), copy the address of the right page and reply with it.`
 
 /** Hides the ids in the bot's comment, so a reply of "2" always means what the list showed. */
 export const remember = (ids: string[]) => `<!-- choices:${JSON.stringify(ids)} -->`
@@ -42,7 +52,9 @@ export async function handle(event: Event, tools: Tools): Promise<Result> {
   if (!adding && !event.body.includes('### Which item')) return { do: 'ignore' }
 
   let chosen: string | undefined
-  if (event.reply !== undefined) {
+  // A link in a reply replaces the title in the form.
+  const pasted = adding && event.reply?.match(/https?:\/\/\S+/) ? event.reply : undefined
+  if (event.reply !== undefined && !pasted) {
     const n = event.reply.trim().match(/^#?(\d+)\.?$/)?.[1]
     if (!event.offered) return { do: 'ignore' }
     if (!n) return { do: 'ignore' } // an ordinary comment
@@ -52,7 +64,7 @@ export async function handle(event: Event, tools: Tools): Promise<Result> {
 
   if (adding) {
     const f = fields(event.body, ADD_LABELS)
-    const wanted = f['Title or link']
+    const wanted = pasted ?? f['Title or link']
     if (!wanted) throw new Error('The title is missing.')
     const d = draft(f)
     const link = chosen ? undefined : await tools.fromLink(d.type, wanted)
@@ -62,12 +74,10 @@ export async function handle(event: Event, tools: Tools): Promise<Result> {
     if (!id) {
       const matches = await tools.search(d.type, wanted)
       if (!matches.length)
-        throw new Error(
-          `Nothing found for "${escape(wanted)}". Try another spelling, or paste a link to it.`,
-        )
+        throw new Error(`Nothing found for "${escape(wanted)}". ${elsewhere(d.type, wanted)}`)
       return {
         do: 'ask',
-        question: `Which one is it? Reply with its number.\n\n${list(matches.map((m) => (m.hint ? `${m.title} (${m.hint})` : m.title)))}\n\nNot here? Edit the title above, or replace it with a link.`,
+        question: `Which one is it? Reply with its number.\n\n${list(matches.map(row))}\n\nNot here? ${elsewhere(d.type, wanted)}`,
         ids: matches.map((m) => m.id),
       }
     }
@@ -86,7 +96,7 @@ export async function handle(event: Event, tools: Tools): Promise<Result> {
     const few = found.slice(0, 15)
     return {
       do: 'ask',
-      question: `Which one? Reply with its number.\n\n${list(few.map((e) => `${name(e)} (${e.type})`))}`,
+      question: `Which one? Reply with its number.\n\n${list(few.map((e) => escape(`${name(e)} (${e.type})`)))}`,
       ids: few.map((e) => e.slug),
     }
   }

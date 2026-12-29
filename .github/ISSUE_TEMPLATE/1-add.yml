@@ -3,6 +3,9 @@ name: "Add an item"
 description: "Only works for the owner of this site."
 title: "Add: "
 body:
+  - type: markdown
+    attributes:
+      value: "**A title is enough:** the bot replies with matches to choose from.\n\nTo pick the exact one yourself, search here first, copy the page's address and come back:\n[Books](https://openlibrary.org/) · [Films](https://www.themoviedb.org/search/movie) · [TV](https://www.themoviedb.org/search/tv) · [Games](https://www.igdb.com/search) · [Comics](https://comicvine.gamespot.com/search/)"
   - type: dropdown
     id: type
     attributes:
@@ -19,7 +22,7 @@ body:
     id: title-or-link
     attributes:
       label: "Title or link"
-      description: "A link to the TMDB, IGDB, Open Library or Comic Vine page skips the question."
+      description: "For comics, add the volume number: Saga 1."
     validations:
       required: true
   - type: input
