@@ -130,6 +130,7 @@ export const ACTIONS: Record<string, Action> = {
   'Finished it': 'finish',
   'Dropped it': 'drop',
   'Started it again': 'start',
+  'Make it an ongoing game': 'ongoing',
   'Stopped playing (ongoing game)': 'retire',
 }
 export function changes(f: Record<string, string>, now = today()): Change {

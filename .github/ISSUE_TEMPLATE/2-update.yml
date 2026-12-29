@@ -19,6 +19,7 @@ body:
         - "Finished it"
         - "Dropped it"
         - "Started it again"
+        - "Make it an ongoing game"
         - "Stopped playing (ongoing game)"
     validations:
       required: true

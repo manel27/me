@@ -117,13 +117,16 @@ async function updateOne() {
   const possible = Object.keys(ACTIONS).filter((label) => {
     const action = ACTIONS[label]
     if (action === 'none') return true
+    if (action === 'ongoing')
+      return going && item.type === 'game' && !item.endless && !finishes(item).length
     if (action === 'retire') return going && item.endless
     if (action === 'drop') return going && !item.endless
     if (action === 'start') return !going
     return !item.endless
   })
   f['What happened'] = await choose('What happened?', possible)
-  if (ACTIONS[f['What happened']] !== 'none') f.When = await ask('When? (Enter for today):')
+  if (!['none', 'ongoing'].includes(ACTIONS[f['What happened']]))
+    f.When = await ask('When? (Enter for today):')
   f.Rating = await choose('Rating?', RATINGS, 'no change')
   const fav = await ask(`Favourite? (y/n, Enter to leave it ${item.favourite ? 'on' : 'off'})`)
   f.Favourite = /^y/i.test(fav) ? 'Yes' : /^n/i.test(fav) ? 'No' : ''
