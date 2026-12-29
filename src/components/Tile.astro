@@ -33,7 +33,7 @@ const started = open(entry)?.started
     )}
     {mode === 'ongoing' && <span class="when">Ongoing</span>}
     {mode !== 'progress' && mode !== 'ongoing' && <Rating rating={entry.rating} />}
-    {mode === 'recent' && <span>{formatDate(lastFinished(entry))}</span>}
+    {mode === 'recent' && lastFinished(entry) && <span>{formatDate(lastFinished(entry))}</span>}
     {mode === 'library' && <span>{statusText(entry)}</span>}
     {mode === 'library' && entry.favourite && <span class="fav">♥ Favourite</span>}
   </span>

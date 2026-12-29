@@ -154,6 +154,8 @@ export const seasonName = (item: Item) => (item.season === 0 ? 'Specials' : `Sea
 
 /** For sorting: when it last ended, '' when nobody wrote it down. */
 export const lastFinished = (item: Item) => finishes(item).at(-1)?.ended ?? ''
+/** Newest finish first; the ones without a date come last. */
+export const byFinish = (a: Item, b: Item) => lastFinished(b).localeCompare(lastFinished(a))
 
 const MONTHS =
   'January February March April May June July August September October November December'.split(' ')
