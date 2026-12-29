@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-sample
+.astro
+.cache
+/data
+test-results
+playwright-report
+.env*
+*.env
+/docs
+/design-prompts

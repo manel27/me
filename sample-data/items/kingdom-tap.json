@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "19",
+  "title": "Kingdom Tap",
+  "endless": true,
+  "runs": [
+    {
+      "started": "2024-01-09",
+      "ended": "2024-10-02",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 5,
+  "tags": [
+    "idle",
+    "phone"
+  ],
+  "review": "Nine months of tapping a castle. It was fine. The castle and I have nothing left to say."
+}

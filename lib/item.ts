@@ -1,0 +1,269 @@
+// What an entry is, and every rule about it. Used by the site, the PC script and the phone forms.
+
+export const TYPES = {
+  book: { label: 'Book', doing: 'Reading', again: 'Reread', plural: 'rereads' },
+  film: { label: 'Film', doing: 'Watching', again: 'Rewatch', plural: 'rewatches' },
+  tv: { label: 'TV', doing: 'Watching', again: 'Rewatch', plural: 'rewatches' },
+  game: { label: 'Game', doing: 'Playing', again: 'Replay', plural: 'replays' },
+  comic: { label: 'Comic', doing: 'Reading', again: 'Reread', plural: 'rereads' },
+} as const
+export type Type = keyof typeof TYPES
+
+export const LEVELS = [
+  { key: 'very-bad', label: 'Very bad', from: 1, to: 3 },
+  { key: 'bad', label: 'Bad', from: 4, to: 4 },
+  { key: 'meh', label: 'Meh', from: 5, to: 6 },
+  { key: 'good', label: 'Good', from: 7, to: 8 },
+  { key: 'very-good', label: 'Very good', from: 9, to: 9 },
+  { key: 'perfect', label: 'Perfect', from: 10, to: 10 },
+] as const
+
+export const STATUSES = {
+  progress: 'In progress',
+  finished: 'Finished',
+  dropped: 'Dropped',
+  ongoing: 'Ongoing',
+  retired: 'Retired',
+} as const
+export type Status = keyof typeof STATUSES
+
+/** One time through. No outcome means it is still going. Dates are YYYY, YYYY-MM or YYYY-MM-DD. */
+export interface Run {
+  started?: string
+  ended?: string
+  outcome?: 'finished' | 'dropped' | 'retired'
+}
+
+export interface Item {
+  type: Type
+  /** The entry's id at its source: TMDB, IGDB, Open Library or Comic Vine. */
+  id: string
+  title: string
+  /** TV only. */
+  season?: number
+  /** Games with no ending. */
+  endless?: boolean
+  runs: Run[]
+  rating?: number
+  favourite?: boolean
+  tags?: string[]
+  review?: string
+}
+
+const ID: Record<Type, RegExp> = {
+  book: /^OL\d+W$/,
+  film: /^\d+$/,
+  tv: /^\d+$/,
+  game: /^\d+$/,
+  comic: /^40[05]0-\d+$/,
+}
+const DATE = /^\d{4}(-\d{2}(-\d{2})?)?$/
+
+export function isDate(value: unknown): value is string {
+  if (typeof value !== 'string' || !DATE.test(value)) return false
+  const [y, m = '01', d = '01'] = value.split('-')
+  const date = new Date(`${y}-${m}-${d}T00:00:00Z`)
+  return !Number.isNaN(+date) && date.toISOString().slice(0, 10) === `${y}-${m}-${d}`
+}
+
+/** Today where the owner lives (TZ is set in the workflows). */
+export const today = (now = new Date()) =>
+  [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+    .map((n) => String(n).padStart(2, '0'))
+    .join('-')
+
+const before = (a: string, b: string) => {
+  const n = Math.min(a.length, b.length)
+  return a.slice(0, n) < b.slice(0, n)
+}
+
+/** Everything wrong with an entry, in words the owner can act on. */
+export function problems(item: Item, now = today()): string[] {
+  const out: string[] = []
+  if (!item || typeof item !== 'object') return ['The entry is not an object.']
+  if (!Object.hasOwn(TYPES, item.type)) return [`Unknown type "${item.type}".`]
+  const known = 'type id title season endless runs rating favourite tags review'.split(' ')
+  for (const key of Object.keys(item)) if (!known.includes(key)) out.push(`Unknown field "${key}".`)
+  if (!ID[item.type].test(item.id)) out.push(`"${item.id}" is not a valid ${item.type} id.`)
+  if (typeof item.title !== 'string' || !item.title.trim()) out.push('The title is missing.')
+  if (
+    item.type === 'tv'
+      ? !Number.isInteger(item.season) || item.season! < 0
+      : item.season !== undefined
+  )
+    out.push(item.type === 'tv' ? 'TV needs a season number.' : 'Only TV has seasons.')
+  if (item.endless && item.type !== 'game') out.push('Only games can be ongoing.')
+  if (
+    item.rating !== undefined &&
+    !(Number.isInteger(item.rating) && item.rating >= 1 && item.rating <= 10)
+  )
+    out.push('The rating must be a whole number from 1 to 10.')
+  if (item.review !== undefined && typeof item.review !== 'string')
+    out.push('The review must be text.')
+  if (
+    item.tags &&
+    !(Array.isArray(item.tags) && item.tags.every((t) => typeof t === 'string' && t))
+  )
+    out.push('Tags must be a list of words.')
+  if (!Array.isArray(item.runs) || !item.runs.length)
+    return [...out, 'There is no start or finish.']
+  item.runs.forEach((run, n) => {
+    for (const date of [run.started, run.ended]) {
+      if (date === undefined) continue
+      if (!isDate(date)) out.push(`"${date}" is not a date. Use a form like 2026-12-24.`)
+      else if (before(now, date)) out.push(`${date} is in the future.`)
+    }
+    if (run.started && run.ended && before(run.ended, run.started))
+      out.push(`It ends (${run.ended}) before it starts (${run.started}).`)
+    if (run.outcome && !['finished', 'dropped', 'retired'].includes(run.outcome))
+      out.push(`Unknown outcome "${run.outcome}".`)
+    if (run.outcome === 'retired' && !item.endless) out.push('Only an ongoing game can be retired.')
+    if (run.outcome === 'finished' && item.endless)
+      out.push('An ongoing game has no finish. Retire it instead.')
+    if (!run.outcome && run.ended) out.push('It has an end date but no outcome.')
+    if (!run.outcome && !run.started) out.push('Something in progress needs a start date.')
+    if (!run.outcome && n < item.runs.length - 1)
+      out.push('Only the latest run can still be going.')
+  })
+  return [...new Set(out)]
+}
+
+export const open = (item: Item) => (item.runs.at(-1)!.outcome ? undefined : item.runs.at(-1))
+export const finishes = (item: Item) => item.runs.filter((r) => r.outcome === 'finished')
+
+export function status(item: Item): Status {
+  const last = item.runs.at(-1)!
+  if (!last.outcome) return item.endless ? 'ongoing' : 'progress'
+  // Giving up on a rewatch does not undo having finished it.
+  if (last.outcome === 'dropped' && finishes(item).length) return 'finished'
+  return last.outcome
+}
+
+export function statusText(item: Item) {
+  const s = status(item)
+  if (s !== 'progress') return STATUSES[s]
+  const { doing, again } = TYPES[item.type]
+  return finishes(item).length ? `${doing} · ${again.toLowerCase()}` : doing
+}
+
+export const level = (rating: number) => LEVELS.find((l) => rating >= l.from && rating <= l.to)!
+
+export const name = (item: Item) =>
+  item.type === 'tv' ? `${item.title}, ${seasonName(item)}` : item.title
+export const seasonName = (item: Item) => (item.season === 0 ? 'Specials' : `Season ${item.season}`)
+
+/** For sorting: when it last ended, '' when nobody wrote it down. */
+export const lastFinished = (item: Item) => finishes(item).at(-1)?.ended ?? ''
+
+const MONTHS =
+  'January February March April May June July August September October November December'.split(' ')
+export function formatDate(date: string) {
+  const [y, m, d] = date.split('-')
+  return [d && String(+d), m && MONTHS[+m - 1], y].filter(Boolean).join(' ')
+}
+
+/** "3 weeks ago". The page's script calls this too, so the text stays right between builds. */
+export function ago(date: string, now = today()) {
+  if (date.length < 10) return `in ${formatDate(date)}`
+  const days = Math.round((Date.parse(now) - Date.parse(date)) / 86_400_000)
+  if (days <= 0) return 'today'
+  if (days === 1) return 'yesterday'
+  const [n, unit] =
+    days < 14
+      ? [days, 'day']
+      : days < 60
+        ? [Math.floor(days / 7), 'week']
+        : days < 730
+          ? [Math.floor(days / 30.44), 'month']
+          : [Math.floor(days / 365.25), 'year']
+  return `${n} ${unit}${n === 1 ? '' : 's'} ago`
+}
+
+export function history(item: Item): string[] {
+  const { again } = TYPES[item.type]
+  const when = (d?: string) => (d ? formatDate(d) : 'date not recorded')
+  let done = 0
+  return item.runs.flatMap((run) => {
+    const label = done ? `${again} ${done}` : ''
+    if (run.outcome === 'finished') {
+      done++
+      const start = run.started ? ` (started ${formatDate(run.started)})` : ''
+      return [`${label || 'First finished'}: ${when(run.ended)}${start}`]
+    }
+    const start = run.started
+      ? [`${label ? `${label} started` : 'Started'}: ${formatDate(run.started)}`]
+      : []
+    if (!run.outcome) return start
+    const word = run.outcome === 'retired' ? 'Retired' : 'Dropped'
+    return [...start, `${label ? `${label} dropped` : word}: ${when(run.ended)}`]
+  })
+}
+
+export function repeats(item: Item) {
+  const done = finishes(item).length
+  const n = Math.max(done - 1, 0) + (done && open(item) ? 1 : 0)
+  if (!n) return 'No repeats'
+  const { again, plural } = TYPES[item.type]
+  return `${n} ${n === 1 ? again.toLowerCase() : plural}`
+}
+
+export const years = (item: Item) =>
+  [
+    ...new Set(
+      item.runs.flatMap((r) => [r.started, r.ended]).flatMap((d) => (d ? [d.slice(0, 4)] : [])),
+    ),
+  ].sort((a, b) => b.localeCompare(a))
+
+export const slugify = (text: string) =>
+  text
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f'’]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .slice(0, 60)
+    .replace(/^-+|-+$/g, '')
+
+export type Action = 'none' | 'finish' | 'drop' | 'start' | 'retire'
+export interface Change {
+  action?: Action
+  date?: string
+  rating?: number | null
+  review?: string
+  favourite?: boolean
+  tags?: string[]
+}
+
+/** Returns the changed entry, or throws with a message for the owner. */
+export function change(item: Item, c: Change, now = today()): Item {
+  const next: Item = structuredClone(item)
+  const date = c.date ?? now
+  const current = open(next)
+  switch (c.action ?? 'none') {
+    case 'none':
+      if (c.date) throw new Error('A date needs an action, such as Finished.')
+      break
+    case 'start':
+      if (current) throw new Error(`You already have ${name(item)} on the go.`)
+      next.runs.push({ started: date })
+      break
+    case 'finish':
+      // Finishing something that isn't open logs a repeat done in one go, like a Christmas film.
+      if (current) Object.assign(current, { ended: date, outcome: 'finished' })
+      else next.runs.push({ ended: date, outcome: 'finished' })
+      break
+    case 'drop':
+    case 'retire':
+      if (!current) throw new Error(`${name(item)} is not in progress.`)
+      Object.assign(current, { ended: date, outcome: item.endless ? 'retired' : 'dropped' })
+      break
+  }
+  if (c.rating === null) delete next.rating
+  else if (c.rating !== undefined) next.rating = c.rating
+  if (c.review) next.review = c.review
+  if (c.favourite !== undefined) next.favourite = c.favourite || undefined
+  if (c.tags?.length) next.tags = c.tags
+  const wrong = problems(next, now)
+  if (wrong.length) throw new Error(wrong.join(' '))
+  if (JSON.stringify(next) === JSON.stringify(item)) throw new Error('Nothing changed.')
+  return next
+}

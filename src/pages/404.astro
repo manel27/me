@@ -1,0 +1,16 @@
+---
+import Page from '../layouts/Page.astro'
+import { url } from '../lib/library.ts'
+---
+
+<Page title="Not found · me">
+  <Fragment slot="masthead">
+    <h1>Nothing here</h1>
+    <p>This page doesn't exist, or it moved.</p>
+  </Fragment>
+  <p>
+    <a class="button raised" href={url('library/')}>
+      Go to the library
+    </a>
+  </p>
+</Page>

@@ -1,0 +1,16 @@
+{
+  "type": "game",
+  "id": "20",
+  "title": "Sir Jumpalot's Ledge Emergency",
+  "runs": [
+    {
+      "ended": "2026-06-19",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 2,
+  "tags": [
+    "platformer"
+  ],
+  "review": "The knight controls like a wardrobe on a staircase. I fell off the same ledge until it became my home."
+}

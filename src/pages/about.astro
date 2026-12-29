@@ -1,0 +1,90 @@
+---
+import { LEVELS } from '../../lib/item.ts'
+import { SOURCES } from '../../lib/sources.ts'
+import Page from '../layouts/Page.astro'
+import { url } from '../lib/library.ts'
+
+const notes: Record<(typeof LEVELS)[number]['key'], string> = {
+  'very-bad': 'I regret the time and would like it back.',
+  bad: 'Some effort was visible. Not enough.',
+  meh: 'It happened. I was there.',
+  good: 'Glad I did. I would recommend it to the right person.',
+  'very-good': 'I brought it up at dinner more than once.',
+  perfect: 'I would not change anything, including the flaws.',
+}
+const words = [
+  ['Favourite', 'One I hold on to, whatever its number.'],
+  ['Ongoing', 'A game with no ending. It is not waiting to be finished.'],
+  ['Retired', 'An ongoing game I stopped playing. That is not a complaint.'],
+  ['Dropped', 'I stopped before the end.'],
+]
+const credits = [
+  {
+    ...SOURCES.film,
+    text: 'This product uses the TMDB API but is not endorsed or certified by TMDB.',
+  },
+  { ...SOURCES.game, text: 'Game data and covers from IGDB.' },
+  { ...SOURCES.book, text: 'Book data and covers from Open Library.' },
+  { ...SOURCES.comic, text: 'Comic data and covers from Comic Vine.' },
+]
+---
+
+<Page
+  title="About · me"
+  description="How the ratings work and where the data comes from."
+  current="about"
+>
+  <Fragment slot="masthead">
+    <h1>About</h1>
+    <p>How the ratings work and where the data comes from.</p>
+  </Fragment>
+  <section class="panel settings" aria-labelledby="h-ratings">
+    <h2 id="h-ratings">Six rating levels</h2>
+    <ul class="rows">
+      {LEVELS.map((l) => (
+        <li>
+          <span class="rating">
+            <img src={url(`badges/${l.key}.svg`)} alt="" width="32" height="32" />
+            <span>
+              {l.label} <small>· {l.from === l.to ? l.from : `${l.from}–${l.to}`}</small>
+            </span>
+          </span>
+          <p>{notes[l.key]}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="panel settings" aria-labelledby="h-words">
+    <h2 id="h-words">Other words I use</h2>
+    <ul class="rows">
+      {words.map(([word, text]) => (
+        <li>
+          <h3>{word}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="panel settings" aria-labelledby="h-data">
+    <h2 id="h-data">Data credits</h2>
+    <ul class="rows">
+      {credits.map((c) => (
+        <li>
+          <h3>{c.name}</h3>
+          {c.name === 'TMDB' && (
+            <img
+              src={url('tmdb-logo.svg')}
+              alt="The Movie Database (TMDB)"
+              width="139"
+              height="18"
+            />
+          )}
+          <p>{c.text}</p>
+          <a class="button raised" href={c.url} rel="noreferrer">
+            Visit {c.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Page>

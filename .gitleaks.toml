@@ -1,0 +1,4 @@
+title = "me gitleaks config"
+
+[extend]
+useDefault = true

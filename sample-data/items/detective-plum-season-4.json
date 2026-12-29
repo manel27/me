@@ -1,0 +1,17 @@
+{
+  "type": "tv",
+  "id": "915",
+  "title": "Detective Plum",
+  "season": 4,
+  "runs": [
+    {
+      "ended": "2026-01-17",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5,
+  "tags": [
+    "crime"
+  ],
+  "review": "They solved it in season three. This is people standing in the solved place."
+}

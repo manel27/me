@@ -1,0 +1,121 @@
+import assert from 'node:assert/strict'
+import { afterEach, test } from 'node:test'
+import type { Item } from '../lib/item.ts'
+import { refresh } from '../lib/meta.ts'
+import { fromLink, lookup, search } from '../lib/sources.ts'
+
+const real = globalThis.fetch
+afterEach(() => void (globalThis.fetch = real))
+Object.assign(process.env, {
+  TMDB_TOKEN: 't',
+  IGDB_CLIENT_ID: 'c',
+  IGDB_CLIENT_SECRET: 's',
+  COMICVINE_KEY: 'secret-key',
+})
+const answer = (routes: Record<string, unknown>) => {
+  globalThis.fetch = (async (input: any) => {
+    const hit = Object.keys(routes).find((r) => String(input).includes(r))
+    if (!hit) return new Response('', { status: 404 })
+    return Response.json(routes[hit])
+  }) as typeof fetch
+}
+
+test('TMDB seasons use the season poster and year', async () => {
+  answer({
+    '/tv/5/season/2': { poster_path: '/s2.jpg', air_date: '2020-03-01' },
+    '/tv/5': {
+      name: 'Show',
+      created_by: [{ name: 'Ana' }],
+      networks: [],
+      poster_path: '/s.jpg',
+      first_air_date: '2018-01-01',
+    },
+  })
+  assert.deepEqual(await lookup({ type: 'tv', id: '5', season: 2 }), {
+    title: 'Show',
+    creator: 'Ana',
+    year: 2020,
+    cover: 'https://image.tmdb.org/t/p/w500/s2.jpg',
+    url: 'https://www.themoviedb.org/tv/5/season/2',
+  })
+})
+test('IGDB games and Comic Vine books are read', async () => {
+  answer({
+    'oauth2/token': { access_token: 'x' },
+    'v4/games': [
+      {
+        id: 7,
+        name: 'G',
+        first_release_date: 1577836800,
+        url: 'u',
+        cover: { image_id: 'abc' },
+        involved_companies: [
+          { developer: true, company: { name: 'Dev' } },
+          { developer: false, company: { name: 'Pub' } },
+        ],
+      },
+    ],
+    'api/issue/4000-3': {
+      status_code: 1,
+      results: {
+        name: 'Vol. 1',
+        issue_number: '1',
+        volume: { name: 'Saga' },
+        cover_date: '2012-10-01',
+        image: { medium_url: 'm' },
+        site_detail_url: 'd',
+        person_credits: [
+          { name: 'W', role: 'writer' },
+          { name: 'A', role: 'artist' },
+        ],
+      },
+    },
+  })
+  const g = await lookup({ type: 'game', id: '7' })
+  assert.deepEqual(
+    [g.creator, g.year, g.cover],
+    ['Dev', 2020, 'https://images.igdb.com/igdb/image/upload/t_cover_big_2x/abc.jpg'],
+  )
+  const c = await lookup({ type: 'comic', id: '4000-3' })
+  assert.deepEqual([c.title, c.creator, c.year], ['Saga: Vol. 1', 'W', 2012])
+})
+test('errors never show a key', async () => {
+  answer({})
+  await assert.rejects(
+    search('comic', 'x'),
+    (e: Error) => /404/.test(e.message) && !e.message.includes('secret-key'),
+  )
+})
+test('links are understood, and links to the wrong place refused', async () => {
+  assert.deepEqual(await fromLink('film', 'https://www.themoviedb.org/movie/603-the-matrix'), {
+    id: '603',
+  })
+  assert.deepEqual(await fromLink('tv', 'https://www.themoviedb.org/tv/1396-x/season/2'), {
+    id: '1396',
+    season: 2,
+  })
+  assert.deepEqual(await fromLink('comic', 'https://comicvine.gamespot.com/saga-1/4000-12/'), {
+    id: '4000-12',
+  })
+  assert.equal(await fromLink('film', 'Dune'), undefined)
+  await assert.rejects(fromLink('film', 'https://example.com/movie/603'), /not a TMDB page/)
+})
+
+const item: Item = { type: 'film', id: '1', title: 'X', runs: [{ outcome: 'finished' }] }
+const now = Date.parse('2026-12-29')
+const old = (days: number) => ({
+  'film:1': { url: 'old', fetched: new Date(now - days * 86_400_000).toISOString() },
+})
+const down = async () => {
+  throw new Error('TMDB did not answer.')
+}
+const up = async () => ({ url: 'new' })
+test('details: fresh ones are reused, older ones refreshed, very old ones never shown', async () => {
+  const log = () => {}
+  assert.equal((await refresh([item], old(1), { now, look: down, log }))['film:1'].url, 'old')
+  assert.equal((await refresh([item], old(20), { now, look: up, log }))['film:1'].url, 'new')
+  assert.equal((await refresh([item], old(20), { now, look: down, log }))['film:1'].url, 'old')
+  await assert.rejects(refresh([item], old(200), { now, look: down, log }), /Could not get details/)
+  await assert.rejects(refresh([item], {}, { now, look: down, log }), /did not answer/)
+  assert.deepEqual(await refresh([], old(1), { now, log }), {}, 'deleted entries leave the cache')
+})

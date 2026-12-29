@@ -1,0 +1,47 @@
+// Details fetched from the sources, kept in a cache that never enters the repo.
+import { type Item, name } from './item.ts'
+import { lookup, type Meta } from './sources.ts'
+
+export type Cached = Meta & { fetched: string }
+export const metaKey = (i: Pick<Item, 'type' | 'id' | 'season'>) =>
+  [i.type, i.id, i.season].filter((x) => x !== undefined).join(':')
+
+const DAY = 86_400_000
+/** IGDB deletes replaced images after 30 days, so refresh well before that. */
+export const REFRESH_DAYS = 14
+/** TMDB data may be kept for 6 months at most. */
+export const MAX_DAYS = 150
+
+/**
+ * Returns details for exactly these items. Fresh ones come from the cache. If a source is down, details up
+ * to MAX_DAYS old are reused; otherwise this throws, the build stops and the site online stays as it is.
+ */
+export async function refresh(
+  items: Item[],
+  cache: Record<string, Cached>,
+  { now = Date.now(), look = lookup as (i: Item) => Promise<Meta>, log = console.log } = {},
+) {
+  const out: Record<string, Cached> = {}
+  const failed: string[] = []
+  for (const item of items) {
+    const key = metaKey(item)
+    const old = cache[key]
+    const age = old ? (now - Date.parse(old.fetched)) / DAY : Infinity
+    if (old && age < REFRESH_DAYS) {
+      out[key] = old
+      continue
+    }
+    try {
+      const { creator, year, cover, url } = await look(item)
+      out[key] = { creator, year, cover, url, fetched: new Date(now).toISOString() }
+    } catch (e) {
+      const why = `${name(item)}: ${(e as Error).message}`
+      if (old && age < MAX_DAYS) {
+        log(`Using older details for ${why}`)
+        out[key] = old
+      } else failed.push(why)
+    }
+  }
+  if (failed.length) throw new Error(`Could not get details for:\n- ${failed.join('\n- ')}`)
+  return out
+}

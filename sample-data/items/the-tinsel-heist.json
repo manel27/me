@@ -1,0 +1,35 @@
+{
+  "type": "film",
+  "id": "6",
+  "title": "The Tinsel Heist",
+  "runs": [
+    {
+      "ended": "2022-12-24",
+      "outcome": "finished"
+    },
+    {
+      "ended": "2023-12-23",
+      "outcome": "finished"
+    },
+    {
+      "ended": "2024-12-24",
+      "outcome": "finished"
+    },
+    {
+      "ended": "2025-12-21",
+      "outcome": "finished"
+    },
+    {
+      "ended": "2026-12-24",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10,
+  "favourite": true,
+  "tags": [
+    "christmas",
+    "caper",
+    "comfort"
+  ],
+  "review": "Objectively a bit of a mess. A burglar gets stuck in a department store window on Christmas Eve and has to pretend to be a mannequin for forty minutes. I watch it every December and I will not be taking questions."
+}

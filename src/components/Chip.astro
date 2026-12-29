@@ -1,0 +1,10 @@
+---
+import { type Type, TYPES } from '../../lib/item.ts'
+import { url } from '../lib/library.ts'
+const { type } = Astro.props as { type: Type }
+---
+
+<span class={`type t-${type}`}>
+  <img src={url(`icons/${type}.svg`)} alt="" width="22" height="22" />
+  {TYPES[type].label}
+</span>

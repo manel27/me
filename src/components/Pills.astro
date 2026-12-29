@@ -1,0 +1,24 @@
+---
+import { url } from '../lib/library.ts'
+interface Props {
+  name: string
+  legend: string
+  options: { value: string; label: string; icon?: string }[]
+}
+const { name, legend, options } = Astro.props
+---
+
+<fieldset>
+  <legend>{legend}</legend>
+  <div class="pills">
+    {[{ value: '', label: 'All', icon: undefined }, ...options].map(({ value, label, icon }) => (
+      <label>
+        <input type="radio" name={name} value={value} checked={!value} />
+        <span class="pill raised">
+          {icon && <img src={url(icon)} alt="" width="24" height="24" />}
+          {label}
+        </span>
+      </label>
+    ))}
+  </div>
+</fieldset>

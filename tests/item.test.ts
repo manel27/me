@@ -1,0 +1,132 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import {
+  ago,
+  change,
+  history,
+  type Item,
+  level,
+  problems,
+  repeats,
+  slugify,
+  status,
+  statusText,
+} from '../lib/item.ts'
+
+const NOW = '2026-12-29'
+const film = (runs: Item['runs'], more: Partial<Item> = {}): Item => ({
+  type: 'film',
+  id: '1',
+  title: 'X',
+  runs,
+  ...more,
+})
+const game = (runs: Item['runs'], more: Partial<Item> = {}): Item => ({
+  type: 'game',
+  id: '1',
+  title: 'G',
+  runs,
+  ...more,
+})
+const done = (ended?: string) => ({ ended, outcome: 'finished' as const })
+
+test('a Christmas film keeps every finish date when it is repeated', () => {
+  let x = film([done('2024-12-24')])
+  x = change(x, { action: 'finish', date: '2025-12-24' }, NOW)
+  x = change(x, { action: 'start', date: '2026-12-20' }, NOW)
+  assert.equal(statusText(x), 'Watching · rewatch')
+  x = change(x, { action: 'finish', date: '2026-12-24' }, NOW)
+  assert.equal(status(x), 'finished')
+  assert.deepEqual(
+    x.runs.map((r) => r.ended),
+    ['2024-12-24', '2025-12-24', '2026-12-24'],
+  )
+  assert.equal(repeats(x), '2 rewatches')
+  assert.deepEqual(history(x), [
+    'First finished: 24 December 2024',
+    'Rewatch 1: 24 December 2025',
+    'Rewatch 2: 24 December 2026 (started 20 December 2026)',
+  ])
+})
+test('giving up on a repeat does not undo having finished it', () => {
+  const x = change(film([done('2024'), { started: '2026-12-01' }]), { action: 'drop' }, NOW)
+  assert.equal(status(x), 'finished')
+  assert.equal(repeats(x), 'No repeats')
+})
+test('an ongoing game retires, comes back as ongoing, and is never finished or dropped', () => {
+  const x = game([{ started: '2024' }], { endless: true })
+  assert.equal(status(x), 'ongoing')
+  assert.throws(() => change(x, { action: 'finish' }, NOW), /Retire it instead/)
+  const r = change(x, { action: 'retire' }, NOW)
+  assert.equal(status(r), 'retired')
+  assert.equal(status(change(r, { action: 'start' }, NOW)), 'ongoing')
+})
+test('changes that make no sense are refused', () => {
+  const open = film([{ started: '2026-12-01' }])
+  assert.throws(() => change(open, { action: 'start' }, NOW), /already have/)
+  assert.throws(() => change(film([done('2024')]), { action: 'drop' }, NOW), /not in progress/)
+  assert.throws(
+    () => change(open, { action: 'finish', date: '2026-11-01' }, NOW),
+    /before it starts/,
+  )
+  assert.throws(() => change(open, { action: 'finish', date: '2027-01-01' }, NOW), /future/)
+  assert.throws(() => change(open, { action: 'finish', date: '2026-02-31' }, NOW), /not a date/)
+  assert.throws(() => change(open, {}, NOW), /Nothing changed/)
+  assert.throws(() => change(open, { date: '2026-12-02', rating: 3 }, NOW), /needs an action/)
+})
+test('a change leaves the original untouched and only edits what was given', () => {
+  const x = film([done('2024')], { rating: 7, favourite: true, tags: ['a'], review: 'Old.' })
+  const y = change(x, { rating: 9 }, NOW)
+  assert.equal(x.rating, 7)
+  assert.deepEqual(y, { ...x, rating: 9 })
+  assert.equal(change(x, { favourite: false }, NOW).favourite, undefined)
+})
+test('bad entries are caught', () => {
+  assert.deepEqual(problems(film([done()]), NOW), [])
+  for (const bad of [
+    film([]),
+    film([{}]),
+    film([{ started: '2026' }, done('2026')]),
+    film([done('2026')], { rating: 11 }),
+    film([done('2026')], { rating: 7.5 }),
+    film([done('2026')], { season: 1 }),
+    film([done('2026')], { endless: true }),
+    { ...film([done('2026')]), type: 'tv' as const },
+    { ...film([done('2026')]), id: '../x' },
+    { ...film([done('2026')]), nots: 1 } as Item,
+  ])
+    assert.notDeepEqual(problems(bad, NOW), [], JSON.stringify(bad))
+})
+test('every rating from 1 to 10 has the name the owner chose', () => {
+  assert.deepEqual(
+    Array.from({ length: 10 }, (_, i) => level(i + 1).label),
+    [
+      'Very bad',
+      'Very bad',
+      'Very bad',
+      'Bad',
+      'Meh',
+      'Meh',
+      'Good',
+      'Good',
+      'Very good',
+      'Perfect',
+    ],
+  )
+})
+test('"started ... ago" reads naturally', () => {
+  const cases = {
+    '2026-12-29': 'today',
+    '2026-12-28': 'yesterday',
+    '2026-12-20': '9 days ago',
+    '2026-12-08': '3 weeks ago',
+    '2026-06-29': '6 months ago',
+    '2023-12-01': '3 years ago',
+    '2026-11': 'in November 2026',
+  }
+  for (const [d, text] of Object.entries(cases)) assert.equal(ago(d, NOW), text)
+})
+test('page addresses are plain, whatever the title', () => {
+  assert.equal(slugify("Amélie: L'été / #1"), 'amelie-lete-1')
+  assert.equal(slugify('千と千尋'), '')
+})

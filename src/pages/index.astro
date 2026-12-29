@@ -1,0 +1,98 @@
+---
+import Tile from '../components/Tile.astro'
+import Tiles from '../components/Tiles.astro'
+import Page from '../layouts/Page.astro'
+import { favourites, inProgress, ongoing, perfect, recent, url, veryBad } from '../lib/library.ts'
+---
+
+<Page title="me" current="home">
+  <Fragment slot="masthead">
+    <h1>me</h1>
+    <p>Books, films, TV, games and comics I have opinions about.</p>
+  </Fragment>
+  <div class:list={['top', { alone: !ongoing.length }]}>
+    <section class="panel progress" aria-labelledby="h-progress">
+      <h2 id="h-progress">In progress</h2>
+      {inProgress.length ? (
+        <ul class="tiles">
+          {inProgress.map((entry) => (
+            <li>
+              <Tile entry={entry} mode="progress" />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="empty-slot">
+          <p>
+            Nothing on the go.
+            <br />
+            This spot is saved for the next good one.
+          </p>
+        </div>
+      )}
+    </section>
+    {ongoing.length > 0 && (
+      <section class="panel always" aria-labelledby="h-ongoing">
+        <h2 id="h-ongoing">Always on</h2>
+        <ul class="tiles">
+          {ongoing.map((entry) => (
+            <li>
+              <Tile entry={entry} mode="ongoing" />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+  <section class="panel shelf-panel" aria-labelledby="h-recent">
+    <h2 id="h-recent">Recently finished</h2>
+    <Tiles
+      entries={recent}
+      mode="recent"
+      max={8}
+      filter="status=finished"
+      what="finished"
+      empty="Nothing finished yet."
+      class="shelf"
+    />
+  </section>
+  <section aria-labelledby="h-fav">
+    <h2 id="h-fav">Favourites</h2>
+    <Tiles
+      entries={favourites}
+      max={10}
+      filter="favourite=yes"
+      what="favourites"
+      empty="No favourites yet."
+      class="library"
+    />
+  </section>
+  <div class="verdicts">
+    <section class="panel sunny" aria-labelledby="h-perfect">
+      <h2 id="h-perfect">
+        <img src={url('icons/sun.svg')} alt="" width="56" height="56" />
+        Perfect
+      </h2>
+      <Tiles
+        entries={perfect}
+        max={6}
+        filter="rating=perfect"
+        what="perfect ones"
+        empty="Nothing perfect yet."
+      />
+    </section>
+    <section class="panel rainy" aria-labelledby="h-bad">
+      <h2 id="h-bad">
+        <img src={url('icons/rain.svg')} alt="" width="56" height="56" />
+        Very bad
+      </h2>
+      <Tiles
+        entries={veryBad}
+        max={6}
+        filter="rating=very-bad"
+        what="very bad ones"
+        empty="Nothing this bad yet."
+      />
+    </section>
+  </div>
+</Page>

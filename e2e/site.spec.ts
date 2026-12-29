@@ -1,0 +1,167 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, type Page, test as base } from '@playwright/test'
+
+// Every test fails on a console error, which includes anything the security policy blocks.
+const test = base.extend<{ errors: string[] }>({
+  errors: [
+    async ({ page }, use) => {
+      const errors: string[] = []
+      page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+      page.on('pageerror', (e) => errors.push(String(e)))
+      await use(errors)
+      expect(errors).toEqual([])
+    },
+    { auto: true },
+  ],
+})
+const PAGES = ['', 'library/', 'about/', 'items/the-last-timetable/', 'items/moss-marrow-vol-1/']
+const moving = (page: Page) =>
+  page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length)
+
+for (const path of PAGES) {
+  test(`${path || 'home'} is accessible and fits every width`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(path)
+    for (const compact of [false, true]) {
+      if (compact) await page.getByRole('button', { name: 'Compact view' }).click()
+      for (const width of [320, 360, 720, 1024, 1440]) {
+        await page.setViewportSize({ width, height: 800 })
+        const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+        expect(extra, `${width}px`).toBeLessThanOrEqual(0)
+      }
+      const { violations } = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze()
+      expect(violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([])
+    }
+  })
+}
+test('the policy is on every page and blocks inline code', async ({ page, errors }) => {
+  await page.goto('')
+  await page.evaluate(() => {
+    const s = document.createElement('script')
+    s.textContent = 'window.hacked = true'
+    document.body.append(s)
+  })
+  expect(await page.evaluate(() => (window as any).hacked)).toBeUndefined()
+  expect(errors.splice(0).join()).toContain('Content Security Policy')
+})
+for (const [device, width] of [
+  ['phone', 360],
+  ['desktop', 1440],
+] as const) {
+  test(`animations run by default on ${device}; Performance stops them and is remembered`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('')
+    const button = page.getByRole('button', { name: 'Performance' })
+    expect(await moving(page)).toBeGreaterThan(0)
+    const box = (await button.boundingBox())!
+    expect(box.x + box.width).toBeGreaterThan(width - 40)
+    expect(box.y).toBeLessThan(40)
+    await button.click()
+    await expect(button).toHaveAttribute('aria-pressed', 'true')
+    expect(await moving(page)).toBe(0)
+    await page.goto('library/')
+    expect(await moving(page)).toBe(0)
+    await button.click()
+    expect(await moving(page)).toBeGreaterThan(0)
+  })
+}
+test('a device that asks for less motion starts still, and the owner of it can choose otherwise', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('')
+  expect(await moving(page)).toBe(0)
+  await page.getByRole('button', { name: 'Performance' }).click()
+  expect(await moving(page)).toBeGreaterThan(0)
+})
+test('all seven shapes are there on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('')
+  const seen = await page.locator('.falling span').evaluateAll((all) =>
+    all
+      .filter((s) => getComputedStyle(s).display !== 'none')
+      .map((s) => s.className)
+      .sort(),
+  )
+  expect(seen).toEqual(
+    ['book', 'camera', 'circle', 'cross', 'square', 'triangle', 'tv'].map((s) => `shape-${s}`),
+  )
+})
+test('home starts with what is in progress, longest-running first', async ({ page }) => {
+  await page.goto('')
+  await expect(page.locator('main h2').first()).toHaveText('In progress')
+  await expect(page.locator('.progress h3')).toHaveText([
+    'Salt for the Orchard',
+    'Lantern Courier',
+    /^A Complete and Largely/,
+    'The Harbour Office',
+    'Night Bus Almanac, Vol. 1',
+  ])
+})
+test('library filters combine, live in the address, and clear', async ({ page }) => {
+  await page.goto('library/?rating=perfect')
+  await expect(page.locator('[data-count]')).toHaveText('4 items')
+  await page.locator('label', { hasText: 'Game' }).click()
+  await expect(page.locator('[data-count]')).toHaveText('1 item')
+  await expect(page).toHaveURL(/type=game&rating=perfect/)
+  await page.goto('library/?type=film&status=retired&year=nonsense')
+  await expect(page.getByText('No results')).toBeVisible()
+  await page.getByRole('button', { name: 'Clear filters' }).click()
+  await expect(page.locator('[data-count]')).toHaveText('25 items')
+  await page.goto('library/?favourite=yes')
+  await expect(page.locator('[data-count]')).toHaveText('7 items')
+})
+test('a cover that fails to load becomes our own tile', async ({ page, errors }) => {
+  await page.route('**/sample-covers/the-tinsel-heist.svg', (r) => r.abort())
+  await page.goto('items/the-tinsel-heist/')
+  await expect(page.locator('.front .nocover')).toBeVisible()
+  await expect(page.locator('.front img[data-cover]')).toBeHidden()
+  errors.length = 0
+})
+test('the cover turns, and the history on its back is also in the page', async ({ page }) => {
+  await page.goto('items/the-tinsel-heist/')
+  await page.getByRole('button', { name: 'Back' }).click()
+  await expect(page.locator('.box')).toHaveAttribute('data-view', 'back')
+  await expect(page.locator('.facts')).toContainText('Rewatch 4: 24 December 2026')
+})
+test('without JavaScript everything can be read and no dead buttons show', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false })
+  await page.goto('http://localhost:4392/me/library/')
+  await expect(page.locator('[data-item]')).toHaveCount(25)
+  await expect(page.locator('button:visible')).toHaveCount(0)
+  await page.close()
+})
+test('links stay inside the site and work', async ({ page, request }) => {
+  await page.goto('')
+  const links = await page
+    .locator('a[href^="/"]')
+    .evaluateAll((a) => [...new Set(a.map((x) => (x as HTMLAnchorElement).href))])
+  expect(links.length).toBeGreaterThan(15)
+  for (const link of links) expect((await request.get(link)).status(), link).toBe(200)
+})
+
+for (const path of PAGES) {
+  test(`${path || 'home'}: the Performance switch covers nothing`, async ({ page }) => {
+    await page.goto(path)
+    for (const width of [320, 360, 700, 900, 1280]) {
+      await page.setViewportSize({ width, height: 800 })
+      const covered = await page.evaluate(() => {
+        const box = (e: Element) => e.getBoundingClientRect()
+        const p = box(document.querySelector('.performance')!)
+        return [...document.querySelectorAll('.masthead > *, .dock')]
+          .filter((e) => {
+            const range = document.createRange()
+            range.selectNodeContents(e)
+            const b = e.matches('h1, p') ? range.getBoundingClientRect() : box(e)
+            return b.left < p.right && b.right > p.left && b.top < p.bottom && b.bottom > p.top
+          })
+          .map((e) => e.className || e.tagName)
+      })
+      expect(covered, `${width}px`).toEqual([])
+    }
+  })
+}

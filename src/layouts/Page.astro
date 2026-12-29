@@ -1,0 +1,111 @@
+---
+import '../styles/site.css'
+import Shapes from '../components/Shapes.astro'
+import { isSample, url } from '../lib/library.ts'
+
+interface Props {
+  title: string
+  description?: string
+  current?: 'home' | 'library' | 'about'
+  image?: string
+}
+const {
+  title,
+  description = 'Books, films, TV, games and comics I have opinions about.',
+  current,
+  image,
+} = Astro.props
+
+// GitHub Pages can't send headers, so the policy is in the page. The dev server needs inline code.
+const policy = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "font-src 'self'",
+  // Open Library sends some covers on to the Internet Archive.
+  "img-src 'self' https://image.tmdb.org https://images.igdb.com https://comicvine.gamespot.com https://covers.openlibrary.org https://archive.org https://*.us.archive.org",
+  "base-uri 'none'",
+  "form-action 'self'",
+].join('; ')
+const links = [
+  { key: 'home', label: 'Home', href: url() },
+  { key: 'library', label: 'Library', href: url('library/') },
+  { key: 'about', label: 'About', href: url('about/') },
+]
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={policy} />}
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <link rel="icon" href={url('badges/perfect.svg')} type="image/svg+xml" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {isSample && <meta name="robots" content="noindex" />}
+    <script is:inline src={url('prefs.js')}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <Shapes />
+    <nav class="dock" aria-label="Main">
+      <ul>
+        {links.map(({ key, label, href }) => (
+          <li>
+            <a
+              class="raised"
+              href={href}
+              aria-current={
+                key === current
+                  ? Astro.url.pathname.includes('/items/')
+                    ? 'true'
+                    : 'page'
+                  : undefined
+              }
+            >
+              <img src={url(`icons/${key}.svg`)} alt="" width="32" height="32" />
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <button
+      type="button"
+      class="button raised performance"
+      data-performance
+      aria-pressed="false"
+      title="Turns animations off"
+      hidden
+    >
+      Performance
+    </button>
+    <header class="wrap masthead">
+      <slot name="masthead" />
+      <button
+        type="button"
+        class="button raised compact-toggle"
+        data-compact
+        aria-pressed="false"
+        hidden
+      >
+        Compact view
+      </button>
+    </header>
+    <main class="wrap" id="main">
+      <slot />
+    </main>
+    <script>
+      import '../scripts/site.ts'
+    </script>
+  </body>
+</html>

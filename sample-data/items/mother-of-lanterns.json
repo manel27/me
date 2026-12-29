@@ -1,0 +1,17 @@
+{
+  "type": "film",
+  "id": "8",
+  "title": "Mother of Lanterns",
+  "runs": [
+    {
+      "ended": "2026-11-15",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "favourite": true,
+  "tags": [
+    "drama"
+  ],
+  "review": "The scene where nobody blows out the lamps is the best thing I saw all year. Bring a tissue and somewhere to put it."
+}

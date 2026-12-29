@@ -1,0 +1,85 @@
+# Made by scripts/forms.ts. Change that file, not this one.
+name: "Add an item"
+description: "Only works for the owner of this site."
+title: "Add: "
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: "Type"
+      options:
+        - "Book"
+        - "Film"
+        - "TV"
+        - "Game"
+        - "Comic"
+    validations:
+      required: true
+  - type: input
+    id: title-or-link
+    attributes:
+      label: "Title or link"
+      description: "A link to the TMDB, IGDB, Open Library or Comic Vine page skips the question."
+    validations:
+      required: true
+  - type: input
+    id: season
+    attributes:
+      label: "Season"
+      description: "TV only. Just the number."
+  - type: dropdown
+    id: status
+    attributes:
+      label: "Status"
+      options:
+        - "In progress"
+        - "Finished"
+        - "Dropped"
+        - "Ongoing game"
+    validations:
+      required: true
+  - type: input
+    id: started
+    attributes:
+      label: "Started"
+      description: "Empty means today if it is in progress. 2026-12-24, 24/12/2026, 2026-12, 2026, today or yesterday."
+  - type: input
+    id: finished-or-dropped
+    attributes:
+      label: "Finished or dropped"
+      description: "Leave empty if it is in progress or you forget."
+  - type: dropdown
+    id: rating
+    attributes:
+      label: "Rating"
+      options:
+        - "Not rated"
+        - "10 · Perfect"
+        - "9 · Very good"
+        - "8 · Good"
+        - "7 · Good"
+        - "6 · Meh"
+        - "5 · Meh"
+        - "4 · Bad"
+        - "3 · Very bad"
+        - "2 · Very bad"
+        - "1 · Very bad"
+      default: 0
+  - type: dropdown
+    id: favourite
+    attributes:
+      label: "Favourite"
+      options:
+        - "No"
+        - "Yes"
+      default: 0
+  - type: input
+    id: tags
+    attributes:
+      label: "Tags"
+      description: "Separated by commas."
+  - type: textarea
+    id: review
+    attributes:
+      label: "Review"
+      description: "Everyone can read this, including older versions."

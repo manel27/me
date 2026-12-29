@@ -1,0 +1,21 @@
+---
+import { level } from '../../lib/item.ts'
+import { url } from '../lib/library.ts'
+interface Props {
+  rating?: number
+  big?: boolean
+}
+const { rating, big } = Astro.props
+const l = rating && level(rating)
+---
+
+{l ? (
+  <span class:list={['rating', { big }]}>
+    <img src={url(`badges/${l.key}.svg`)} alt="" width="64" height="64" />
+    <span>
+      {l.label} <small>· {rating}</small>
+    </span>
+  </span>
+) : (
+  <span class="rating">Not rated</span>
+)}

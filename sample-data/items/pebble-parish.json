@@ -1,0 +1,17 @@
+{
+  "type": "game",
+  "id": "17",
+  "title": "Pebble Parish",
+  "endless": true,
+  "runs": [
+    {
+      "started": "2024-05-01"
+    }
+  ],
+  "rating": 8,
+  "tags": [
+    "building",
+    "calm"
+  ],
+  "review": "You run a village and the village does not care. No ending, no rush. I have built eleven benches."
+}

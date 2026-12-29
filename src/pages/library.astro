@@ -1,0 +1,87 @@
+---
+import { level, LEVELS, STATUSES, status, TYPES, years } from '../../lib/item.ts'
+import Pills from '../components/Pills.astro'
+import Tile from '../components/Tile.astro'
+import Page from '../layouts/Page.astro'
+import { byTitle } from '../lib/library.ts'
+
+const allYears = [...new Set(byTitle.flatMap(years))].sort().reverse()
+---
+
+<Page title="Library · me" current="library">
+  <Fragment slot="masthead">
+    <h1>Library</h1>
+    <p>Everything, with a verdict where I have one.</p>
+  </Fragment>
+  <form class="panel filters" data-filters aria-label="Filter the library" hidden>
+    <Pills
+      name="type"
+      legend="Type"
+      options={Object.entries(TYPES).map(([value, t]) => ({
+        value,
+        label: t.label,
+        icon: `icons/${value}.svg`,
+      }))}
+    />
+    <details>
+      <summary class="raised">Status, rating and year</summary>
+      <div class="filters">
+        <Pills
+          name="status"
+          legend="Status"
+          options={Object.entries(STATUSES).map(([value, label]) => ({ value, label }))}
+        />
+        <Pills
+          name="rating"
+          legend="Rating"
+          options={[
+            ...[...LEVELS]
+              .reverse()
+              .map((l) => ({ value: l.key, label: l.label, icon: `badges/${l.key}.svg` })),
+            { value: 'none', label: 'Not rated' },
+          ]}
+        />
+        <Pills
+          name="favourite"
+          legend="Favourites"
+          options={[{ value: 'yes', label: '♥ Favourites only' }]}
+        />
+        <Pills
+          name="year"
+          legend="Year I had it on"
+          options={allYears.map((y) => ({ value: y, label: y }))}
+        />
+      </div>
+    </details>
+    <p>
+      <button type="button" class="button raised" data-reset>
+        Clear filters
+      </button>
+    </p>
+  </form>
+  <section aria-label="Results">
+    <div role="status">
+      <h2 class="count" data-count>
+        {byTitle.length} {byTitle.length === 1 ? 'item' : 'items'}
+      </h2>
+    </div>
+    <div class="no-results" data-empty hidden>
+      <h3>No results</h3>
+      <p>Nothing matches that mix. Loosen a filter or clear them all.</p>
+    </div>
+    <ul class="tiles library">
+      {byTitle.map((entry) => (
+        <li
+          data-item
+          data-type={entry.type}
+          data-status={status(entry)}
+          data-rating={entry.rating ? level(entry.rating).key : 'none'}
+          data-favourite={entry.favourite ? 'yes' : 'no'}
+          data-year={years(entry).join(' ')}
+        >
+          <Tile entry={entry} mode="library" />
+        </li>
+      ))}
+    </ul>
+  </section>
+</Page>

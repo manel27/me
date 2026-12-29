@@ -1,0 +1,21 @@
+{
+  "type": "game",
+  "id": "16",
+  "title": "Lantern Courier",
+  "runs": [
+    {
+      "ended": "2023-06-04",
+      "outcome": "finished"
+    },
+    {
+      "started": "2026-12-05"
+    }
+  ],
+  "rating": 9,
+  "favourite": true,
+  "tags": [
+    "exploration",
+    "cosy"
+  ],
+  "review": "Delivering letters in the dark, again, on purpose. I know where every dog is now and I still flinch."
+}

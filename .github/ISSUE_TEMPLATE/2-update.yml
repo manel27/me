@@ -1,0 +1,65 @@
+# Made by scripts/forms.ts. Change that file, not this one.
+name: "Update an item"
+description: "Only works for the owner of this site."
+title: "Update: "
+body:
+  - type: input
+    id: which-item
+    attributes:
+      label: "Which item"
+      description: "Its title, or a link to its page here."
+    validations:
+      required: true
+  - type: dropdown
+    id: what-happened
+    attributes:
+      label: "What happened"
+      options:
+        - "Nothing, just editing"
+        - "Finished it"
+        - "Dropped it"
+        - "Started it again"
+        - "Stopped playing (ongoing game)"
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: "When"
+      description: "Empty means today. 2026-12-24, 24/12/2026, 2026-12, 2026, today or yesterday."
+  - type: dropdown
+    id: rating
+    attributes:
+      label: "Rating"
+      options:
+        - "No change"
+        - "10 · Perfect"
+        - "9 · Very good"
+        - "8 · Good"
+        - "7 · Good"
+        - "6 · Meh"
+        - "5 · Meh"
+        - "4 · Bad"
+        - "3 · Very bad"
+        - "2 · Very bad"
+        - "1 · Very bad"
+      default: 0
+  - type: dropdown
+    id: favourite
+    attributes:
+      label: "Favourite"
+      options:
+        - "No change"
+        - "Yes"
+        - "No"
+      default: 0
+  - type: input
+    id: tags
+    attributes:
+      label: "Tags"
+      description: "Replaces the old tags. Empty means no change."
+  - type: textarea
+    id: review
+    attributes:
+      label: "Review"
+      description: "Replaces the old review. Empty means no change. Everyone can read this, including older versions."

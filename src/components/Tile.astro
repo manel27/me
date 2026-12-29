@@ -1,0 +1,40 @@
+---
+import { ago, formatDate, lastFinished, open, seasonName, statusText } from '../../lib/item.ts'
+import { type Full, url } from '../lib/library.ts'
+import Chip from './Chip.astro'
+import Cover from './Cover.astro'
+import Rating from './Rating.astro'
+interface Props {
+  entry: Full
+  mode?: 'progress' | 'ongoing' | 'recent' | 'plain' | 'library'
+}
+const { entry, mode = 'plain' } = Astro.props
+const started = open(entry)?.started
+---
+
+<a
+  class:list={['tile', { raised: mode !== 'recent' }, `t-${entry.type}`]}
+  href={url(`items/${entry.slug}/`)}
+>
+  <span class="art">
+    <Cover entry={entry} eager={mode === 'progress'} />
+  </span>
+  <span class="meta">
+    <h3 class="tile-title">{entry.title}</h3>
+    {entry.type === 'tv' && <span class="show-name">{seasonName(entry)}</span>}
+    <Chip type={entry.type} />
+    {mode === 'progress' && started && (
+      <span class="when">
+        {statusText(entry)}, started{' '}
+        <time datetime={started} data-ago>
+          {ago(started)}
+        </time>
+      </span>
+    )}
+    {mode === 'ongoing' && <span class="when">Ongoing</span>}
+    {mode !== 'progress' && mode !== 'ongoing' && <Rating rating={entry.rating} />}
+    {mode === 'recent' && <span>{formatDate(lastFinished(entry))}</span>}
+    {mode === 'library' && <span>{statusText(entry)}</span>}
+    {mode === 'library' && entry.favourite && <span class="fav">♥ Favourite</span>}
+  </span>
+</a>

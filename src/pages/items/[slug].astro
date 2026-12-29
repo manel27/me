@@ -1,0 +1,154 @@
+---
+import { ago, history, level, name, open, repeats, status, statusText } from '../../../lib/item.ts'
+import { SOURCES } from '../../../lib/sources.ts'
+import Chip from '../../components/Chip.astro'
+import Cover from '../../components/Cover.astro'
+import Rating from '../../components/Rating.astro'
+import Page from '../../layouts/Page.astro'
+import { all, byTitle, type Full, url } from '../../lib/library.ts'
+
+export const getStaticPaths = () =>
+  all.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }))
+const { entry } = Astro.props as { entry: Full }
+
+const title = name(entry)
+const lines = history(entry)
+const started = open(entry)?.started
+const others = byTitle.filter(
+  (e) => e.type === 'tv' && entry.type === 'tv' && e.id === entry.id && e !== entry,
+)
+const paragraphs = entry.review
+  ?.split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean)
+const verdict = entry.rating ? `${level(entry.rating).label} · ${entry.rating}. ` : ''
+const summary = verdict + (paragraphs?.[0] ?? '')
+---
+
+<Page
+  title={`${title} · me`}
+  description={(summary.length > 200 ? `${summary.slice(0, 197)}…` : summary) || undefined}
+  current="library"
+  image={entry.cover}
+>
+  <a slot="masthead" class="button raised back-link" href={url('library/')}>
+    ← Library
+  </a>
+  <div class="detail">
+    <article class="panel review">
+      <Chip type={entry.type} />
+      <h1>{title}</h1>
+      <Rating rating={entry.rating} big />
+      {entry.favourite && <p class="fav">♥ Favourite</p>}
+      <div class="prose">
+        {paragraphs ? paragraphs.map((p) => <p>{p}</p>) : <p>No review for this one.</p>}
+      </div>
+    </article>
+    <figure class={`object t-${entry.type} ${entry.type === 'game' ? 'r34' : 'r23'}`} data-object>
+      <div class="stage">
+        <div class="box" data-view="front">
+          <div class="face front">
+            <Cover entry={entry} alt={`Cover of ${title}`} eager />
+          </div>
+          <div class="face spine" aria-hidden="true">
+            {title}
+          </div>
+          <div class="face edge" aria-hidden="true"></div>
+          <div class="face back" aria-hidden="true">
+            <p>
+              <strong>{repeats(entry)}</strong>
+            </p>
+            <ul>
+              {lines.map((l) => (
+                <li>{l}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="turns" role="group" aria-label="Turn the cover" hidden>
+        <button type="button" class="button raised" value="front" aria-pressed="true">
+          Front
+        </button>
+        <button type="button" class="button raised" value="spine" aria-pressed="false">
+          Spine
+        </button>
+        <button type="button" class="button raised" value="back" aria-pressed="false">
+          Back
+        </button>
+      </div>
+    </figure>
+    <section class="panel facts" aria-label="Details">
+      <h2>Status and history</h2>
+      <dl>
+        <div>
+          <dt>Status</dt>
+          <dd>
+            {statusText(entry)}
+            {status(entry) === 'progress' && started && (
+              <Fragment>
+                , started{' '}
+                <time datetime={started} data-ago>
+                  {ago(started)}
+                </time>
+              </Fragment>
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>Repeats</dt>
+          <dd>{repeats(entry)}</dd>
+        </div>
+      </dl>
+      <ul>
+        {lines.map((l) => (
+          <li>{l}</li>
+        ))}
+      </ul>
+      <h2>Details</h2>
+      <dl>
+        {entry.creator && (
+          <div>
+            <dt>Creator</dt>
+            <dd>{entry.creator}</dd>
+          </div>
+        )}
+        {entry.year && (
+          <div>
+            <dt>Year</dt>
+            <dd>{entry.year}</dd>
+          </div>
+        )}
+        {entry.tags?.length && (
+          <div>
+            <dt>Tags</dt>
+            <dd>
+              <ul class="tags">
+                {entry.tags.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        )}
+      </dl>
+      {others.length > 0 && (
+        <Fragment>
+          <h2>Other seasons</h2>
+          <ul>
+            {others.map((o) => (
+              <li>
+                <a href={url(`items/${o.slug}/`)}>{name(o)}</a>
+              </li>
+            ))}
+          </ul>
+        </Fragment>
+      )}
+      <p>
+        <a class="button raised" href={entry.source} rel="noreferrer">
+          Data source: {SOURCES[entry.type].name}
+        </a>
+      </p>
+    </section>
+  </div>
+</Page>

@@ -1,0 +1,35 @@
+---
+// A row of tiles that stops at `max` and links to the rest in the library.
+import { type Full, url } from '../lib/library.ts'
+import Tile from './Tile.astro'
+interface Props {
+  entries: Full[]
+  mode?: 'recent' | 'plain'
+  max: number
+  /** Library filter that shows them all, and what the link says. */
+  filter: string
+  what: string
+  empty: string
+  class?: string
+}
+const { entries, mode = 'plain', max, filter, what, empty, class: extra } = Astro.props
+---
+
+{entries.length ? (
+  <ul class:list={['tiles', extra]}>
+    {entries.slice(0, max).map((entry) => (
+      <li>
+        <Tile entry={entry} mode={mode} />
+      </li>
+    ))}
+  </ul>
+) : (
+  <p>{empty}</p>
+)}
+{entries.length > max && (
+  <p class="more">
+    <a class="button raised" href={url(`library/?${filter}`)}>
+      See all {entries.length} {what}
+    </a>
+  </p>
+)}

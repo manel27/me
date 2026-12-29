@@ -1,0 +1,151 @@
+{
+  "book:OL1W": {
+    "creator": "Professor H. L. Dunnock",
+    "year": 2011,
+    "url": "https://openlibrary.org/",
+    "cover": "sample:a-complete-and-largely-unnecessary-history-of-th"
+  },
+  "book:OL2W": {
+    "creator": "Rosa Aldana",
+    "year": 2016,
+    "url": "https://openlibrary.org/",
+    "cover": "sample:the-last-timetable"
+  },
+  "book:OL3W": {
+    "creator": "Imre Valk",
+    "year": 2022,
+    "url": "https://openlibrary.org/",
+    "cover": "sample:salt-for-the-orchard"
+  },
+  "book:OL4W": {
+    "creator": "Brent Callow",
+    "year": 2024,
+    "url": "https://openlibrary.org/",
+    "cover": "sample:unlock-your-morning-self"
+  },
+  "book:OL5W": {
+    "creator": "Teodora Quill",
+    "year": 2020,
+    "url": "https://openlibrary.org/",
+    "cover": "sample:nine-small-weathers"
+  },
+  "film:6": {
+    "creator": "Marjorie Penn",
+    "year": 1998,
+    "url": "https://www.themoviedb.org/",
+    "cover": "sample:the-tinsel-heist"
+  },
+  "film:7": {
+    "creator": "Dacian Roe",
+    "year": 2023,
+    "url": "https://www.themoviedb.org/",
+    "cover": "sample:orbit-of-regret"
+  },
+  "film:8": {
+    "creator": "Sunniva Haldorsen",
+    "year": 2019,
+    "url": "https://www.themoviedb.org/",
+    "cover": "sample:mother-of-lanterns"
+  },
+  "film:9": {
+    "creator": "Otto Brandvold",
+    "year": 2007,
+    "url": "https://www.themoviedb.org/",
+    "cover": "sample:gravel-kings"
+  },
+  "film:10": {
+    "creator": "Priya Nandakar",
+    "year": 2021,
+    "url": "https://www.themoviedb.org/",
+    "cover": "sample:a-field-guide-to-leaving"
+  },
+  "tv:900:1": {
+    "creator": "Helen Osei",
+    "year": 2021,
+    "url": "https://www.themoviedb.org/",
+    "cover": "sample:the-harbour-office-season-1"
+  },
+  "tv:900:2": {
+    "creator": "Helen Osei",
+    "year": 2022,
+    "url": "https://www.themoviedb.org/",
+    "cover": "sample:the-harbour-office-season-2"
+  },
+  "tv:913:1": {
+    "creator": "Kofi Marlin",
+    "year": 2024,
+    "url": "https://www.themoviedb.org/",
+    "cover": "sample:paws-of-fury-live-season-1"
+  },
+  "tv:914:1": {
+    "creator": "Ines Carvalho",
+    "year": 2025,
+    "url": "https://www.themoviedb.org/",
+    "cover": "sample:low-tide-season-1"
+  },
+  "tv:915:4": {
+    "creator": "Bram Ostler",
+    "year": 2018,
+    "url": "https://www.themoviedb.org/",
+    "cover": "sample:detective-plum-season-4"
+  },
+  "game:16": {
+    "creator": "Small Hours Studio",
+    "year": 2020,
+    "url": "https://www.igdb.com/",
+    "cover": "sample:lantern-courier"
+  },
+  "game:17": {
+    "creator": "Two Mugs Games",
+    "year": 2022,
+    "url": "https://www.igdb.com/",
+    "cover": "sample:pebble-parish"
+  },
+  "game:18": {
+    "creator": "Mossback",
+    "year": 2023,
+    "url": "https://www.igdb.com/",
+    "cover": "sample:deep-allotment"
+  },
+  "game:19": {
+    "creator": "Coinslot Mobile",
+    "year": 2021,
+    "url": "https://www.igdb.com/",
+    "cover": "sample:kingdom-tap"
+  },
+  "game:20": {
+    "creator": "Brickwit",
+    "year": 2025,
+    "url": "https://www.igdb.com/",
+    "cover": "sample:sir-jumpalot-s-ledge-emergency"
+  },
+  "game:21": {
+    "creator": "Ana Bellweather",
+    "year": 2018,
+    "url": "https://www.igdb.com/",
+    "cover": "sample:tidewright"
+  },
+  "comic:4050-22": {
+    "creator": "Juno Achterberg",
+    "year": 2019,
+    "url": "https://comicvine.gamespot.com/",
+    "cover": "sample:night-bus-almanac-night-bus-almanac-vol-1"
+  },
+  "comic:4050-23": {
+    "creator": "Juno Achterberg",
+    "year": 2020,
+    "url": "https://comicvine.gamespot.com/",
+    "cover": "sample:night-bus-almanac-night-bus-almanac-vol-2"
+  },
+  "comic:4050-24": {
+    "creator": "Des Mortlake",
+    "year": 2015,
+    "url": "https://comicvine.gamespot.com/",
+    "cover": "sample:captain-overdraft-vol-3"
+  },
+  "comic:4050-25": {
+    "creator": "Wren Ikeda",
+    "year": 2024,
+    "url": "https://comicvine.gamespot.com/"
+  }
+}

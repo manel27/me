@@ -1,0 +1,10 @@
+dist
+dist-sample
+.astro
+.cache
+data
+sample-data
+package-lock.json
+test-results
+playwright-report
+.github/ISSUE_TEMPLATE

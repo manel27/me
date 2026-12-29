@@ -1,0 +1,17 @@
+---
+// Decoration behind every page. Stacked layers give each shape its thickness.
+// The first seven show on phones, all twelve on wider screens.
+const shapes = ['cross', 'tv', 'circle', 'book', 'triangle', 'camera', 'square']
+---
+
+<div class="falling" aria-hidden="true">
+  {Array.from({ length: 12 }, (_, n) => (
+    <span class={`shape-${shapes[n % shapes.length]}`}>
+      <i />
+      <i />
+      <i />
+      <i />
+      <i />
+    </span>
+  ))}
+</div>
