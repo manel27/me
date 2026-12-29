@@ -225,7 +225,7 @@ export const slugify = (text: string) =>
     .slice(0, 60)
     .replace(/^-+|-+$/g, '')
 
-export type Action = 'none' | 'finish' | 'drop' | 'start' | 'retire'
+export type Action = 'none' | 'finish' | 'drop' | 'start' | 'ongoing' | 'retire'
 export interface Change {
   action?: Action
   date?: string
@@ -253,8 +253,19 @@ export function change(item: Item, c: Change, now = today()): Item {
       if (current) Object.assign(current, { ended: date, outcome: 'finished' })
       else next.runs.push({ ended: date, outcome: 'finished' })
       break
+    case 'ongoing':
+      if (item.type !== 'game') throw new Error('Only games can be ongoing.')
+      if (!current) throw new Error(`${name(item)} is not in progress.`)
+      if (item.endless) throw new Error(`${name(item)} is already an ongoing game.`)
+      if (finishes(item).length)
+        throw new Error(`${name(item)} has been finished before, so it can't be an ongoing game.`)
+      if (c.date) throw new Error('Leave the date empty: the game keeps the start date it has.')
+      next.endless = true
+      break
     case 'drop':
     case 'retire':
+      if (c.action === 'retire' && !item.endless)
+        throw new Error(`${name(item)} is not an ongoing game.`)
       if (!current) throw new Error(`${name(item)} is not in progress.`)
       Object.assign(current, { ended: date, outcome: item.endless ? 'retired' : 'dropped' })
       break

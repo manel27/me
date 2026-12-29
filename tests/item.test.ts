@@ -69,6 +69,31 @@ test('an ongoing game retires, comes back as ongoing, and is never finished or d
   assert.equal(status(r), 'retired')
   assert.equal(status(change(r, { action: 'start' }, NOW)), 'ongoing')
 })
+test('a game in progress can become ongoing, and nothing else can', () => {
+  const ongoing = { action: 'ongoing' as const }
+  const x = change(game([{ started: '2026-07' }], { rating: 9 }), ongoing, NOW)
+  assert.equal(status(x), 'ongoing')
+  assert.deepEqual([x.runs, x.rating], [[{ started: '2026-07' }], 9])
+  assert.throws(() => change(x, ongoing, NOW), /already/)
+  for (const type of ['film', 'book', 'tv', 'comic'] as const)
+    assert.throws(
+      () => change({ ...film([{ started: '2026' }]), type }, ongoing, NOW),
+      /Only games can be ongoing/,
+    )
+  assert.throws(() => change(game([done('2025')]), ongoing, NOW), /not in progress/)
+  assert.throws(
+    () => change(game([done('2025'), { started: '2026' }]), ongoing, NOW),
+    /finished before/,
+  )
+  assert.throws(
+    () => change(game([{ started: '2026' }]), { ...ongoing, date: '2026-02' }, NOW),
+    /date/,
+  )
+})
+test('only an ongoing game can be stopped, so nothing is dropped by mistake', () => {
+  for (const x of [film([{ started: '2026' }]), game([{ started: '2026' }])])
+    assert.throws(() => change(x, { action: 'retire' }, NOW), /not an ongoing game/)
+})
 test('changes that make no sense are refused', () => {
   const open = film([{ started: '2026-12-01' }])
   assert.throws(() => change(open, { action: 'start' }, NOW), /already have/)
