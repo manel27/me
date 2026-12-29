@@ -1,7 +1,7 @@
 // Everything the pages know: the owner's entries joined with the details fetched by scripts/meta.ts.
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { finishes, lastFinished, level, name, open, status } from '../../lib/item.ts'
+import { byFinish, level, name, open, status } from '../../lib/item.ts'
 import { type Meta } from '../../lib/sources.ts'
 import { type Entry, readAll } from '../../lib/store.ts'
 import { metaKey } from '../../lib/meta.ts'
@@ -46,9 +46,7 @@ export const inProgress = byTitle
   .sort((a, b) => open(a)!.started!.localeCompare(open(b)!.started!))
 export const ongoing = byTitle.filter((e) => status(e) === 'ongoing')
 // Something being repeated belongs to "In progress", not here.
-export const recent = byTitle
-  .filter((e) => status(e) === 'finished' && finishes(e).length && lastFinished(e))
-  .sort((a, b) => lastFinished(b).localeCompare(lastFinished(a)))
+export const recent = byTitle.filter((e) => status(e) === 'finished').sort(byFinish)
 export const favourites = newest.filter((e) => e.favourite)
 const rated = (key: string) => newest.filter((e) => e.rating && level(e.rating).key === key)
 export const perfect = rated('perfect')

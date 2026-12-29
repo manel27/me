@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
   ago,
+  byFinish,
   change,
   history,
   type Item,
@@ -30,6 +31,13 @@ const game = (runs: Item['runs'], more: Partial<Item> = {}): Item => ({
 })
 const done = (ended?: string) => ({ ended, outcome: 'finished' as const })
 
+test('finished items without a date are listed after the dated ones', () => {
+  const items = [film([done()]), film([done('2024')]), film([done('2025-12-24')])]
+  assert.deepEqual(
+    items.sort(byFinish).map((x) => x.runs[0].ended),
+    ['2025-12-24', '2024', undefined],
+  )
+})
 test('a Christmas film keeps every finish date when it is repeated', () => {
   let x = film([done('2024-12-24')])
   x = change(x, { action: 'finish', date: '2025-12-24' }, NOW)
