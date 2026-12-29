@@ -18,7 +18,7 @@ Everything in both branches is public for good, including old versions of review
 
 - **PC:** `npm run me`
 - **Phone:** open an issue with the "Add an item" or "Update an item" form. The bot replies with the
-  matches; answer with a number. It only listens to the owner of the repository.
+  matches; answer with a number, or with a link to the right page. It only listens to the owner of the repository.
 
 Finishing something that isn't in progress logs a repeat, for example this year's viewing of a Christmas film.
 

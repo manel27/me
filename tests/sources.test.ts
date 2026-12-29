@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { afterEach, test } from 'node:test'
 import type { Item } from '../lib/item.ts'
 import { refresh } from '../lib/meta.ts'
-import { fromLink, lookup, search } from '../lib/sources.ts'
+import { fromLink, lookup, search, seriesAndNumber } from '../lib/sources.ts'
 
 const real = globalThis.fetch
 afterEach(() => void (globalThis.fetch = real))
@@ -38,6 +38,56 @@ test('TMDB seasons use the season poster and year', async () => {
     cover: 'https://image.tmdb.org/t/p/w500/s2.jpg',
     url: 'https://www.themoviedb.org/tv/5/season/2',
   })
+})
+test('a comic with a number finds that book, collected volumes first', async () => {
+  const asked: string[] = []
+  const volume = (id: number, name: string, n: number) => ({ id, name, count_of_issues: n })
+  globalThis.fetch = (async (input: any) => {
+    const url = new URL(String(input))
+    if (url.pathname.includes('/search/')) {
+      asked.push(url.searchParams.get('query')!)
+      return Response.json({
+        status_code: 1,
+        results: [volume(1, 'Saga', 72), volume(2, 'Saga', 12), volume(3, 'Vinland Saga', 29)],
+      })
+    }
+    assert.equal(url.searchParams.get('filter'), 'volume:1|2|3,issue_number:1')
+    const book = (id: number, name: string, v: number, series: string) => ({
+      id,
+      name,
+      issue_number: '1',
+      volume: { id: v, name: series },
+    })
+    return Response.json({
+      status_code: 1,
+      results: [
+        book(30, 'Volume 1', 3, 'Vinland Saga'),
+        book(10, 'Chapter One', 1, 'Saga'),
+        book(20, 'Volume One', 2, 'Saga'),
+      ],
+    })
+  }) as typeof fetch
+  const found = await search('comic', 'Saga 1')
+  assert.deepEqual(asked, ['Saga'])
+  assert.deepEqual(
+    found.map((m) => m.id),
+    ['4000-20', '4000-10', '4000-30'],
+  )
+  assert.deepEqual([found[0].title, found[0].hint], ['Saga: Volume One', '12 in series'])
+})
+test('the number in a comic title is understood however it is typed', () => {
+  for (const text of [
+    'Saga 1',
+    'Saga vol. 1',
+    'Saga Volume 01',
+    'Saga #1',
+    'Saga, Vol 1',
+    'Saga vol.1',
+  ])
+    assert.deepEqual(seriesAndNumber(text), { series: 'Saga', number: 1 }, text)
+  assert.deepEqual(seriesAndNumber('Y: The Last Man 2'), { series: 'Y: The Last Man', number: 2 })
+  for (const text of ['Watchmen', '300', 'Batman: Year One', 'Marvel 1602', 'X-Men'])
+    assert.equal(seriesAndNumber(text), undefined, text)
 })
 test('a link is found however GitHub writes it', async () => {
   const link = 'https://www.themoviedb.org/movie/129-spirited-away'

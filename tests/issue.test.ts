@@ -31,10 +31,10 @@ const updated = (v: Record<string, string>) =>
 const tools = (more: Partial<Tools> = {}): Tools => ({
   entries: () => readAll('sample-data'),
   search: async () => [
-    { id: '10', title: 'Dune', hint: '1984' },
+    { id: '10', title: 'Dune', hint: '1984', url: 'https://www.themoviedb.org/movie/10' },
     { id: '20', title: 'Dune [x](http://evil) @someone', hint: '2021' },
   ],
-  fromLink: async (_, text) => (text.startsWith('http') ? { id: '99' } : undefined),
+  fromLink: async (_, text) => (text.includes('https://') ? { id: '99' } : undefined),
   lookup: async ({ id }) => ({ title: `Title ${id}` }),
   ...more,
 })
@@ -50,8 +50,12 @@ test('adding asks which match, and a reply of 2 picks the second', async () => {
   const first = await handle({ body: text }, tools())
   assert.equal(first.do, 'ask')
   if (first.do !== 'ask') return
-  assert.match(first.question, /1\. Dune \(1984\)/)
-  assert.doesNotMatch(first.question, /[^\\]\]\(/, 'a title cannot add a link')
+  assert.match(first.question, /1\. \[Dune\]\(https:\/\/www\.themoviedb\.org\/movie\/10\) \(1984\)/)
+  assert.doesNotMatch(first.question, /[^\\]\]\(http:\/\/evil/, 'a title cannot add a link')
+  assert.match(
+    first.question,
+    /\[Search TMDB\]\(https:\/\/www\.themoviedb\.org\/search\/movie\?query=Dune\)/,
+  )
   assert.ok(!first.question.includes('@someone'), 'a title cannot mention people')
   const offered = recall(`${first.question}\n\n${remember(first.ids)}`)
   const second = await handle({ body: text, reply: ' 2 ', offered }, tools())
@@ -72,6 +76,17 @@ test('a link skips the question', async () => {
     tools(),
   )
   assert.equal(r.do === 'add' && r.item.id, '99')
+})
+test('a link can be sent as a reply, after a list or after nothing was found', async () => {
+  const reply = '[the page](https://www.themoviedb.org/movie/99)'
+  for (const offered of [['10', '20'], undefined]) {
+    const r = await handle({ body: added({ Rating: '8 · Good' }), reply, offered }, tools())
+    assert.equal(r.do === 'add' && `${r.item.id} ${r.item.rating}`, '99 8')
+  }
+  await assert.rejects(
+    handle({ body: added({ 'Title or link': 'Dune (x)' }) }, tools({ search: async () => [] })),
+    /Nothing found.*search\/movie\?query=Dune\+%28x%29\)/,
+  )
 })
 test('ordinary comments and unrelated issues do nothing; a wrong number is explained', async () => {
   assert.equal(

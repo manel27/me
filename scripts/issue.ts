@@ -61,6 +61,8 @@ try {
   const message = (e as Error).message
   appendFileSync(process.env.GITHUB_STEP_SUMMARY ?? '/dev/null', `${message}\n`)
   console.error(message)
-  await say(`That didn't work: ${message}\n\nEdit the form above and save it to try again.`)
+  await say(
+    `That didn't work: ${message}\n\nYou can also edit the form above and save it to try again.`,
+  )
   process.exitCode = 1
 }

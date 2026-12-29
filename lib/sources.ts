@@ -7,6 +7,8 @@ export interface Match {
   title: string
   /** Extra words that tell two matches apart: year, author, publisher. */
   hint: string
+  /** Its page at the source, to check it is the right one. */
+  url?: string
 }
 /** What the site shows but the data branch doesn't store. */
 export interface Meta {
@@ -23,6 +25,17 @@ export const SOURCES: Record<Type, { name: string; url: string }> = {
   game: { name: 'IGDB', url: 'https://www.igdb.com/' },
   comic: { name: 'Comic Vine', url: 'https://comicvine.gamespot.com/' },
 }
+
+/** The source's own search page, with the title already typed in. */
+export const searchPage = (type: Type, text: string) =>
+  ({
+    book: 'https://openlibrary.org/search?',
+    film: 'https://www.themoviedb.org/search/movie?',
+    tv: 'https://www.themoviedb.org/search/tv?',
+    game: 'https://www.igdb.com/search?',
+    comic: 'https://comicvine.gamespot.com/search/?',
+  })[type] +
+  new URLSearchParams({ [type === 'film' || type === 'tv' ? 'query' : 'q']: text }).toString()
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 const key = (env: string) => {
@@ -119,6 +132,43 @@ const issueTitle = (r: any) => {
     : `${series}: ${r.name}`
 }
 
+export function seriesAndNumber(text: string) {
+  const m = text
+    .trim()
+    .match(/^(.*?\S)[\s,:-]*?(?:\s|#)(?:(?:volume|vol|book|tpb)\b\.?\s*)?#?(\d{1,3})$/i)
+  return m ? { series: m[1], number: Number(m[2]) } : undefined
+}
+/** "Saga 1" or "Saga vol. 1": Comic Vine's search ignores the number, so find the series, then that book. */
+async function comicByNumber(text: string): Promise<Match[]> {
+  const m = seriesAndNumber(text)
+  if (!m) return []
+  const series: any[] = await vine('search', { resources: 'volume', query: m.series, limit: '20' })
+  if (!series.length) return []
+  const books: any[] = await vine('issues', {
+    filter: `volume:${series.map((s) => s.id).join('|')},issue_number:${m.number}`,
+    limit: '100',
+  })
+  const plain = (s: string) => s.toLowerCase().replace(/^the |[^\p{L}\p{N}]/gu, '')
+  // Collected volumes of the series that was asked for come first, single issues last.
+  const score = (b: any) =>
+    (plain(b.volume.name) === plain(m.series) ? 4 : 0) +
+    (/\b(vol|volume|book|tpb)\b/i.test(b.name ?? '') ? 2 : 0) +
+    (b.name && !/\b(chapter|part|pt)\b/i.test(b.name) ? 1 : 0)
+  const place = (b: any) => series.findIndex((s) => s.id === b.volume.id)
+  return books
+    .sort((a, b) => score(b) - score(a) || place(a) - place(b))
+    .slice(0, 12)
+    .map((b) => {
+      const s = series[place(b)]
+      return {
+        id: `4000-${b.id}`,
+        title: issueTitle(b),
+        hint: hint(s?.publisher?.name, year(b.cover_date), s && `${s.count_of_issues} in series`),
+        url: b.site_detail_url,
+      }
+    })
+}
+
 export async function search(type: Type, text: string): Promise<Match[]> {
   switch (type) {
     case 'film':
@@ -128,6 +178,7 @@ export async function search(type: Type, text: string): Promise<Match[]> {
         id: String(r.id),
         title: r.title ?? r.name,
         hint: hint(year(r.release_date ?? r.first_air_date)),
+        url: `https://www.themoviedb.org/${type === 'film' ? 'movie' : 'tv'}/${r.id}`,
       }))
     }
     case 'book':
@@ -135,18 +186,20 @@ export async function search(type: Type, text: string): Promise<Match[]> {
         id: r.key.split('/').pop(),
         title: r.title,
         hint: hint(r.author_name?.[0], r.first_publish_year),
+        url: `https://openlibrary.org${r.key}`,
       }))
     case 'game': {
       const safe = text.replace(/["\\;]/g, ' ')
       const games = await igdb(
         // Without DLC (1), mods (5), seasons (7), packs (13), updates (14) and special editions, which
         // crowd out the game itself. A link still reaches any of them.
-        `search "${safe}"; fields name,first_release_date,platforms.abbreviation; ` +
+        `search "${safe}"; fields name,url,first_release_date,platforms.abbreviation; ` +
           'where game_type != (1,5,7,13,14) & version_parent = null; limit 8;',
       )
       return games.map((g) => ({
         id: String(g.id),
         title: g.name,
+        url: g.url,
         hint: hint(
           unixYear(g.first_release_date),
           g.platforms
@@ -158,6 +211,8 @@ export async function search(type: Type, text: string): Promise<Match[]> {
       }))
     }
     case 'comic': {
+      const numbered = await comicByNumber(text)
+      if (numbered.length) return numbered
       const found = await vine('search', { resources: 'volume,issue', query: text, limit: '20' })
       return found.slice(0, 12).map((r: any) =>
         r.resource_type === 'volume'
@@ -165,11 +220,13 @@ export async function search(type: Type, text: string): Promise<Match[]> {
               id: `4050-${r.id}`,
               title: r.name,
               hint: hint(r.publisher?.name, r.start_year, `${r.count_of_issues} in series`),
+              url: r.site_detail_url,
             }
           : {
               id: `4000-${r.id}`,
               title: issueTitle(r),
               hint: hint('single book', year(r.cover_date)),
+              url: r.site_detail_url,
             },
       )
     }
