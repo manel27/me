@@ -39,6 +39,18 @@ test('TMDB seasons use the season poster and year', async () => {
     url: 'https://www.themoviedb.org/tv/5/season/2',
   })
 })
+test('a link is found however GitHub writes it', async () => {
+  const link = 'https://www.themoviedb.org/movie/129-spirited-away'
+  for (const text of [
+    link,
+    `[Spirited Away](${link})`,
+    `[${link}](${link})`,
+    `<${link}>`,
+    ` ${link}\n`,
+  ])
+    assert.deepEqual(await fromLink('film', text), { id: '129' }, text)
+  assert.equal(await fromLink('film', 'Spirited Away (2001)'), undefined)
+})
 test('the game search leaves out packs, seasons and special editions', async () => {
   let query = ''
   globalThis.fetch = (async (input: any, init: any) => {

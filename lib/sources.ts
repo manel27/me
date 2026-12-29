@@ -181,8 +181,9 @@ export async function fromLink(
   type: Type,
   text: string,
 ): Promise<{ id: string; season?: number } | undefined> {
-  const link = text.trim()
-  if (!/^https?:\/\/\S+$/.test(link)) return
+  // GitHub writes a link pasted over selected text as [words](address).
+  const link = text.match(/https?:\/\/[^\s<>()]+/)?.[0]
+  if (!link) return
   const { hostname, pathname } = new URL(link)
   const host = hostname.replace(/^www\./, '')
   let m: RegExpMatchArray | null
