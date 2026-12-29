@@ -139,7 +139,10 @@ export async function search(type: Type, text: string): Promise<Match[]> {
     case 'game': {
       const safe = text.replace(/["\\;]/g, ' ')
       const games = await igdb(
-        `search "${safe}"; fields name,first_release_date,platforms.abbreviation; limit 8;`,
+        // Without DLC (1), mods (5), seasons (7), packs (13), updates (14) and special editions, which
+        // crowd out the game itself. A link still reaches any of them.
+        `search "${safe}"; fields name,first_release_date,platforms.abbreviation; ` +
+          'where game_type != (1,5,7,13,14) & version_parent = null; limit 8;',
       )
       return games.map((g) => ({
         id: String(g.id),
@@ -178,8 +181,9 @@ export async function fromLink(
   type: Type,
   text: string,
 ): Promise<{ id: string; season?: number } | undefined> {
-  const link = text.trim()
-  if (!/^https?:\/\/\S+$/.test(link)) return
+  // GitHub writes a link pasted over selected text as [words](address).
+  const link = text.match(/https?:\/\/[^\s<>()]+/)?.[0]
+  if (!link) return
   const { hostname, pathname } = new URL(link)
   const host = hostname.replace(/^www\./, '')
   let m: RegExpMatchArray | null
