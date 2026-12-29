@@ -62,7 +62,7 @@ export function parseRating(text: string): number | undefined {
   throw new Error(`"${text}" is not a rating.`)
 }
 
-/** Accepts 2026-12-24, 24/12/2026, 24.12.2026, 2026-12, 2026, today and yesterday. */
+/** Accepts 2026-12-24, 24/12/2026, 24.12.2026, 2026-12, 12/2026, 2026, today and yesterday. */
 export function parseDate(text: string, now = today()): string | undefined {
   const t = text.trim().toLowerCase()
   if (!t) return
@@ -70,6 +70,15 @@ export function parseDate(text: string, now = today()): string | undefined {
   if (t === 'yesterday') return new Date(Date.parse(now) - 86_400_000).toISOString().slice(0, 10)
   const m = t.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/)
   if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`
+  const month = t.match(/^(\d{1,2})[/.-](\d{4})$/)
+  if (month) return `${month[2]}-${month[1].padStart(2, '0')}`
+  const iso = t.match(/^(\d{4})[/.-](\d{1,2})(?:[/.-](\d{1,2}))?$/)
+  if (iso)
+    return iso
+      .slice(1)
+      .filter(Boolean)
+      .map((n) => n.padStart(2, '0'))
+      .join('-')
   return t // checked, with a clear message, by problems()
 }
 

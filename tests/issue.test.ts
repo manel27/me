@@ -148,6 +148,10 @@ test('dates can be typed several ways', () => {
   assert.equal(parseDate('3/1/2026'), '2026-01-03')
   assert.equal(parseDate('yesterday', '2026-01-01'), '2025-12-31')
   assert.equal(parseDate(' '), undefined)
+  for (const text of ['2025-1', '2025-01', '1/2025', '2025/1'])
+    assert.equal(parseDate(text), '2025-01')
+  assert.equal(parseDate('2025-1-3'), '2025-01-03')
+  assert.equal(parseDate('2025'), '2025')
 })
 test('entries never overwrite each other and duplicates are refused', () => {
   const dir = mkdtempSync(join(tmpdir(), 'me-'))
