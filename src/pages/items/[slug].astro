@@ -58,7 +58,7 @@ const summary = verdict + ((!entry.spoilers && paragraphs?.[0]) || '')
       <div class="prose">
         {entry.spoilers ? (
           <details>
-            <summary>This review has spoilers</summary>
+            <summary class="button raised">This review has spoilers: show or hide</summary>
             {paragraphs?.map((p) => (
               <p>{p}</p>
             ))}

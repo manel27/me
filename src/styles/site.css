@@ -634,11 +634,8 @@ button.button {
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
-.prose summary {
-  cursor: pointer;
-  font-weight: 700;
-  min-height: 44px;
-  align-content: center;
+.prose details[open] summary {
+  margin-bottom: var(--s4);
 }
 .prose p:last-child {
   margin: 0;
