@@ -2,6 +2,8 @@
 import {
   ago,
   average,
+  finishes,
+  formatYear,
   history,
   level,
   name,
@@ -143,10 +145,12 @@ const summary = verdict + ((!entry.spoilers && paragraphs?.[0]) || '')
             )}
           </dd>
         </div>
-        <div>
-          <dt>Repeats</dt>
-          <dd>{repeats(entry)}</dd>
-        </div>
+        {finishes(entry).length > 0 && (
+          <div>
+            <dt>Times finished</dt>
+            <dd>{finishes(entry).length}</dd>
+          </div>
+        )}
       </dl>
       <ul>
         {lines.map((l) => (
@@ -164,7 +168,7 @@ const summary = verdict + ((!entry.spoilers && paragraphs?.[0]) || '')
         {entry.year && (
           <div>
             <dt>Year</dt>
-            <dd>{entry.year}</dd>
+            <dd>{formatYear(entry.year)}</dd>
           </div>
         )}
         {entry.platform && (
@@ -198,11 +202,13 @@ const summary = verdict + ((!entry.spoilers && paragraphs?.[0]) || '')
           </ul>
         </Fragment>
       )}
-      <p>
-        <a class="button raised" href={entry.source} rel="noreferrer">
-          Data source: {SOURCES[entry.type].name}
-        </a>
-      </p>
+      {entry.source && (
+        <p>
+          <a class="button raised" href={entry.source} rel="noreferrer">
+            Data source: {SOURCES[entry.type].name}
+          </a>
+        </p>
+      )}
     </section>
   </div>
 </Page>

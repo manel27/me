@@ -43,9 +43,18 @@ export interface Run {
   outcome?: 'finished' | 'dropped' | 'retired'
 }
 
+/** Facts the owner gives, used instead of what the source says. */
+export interface Details {
+  creator?: string
+  /** Negative means BC. */
+  year?: number
+  /** A picture in public/covers. */
+  cover?: string
+}
+
 export interface Item {
   type: Type
-  /** The entry's id at its source: TMDB, IGDB, Open Library or Comic Vine. */
+  /** Its id at TMDB, IGDB, Open Library or Comic Vine, or "own-…" when the source doesn't have it. */
   id: string
   title: string
   /** TV only. */
@@ -64,7 +73,11 @@ export interface Item {
   review?: string
   /** The review gives the plot away, so its page hides it until asked. */
   spoilers?: boolean
+  details?: Details
 }
+
+/** An entry its source doesn't have: everything about it comes from the owner. */
+export const isOwn = (item: Pick<Item, 'id'>) => /^own-[a-z0-9-]+$/.test(item.id)
 
 const ID: Record<Type, RegExp> = {
   book: /^OL\d+W$/,
@@ -102,11 +115,12 @@ export function problems(item: Item, now = today()): string[] {
   if (!item || typeof item !== 'object') return ['The entry is not an object.']
   if (!Object.hasOwn(TYPES, item.type)) return [`Unknown type "${item.type}".`]
   const known =
-    'type id title season endless runs rating scores platform favourite tags review spoilers'.split(
+    'type id title season endless runs rating scores platform favourite tags review spoilers details'.split(
       ' ',
     )
   for (const key of Object.keys(item)) if (!known.includes(key)) out.push(`Unknown field "${key}".`)
-  if (!ID[item.type].test(item.id)) out.push(`"${item.id}" is not a valid ${item.type} id.`)
+  if (!ID[item.type].test(item.id) && !isOwn(item))
+    out.push(`"${item.id}" is not a valid ${item.type} id.`)
   if (typeof item.title !== 'string' || !item.title.trim()) out.push('The title is missing.')
   if (
     item.type === 'tv'
@@ -128,6 +142,16 @@ export function problems(item: Item, now = today()): string[] {
   }
   if (item.review !== undefined && typeof item.review !== 'string')
     out.push('The review must be text.')
+  if (item.details !== undefined) {
+    const { creator, year, cover, ...rest } = item.details ?? {}
+    if (
+      Object.keys(rest).length ||
+      (creator !== undefined && typeof creator !== 'string') ||
+      (year !== undefined && !Number.isInteger(year)) ||
+      (cover !== undefined && !/^[a-z0-9-]+\.(webp|png|jpg)$/.test(cover))
+    )
+      out.push('Details are a creator, a year and the file name of a cover.')
+  }
   if (item.spoilers && !item.review) out.push('Spoilers need a review.')
   if (
     item.tags &&
@@ -241,6 +265,8 @@ export function history(item: Item): string[] {
     return [...start, `${label ? `${label} dropped` : word}: ${when(run.ended)}`]
   })
 }
+
+export const formatYear = (year: number) => (year < 0 ? `${-year} BC` : String(year))
 
 export function repeats(item: Item) {
   const done = finishes(item).length

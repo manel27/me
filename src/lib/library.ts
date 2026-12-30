@@ -1,7 +1,7 @@
 // Everything the pages know: the owner's entries joined with the details fetched by scripts/meta.ts.
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { byFinish, level, name, open, status } from '../../lib/item.ts'
+import { byFinish, isOwn, level, name, open, status } from '../../lib/item.ts'
 import { type Meta } from '../../lib/sources.ts'
 import { type Entry, readAll } from '../../lib/store.ts'
 import { metaKey } from '../../lib/meta.ts'
@@ -15,19 +15,21 @@ if (!existsSync(metaFile))
   throw new Error(`${metaFile} is missing. Run "npm run build", which makes it.`)
 const metas: Record<string, Meta> = JSON.parse(readFileSync(metaFile, 'utf8'))
 
-export type Full = Entry & Omit<Meta, 'url'> & { source: string }
+export type Full = Entry & Omit<Meta, 'url'> & { source?: string }
 
 /** An address inside this site, whatever the base path is. */
 export const url = (path = '') => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path}`
 
 export const all: Full[] = readAll(dataDir).map((entry) => {
-  const meta = metas[metaKey(entry)]
+  const meta: Partial<Meta> | undefined = isOwn(entry) ? {} : metas[metaKey(entry)]
   if (!meta) throw new Error(`No details for ${name(entry)}. Run "npm run build" again.`)
   const { url: source, ...rest } = meta
   let cover = rest.cover
   if (cover?.startsWith('sample:')) cover = url(`sample-covers/${cover.slice(7)}.svg`)
   if (entry.type === 'comic' && !SHOW_COMIC_COVERS) cover = undefined
-  return { ...entry, ...rest, cover: cover || undefined, source }
+  const { cover: own, ...facts } = entry.details ?? {}
+  if (own) cover = url(`covers/${own}`)
+  return { ...entry, ...rest, ...facts, cover: cover || undefined, source }
 })
 
 const sortTitle = (e: Full) => e.title.toLowerCase().replace(/^(the|an?) /, '')

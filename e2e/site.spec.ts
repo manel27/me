@@ -134,6 +134,7 @@ test('the cover turns, and the history on its back is also in the page', async (
   await page.getByRole('button', { name: 'Back' }).click()
   await expect(page.locator('.box')).toHaveAttribute('data-view', 'back')
   await expect(page.locator('.facts')).toContainText('Rewatch 4: 24 December 2026')
+  await expect(page.locator('.facts')).toContainText('Times finished5')
 })
 test('a game shows its scores, their average and the platform', async ({ page }) => {
   await page.goto('items/tidewright/')

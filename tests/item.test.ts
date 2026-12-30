@@ -4,6 +4,7 @@ import {
   ago,
   average,
   byFinish,
+  formatYear,
   change,
   history,
   type Item,
@@ -151,11 +152,18 @@ test('bad entries are caught', () => {
     film([done('2026')], { endless: true }),
     game([done('2026')], { endless: true }),
     film([done('2026')], { spoilers: true }),
+    film([done('2026')], { details: { cover: '../x.png' } }),
+    film([done('2026')], { details: { year: 19.5 } }),
     { ...film([done('2026')]), type: 'tv' as const },
     { ...film([done('2026')]), id: '../x' },
     { ...film([done('2026')]), nots: 1 } as Item,
   ])
     assert.notDeepEqual(problems(bad, NOW), [], JSON.stringify(bad))
+})
+test('an entry the source does not have, and a corrected year, are allowed', () => {
+  assert.deepEqual(problems(game([done('2024')], { id: 'own-pokemon-prism' }), NOW), [])
+  assert.deepEqual(problems(film([done()], { details: { year: -750, creator: 'H' } }), NOW), [])
+  assert.deepEqual([formatYear(-750), formatYear(1955)], ['750 BC', '1955'])
 })
 test('every rating from 1 to 10 has the name the owner chose', () => {
   assert.deepEqual(
