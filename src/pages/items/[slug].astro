@@ -5,6 +5,7 @@ import {
   finishes,
   formatYear,
   history,
+  issuesAverage,
   level,
   name,
   open,
@@ -38,6 +39,8 @@ const scores = (Object.keys(PARTS) as (keyof typeof PARTS)[]).flatMap((k) => {
   const n = entry.scores?.[k]
   return n === undefined ? [] : [{ label: PARTS[k], n }]
 })
+const issues = issuesAverage(entry)
+const rated = entry.issues?.filter((i) => i.rating).length
 const verdict = entry.rating ? `${level(entry.rating).label} · ${entry.rating}. ` : ''
 const summary = verdict + ((!entry.spoilers && paragraphs?.[0]) || '')
 ---
@@ -55,7 +58,7 @@ const summary = verdict + ((!entry.spoilers && paragraphs?.[0]) || '')
     <article class="panel review">
       <Chip type={entry.type} />
       <h1>{title}</h1>
-      <Rating rating={entry.rating} big />
+      {(entry.rating || !entry.issues) && <Rating rating={entry.rating} big />}
       {entry.favourite && <p class="fav">♥ Favourite</p>}
       <div class="prose">
         {entry.spoilers ? (
@@ -68,7 +71,7 @@ const summary = verdict + ((!entry.spoilers && paragraphs?.[0]) || '')
         ) : paragraphs ? (
           paragraphs.map((p) => <p>{p}</p>)
         ) : (
-          !scores.length && <p>No review for this one.</p>
+          !scores.length && !entry.issues && <p>No review for this one.</p>
         )}
       </div>
       {entry.scores && (
@@ -91,6 +94,36 @@ const summary = verdict + ((!entry.spoilers && paragraphs?.[0]) || '')
             Average {average(entry.scores)}.
             {entry.rating && ' The rating at the top is my own call, not a sum.'}
           </p>
+        </section>
+      )}
+      {entry.issues && (
+        <section class="issues" aria-labelledby="h-issues">
+          <h2 id="h-issues">Issues I read</h2>
+          {issues && (
+            <p>
+              Average {issues}, from {rated} rated {rated === 1 ? 'issue' : 'issues'}.
+            </p>
+          )}
+          <ul>
+            {entry.issues.map((i) => (
+              <li>
+                <strong>{/^\d/.test(i.number) ? `#${i.number}` : i.number}</strong>
+                {i.rating ? (
+                  <span>
+                    <img
+                      src={url(`badges/${level(i.rating).key}.svg`)}
+                      alt={level(i.rating).label}
+                      width="28"
+                      height="28"
+                    />
+                    {i.rating}
+                  </span>
+                ) : (
+                  <span>Not rated</span>
+                )}
+              </li>
+            ))}
+          </ul>
         </section>
       )}
     </article>

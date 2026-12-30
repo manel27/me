@@ -1,5 +1,13 @@
 ---
-import { ago, formatDate, lastFinished, open, seasonName, statusText } from '../../lib/item.ts'
+import {
+  ago,
+  formatDate,
+  issuesAverage,
+  lastFinished,
+  open,
+  seasonName,
+  statusText,
+} from '../../lib/item.ts'
 import { type Full, url } from '../lib/library.ts'
 import Chip from './Chip.astro'
 import Cover from './Cover.astro'
@@ -10,6 +18,7 @@ interface Props {
 }
 const { entry, mode = 'plain' } = Astro.props
 const started = open(entry)?.started
+const issues = entry.rating ? undefined : issuesAverage(entry)
 ---
 
 <a
@@ -32,7 +41,9 @@ const started = open(entry)?.started
       </span>
     )}
     {mode === 'ongoing' && <span class="when">Ongoing</span>}
-    {mode !== 'progress' && mode !== 'ongoing' && <Rating rating={entry.rating} />}
+    {mode !== 'progress' &&
+      mode !== 'ongoing' &&
+      (issues ? <span>Issues average {issues}</span> : <Rating rating={entry.rating} />)}
     {mode === 'recent' && lastFinished(entry) && <span>{formatDate(lastFinished(entry))}</span>}
     {mode === 'library' && <span>{statusText(entry)}</span>}
     {mode === 'library' && entry.favourite && <span class="fav">♥ Favourite</span>}

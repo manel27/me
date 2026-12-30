@@ -1,0 +1,56 @@
+{
+  "type": "comic",
+  "id": "4050-26",
+  "title": "Sergeant Soup",
+  "runs": [],
+  "issues": [
+    {
+      "number": "1",
+      "rating": 7
+    },
+    {
+      "number": "2",
+      "rating": 8
+    },
+    {
+      "number": "3",
+      "rating": 8
+    },
+    {
+      "number": "4"
+    },
+    {
+      "number": "5",
+      "rating": 6
+    },
+    {
+      "number": "6",
+      "rating": 9
+    },
+    {
+      "number": "7",
+      "rating": 10
+    },
+    {
+      "number": "8",
+      "rating": 7
+    },
+    {
+      "number": "9",
+      "rating": 7
+    },
+    {
+      "number": "10",
+      "rating": 8
+    },
+    {
+      "number": "11",
+      "rating": 5
+    },
+    {
+      "number": "12",
+      "rating": 8
+    }
+  ],
+  "review": "#7: The one with the ladle. Read it standing up."
+}

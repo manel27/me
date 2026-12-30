@@ -39,7 +39,7 @@ export const byTitle = [...all].sort(
     (a.season ?? 0) - (b.season ?? 0),
 )
 
-const latest = (e: Full) => open(e)?.started ?? e.runs.at(-1)!.ended ?? ''
+const latest = (e: Full) => open(e)?.started ?? e.runs.at(-1)?.ended ?? ''
 const newest = [...byTitle].sort((a, b) => latest(b).localeCompare(latest(a)))
 
 // Longest-running first: those are the ones to finish.
