@@ -118,14 +118,15 @@ async function updateOne() {
     const action = ACTIONS[label]
     if (action === 'none') return true
     if (action === 'ongoing')
-      return going && item.type === 'game' && !item.endless && !finishes(item).length
+      return item.type === 'game' && !item.endless && (going || finishes(item).length)
     if (action === 'retire') return going && item.endless
     if (action === 'drop') return going && !item.endless
     if (action === 'start') return !going
     return !item.endless
   })
   f['What happened'] = await choose('What happened?', possible)
-  if (!['none', 'ongoing'].includes(ACTIONS[f['What happened']]))
+  const action = ACTIONS[f['What happened']]
+  if (action !== 'none' && !(action === 'ongoing' && going))
     f.When = await ask('When? (Enter for today):')
   f.Rating = await choose('Rating?', RATINGS, 'no change')
   const fav = await ask(`Favourite? (y/n, Enter to leave it ${item.favourite ? 'on' : 'off'})`)

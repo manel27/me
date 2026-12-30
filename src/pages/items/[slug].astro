@@ -1,5 +1,16 @@
 ---
-import { ago, history, level, name, open, repeats, status, statusText } from '../../../lib/item.ts'
+import {
+  ago,
+  average,
+  history,
+  level,
+  name,
+  open,
+  PARTS,
+  repeats,
+  status,
+  statusText,
+} from '../../../lib/item.ts'
 import { SOURCES } from '../../../lib/sources.ts'
 import Chip from '../../components/Chip.astro'
 import Cover from '../../components/Cover.astro'
@@ -21,8 +32,12 @@ const paragraphs = entry.review
   ?.split(/\n\s*\n/)
   .map((p) => p.trim())
   .filter(Boolean)
+const scores = (Object.keys(PARTS) as (keyof typeof PARTS)[]).flatMap((k) => {
+  const n = entry.scores?.[k]
+  return n === undefined ? [] : [{ label: PARTS[k], n }]
+})
 const verdict = entry.rating ? `${level(entry.rating).label} · ${entry.rating}. ` : ''
-const summary = verdict + (paragraphs?.[0] ?? '')
+const summary = verdict + ((!entry.spoilers && paragraphs?.[0]) || '')
 ---
 
 <Page
@@ -41,8 +56,41 @@ const summary = verdict + (paragraphs?.[0] ?? '')
       <Rating rating={entry.rating} big />
       {entry.favourite && <p class="fav">♥ Favourite</p>}
       <div class="prose">
-        {paragraphs ? paragraphs.map((p) => <p>{p}</p>) : <p>No review for this one.</p>}
+        {entry.spoilers ? (
+          <details>
+            <summary class="button raised">This review has spoilers: show or hide</summary>
+            {paragraphs?.map((p) => (
+              <p>{p}</p>
+            ))}
+          </details>
+        ) : paragraphs ? (
+          paragraphs.map((p) => <p>{p}</p>)
+        ) : (
+          !scores.length && <p>No review for this one.</p>
+        )}
       </div>
+      {entry.scores && (
+        <section class="scores" aria-labelledby="h-scores">
+          <h2 id="h-scores">Scores</h2>
+          <dl>
+            {scores.map(({ label, n }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>
+                  <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+                    <rect width={n * 10} height="10" />
+                  </svg>
+                  {n}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p>
+            Average {average(entry.scores)}.
+            {entry.rating && ' The rating at the top is my own call, not a sum.'}
+          </p>
+        </section>
+      )}
     </article>
     <figure class={`object t-${entry.type} ${entry.type === 'game' ? 'r34' : 'r23'}`} data-object>
       <div class="stage">
@@ -117,6 +165,12 @@ const summary = verdict + (paragraphs?.[0] ?? '')
           <div>
             <dt>Year</dt>
             <dd>{entry.year}</dd>
+          </div>
+        )}
+        {entry.platform && (
+          <div>
+            <dt>Played on</dt>
+            <dd>{entry.platform}</dd>
           </div>
         )}
         {entry.tags?.length && (

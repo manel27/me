@@ -9,6 +9,12 @@
     }
   ],
   "rating": 7,
+  "scores": {
+    "gameplay": 8,
+    "soundtrack": 6.5,
+    "art": 7
+  },
+  "platform": "PC",
   "tags": [
     "farming"
   ],

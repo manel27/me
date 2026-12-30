@@ -630,8 +630,48 @@ button.button {
   line-height: 1.65;
   margin-top: var(--s5);
 }
+.prose p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.prose details[open] summary {
+  margin-bottom: var(--s4);
+}
 .prose p:last-child {
   margin: 0;
+}
+.scores {
+  margin-top: var(--s6);
+  max-width: 66ch;
+}
+.scores dl {
+  display: grid;
+  gap: var(--s2);
+  margin: var(--s4) 0;
+}
+.scores dl > div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  align-items: center;
+  gap: var(--s3);
+}
+.scores dt {
+  font: 800 var(--text-s)/1.4 var(--font-title);
+}
+.scores dd {
+  display: grid;
+  grid-template-columns: 1fr 2rem;
+  align-items: center;
+  gap: var(--s3);
+  margin: 0;
+  font-weight: 700;
+}
+.scores svg {
+  width: 100%;
+  height: 12px;
+  border-radius: var(--r-pill);
+  background: var(--line);
+  fill: var(--game);
 }
 .facts {
   grid-area: facts;
