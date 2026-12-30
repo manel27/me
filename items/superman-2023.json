@@ -1,0 +1,41 @@
+{
+  "type": "comic",
+  "id": "4050-148476",
+  "title": "Superman (2023)",
+  "runs": [],
+  "issues": [
+    {
+      "number": "31"
+    },
+    {
+      "number": "32"
+    },
+    {
+      "number": "33"
+    },
+    {
+      "number": "34",
+      "rating": 5
+    },
+    {
+      "number": "35",
+      "rating": 7
+    },
+    {
+      "number": "36",
+      "rating": 8
+    },
+    {
+      "number": "37",
+      "rating": 6
+    },
+    {
+      "number": "38",
+      "rating": 8
+    },
+    {
+      "number": "39",
+      "rating": 10
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "type": "comic",
+  "id": "4050-170313",
+  "title": "Iron Man (2026)",
+  "runs": [],
+  "issues": [
+    {
+      "number": "1",
+      "rating": 8
+    },
+    {
+      "number": "2",
+      "rating": 3
+    },
+    {
+      "number": "3",
+      "rating": 6
+    },
+    {
+      "number": "4",
+      "rating": 6
+    },
+    {
+      "number": "5",
+      "rating": 6
+    },
+    {
+      "number": "6",
+      "rating": 7
+    },
+    {
+      "number": "7",
+      "rating": 6
+    },
+    {
+      "number": "8",
+      "rating": 5
+    }
+  ]
+}

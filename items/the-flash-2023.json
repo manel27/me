@@ -1,0 +1,37 @@
+{
+  "type": "comic",
+  "id": "4050-153720",
+  "title": "The Flash (2023)",
+  "runs": [],
+  "issues": [
+    {
+      "number": "26"
+    },
+    {
+      "number": "27"
+    },
+    {
+      "number": "28"
+    },
+    {
+      "number": "29",
+      "rating": 5
+    },
+    {
+      "number": "30",
+      "rating": 6
+    },
+    {
+      "number": "31",
+      "rating": 9
+    },
+    {
+      "number": "32",
+      "rating": 7
+    },
+    {
+      "number": "33",
+      "rating": 6
+    }
+  ]
+}

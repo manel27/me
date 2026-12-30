@@ -1,0 +1,24 @@
+{
+  "type": "comic",
+  "id": "4050-170100",
+  "title": "Logan: Black, White & Blood",
+  "runs": [],
+  "issues": [
+    {
+      "number": "1",
+      "rating": 6
+    },
+    {
+      "number": "2",
+      "rating": 5
+    },
+    {
+      "number": "3",
+      "rating": 4
+    },
+    {
+      "number": "4",
+      "rating": 4
+    }
+  ]
+}

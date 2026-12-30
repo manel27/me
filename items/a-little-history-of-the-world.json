@@ -11,5 +11,8 @@
       "outcome": "finished"
     }
   ],
-  "rating": 10
+  "rating": 10,
+  "details": {
+    "year": 1936
+  }
 }

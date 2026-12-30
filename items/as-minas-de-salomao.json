@@ -8,5 +8,8 @@
       "outcome": "finished"
     }
   ],
-  "rating": 6
+  "rating": 6,
+  "details": {
+    "year": 1885
+  }
 }

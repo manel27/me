@@ -1,0 +1,26 @@
+{
+  "type": "comic",
+  "id": "4050-150428",
+  "title": "Titans (2023)",
+  "runs": [],
+  "issues": [
+    {
+      "number": "28"
+    },
+    {
+      "number": "29"
+    },
+    {
+      "number": "30",
+      "rating": 5
+    },
+    {
+      "number": "31",
+      "rating": 2
+    },
+    {
+      "number": "32",
+      "rating": 6
+    }
+  ]
+}
