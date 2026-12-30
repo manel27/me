@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "1204680",
+  "title": "Coyote vs. Acme",
+  "runs": [
+    {
+      "ended": "2026-08-30",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

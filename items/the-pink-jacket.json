@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "1000486",
+  "title": "The Pink Jacket",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

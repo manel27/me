@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "687163",
+  "title": "Project Hail Mary",
+  "runs": [
+    {
+      "ended": "2026-04-11",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10
+}

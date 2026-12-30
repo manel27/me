@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "515001",
+  "title": "Jojo Rabbit",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

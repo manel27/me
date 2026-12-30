@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "872585",
+  "title": "Oppenheimer",
+  "runs": [
+    {
+      "ended": "2023-07-28",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "18254",
+  "title": "Reds",
+  "runs": [
+    {
+      "ended": "2022-10-15",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

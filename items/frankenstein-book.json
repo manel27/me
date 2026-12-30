@@ -1,0 +1,12 @@
+{
+  "type": "book",
+  "id": "OL450063W",
+  "title": "Frankenstein",
+  "runs": [
+    {
+      "ended": "2025-10-30",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

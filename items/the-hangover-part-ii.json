@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "45243",
+  "title": "The Hangover Part II",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

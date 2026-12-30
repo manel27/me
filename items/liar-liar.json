@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "1624",
+  "title": "Liar Liar",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

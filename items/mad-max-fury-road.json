@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "76341",
+  "title": "Mad Max: Fury Road",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

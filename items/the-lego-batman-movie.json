@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "324849",
+  "title": "The Lego Batman Movie",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

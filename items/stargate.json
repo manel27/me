@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "2164",
+  "title": "Stargate",
+  "runs": [
+    {
+      "ended": "2026-08-20",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

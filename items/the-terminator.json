@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "218",
+  "title": "The Terminator",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

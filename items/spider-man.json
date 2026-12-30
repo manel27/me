@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "557",
+  "title": "Spider-Man",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

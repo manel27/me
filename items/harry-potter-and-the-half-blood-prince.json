@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "767",
+  "title": "Harry Potter and the Half-Blood Prince",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "9928",
+  "title": "Robots",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

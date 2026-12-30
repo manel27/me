@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "593",
+  "title": "Solaris",
+  "runs": [
+    {
+      "ended": "2026-05-04",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5
+}

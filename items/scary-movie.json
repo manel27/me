@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "4247",
+  "title": "Scary Movie",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

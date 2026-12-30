@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "4011",
+  "title": "Beetlejuice",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

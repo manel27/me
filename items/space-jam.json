@@ -1,0 +1,15 @@
+{
+  "type": "film",
+  "id": "2300",
+  "title": "Space Jam",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2026-07-07",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

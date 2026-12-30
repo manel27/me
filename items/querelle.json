@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "42135",
+  "title": "Querelle",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 2
+}

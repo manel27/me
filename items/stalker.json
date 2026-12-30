@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "1398",
+  "title": "Stalker",
+  "runs": [
+    {
+      "ended": "2025-05-28",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4
+}

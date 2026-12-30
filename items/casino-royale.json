@@ -1,0 +1,15 @@
+{
+  "type": "film",
+  "id": "36557",
+  "title": "Casino Royale",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2025-12-23",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

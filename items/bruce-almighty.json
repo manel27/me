@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "310",
+  "title": "Bruce Almighty",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

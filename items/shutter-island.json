@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "11324",
+  "title": "Shutter Island",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

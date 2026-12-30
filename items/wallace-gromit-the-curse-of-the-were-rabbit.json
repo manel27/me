@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "533",
+  "title": "Wallace & Gromit: The Curse of the Were-Rabbit",
+  "runs": [
+    {
+      "ended": "2022-10-08",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

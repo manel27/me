@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "2268",
+  "title": "The Golden Compass",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 3
+}

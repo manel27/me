@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "950028",
+  "title": "The Invite",
+  "runs": [
+    {
+      "ended": "2026-11-21",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10
+}

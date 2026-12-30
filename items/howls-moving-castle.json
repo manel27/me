@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "4935",
+  "title": "Howl's Moving Castle",
+  "runs": [
+    {
+      "ended": "2022-11-23",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

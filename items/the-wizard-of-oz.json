@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "630",
+  "title": "The Wizard of Oz",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

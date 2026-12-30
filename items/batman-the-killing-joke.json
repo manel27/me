@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "382322",
+  "title": "Batman: The Killing Joke",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

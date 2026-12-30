@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "123663",
+  "title": "The Girl Next Door",
+  "runs": [
+    {
+      "ended": "2023-06-10",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "25468",
+  "title": "My Dinner with Andre",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

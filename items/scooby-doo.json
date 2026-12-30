@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "9637",
+  "title": "Scooby-Doo",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

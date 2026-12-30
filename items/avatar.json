@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "19995",
+  "title": "Avatar",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "968",
+  "title": "Dog Day Afternoon",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4
+}

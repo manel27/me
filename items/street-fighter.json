@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "11667",
+  "title": "Street Fighter",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4
+}

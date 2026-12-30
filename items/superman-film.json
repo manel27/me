@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "1061474",
+  "title": "Superman",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10
+}

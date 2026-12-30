@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "101",
+  "title": "Léon: The Professional",
+  "runs": [
+    {
+      "ended": "2022-06-11",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

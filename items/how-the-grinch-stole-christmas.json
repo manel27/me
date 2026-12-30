@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "8871",
+  "title": "How the Grinch Stole Christmas",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10
+}

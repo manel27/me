@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "9388",
+  "title": "Thank You for Smoking",
+  "runs": [
+    {
+      "ended": "2022-09-10",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5
+}

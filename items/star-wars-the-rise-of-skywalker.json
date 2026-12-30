@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "181812",
+  "title": "Star Wars: The Rise of Skywalker",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 3
+}

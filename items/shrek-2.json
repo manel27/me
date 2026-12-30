@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "809",
+  "title": "Shrek 2",
+  "runs": [
+    {
+      "ended": "2022-12-31",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10
+}

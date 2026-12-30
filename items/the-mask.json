@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "854",
+  "title": "The Mask",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

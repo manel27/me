@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "123025",
+  "title": "Batman: The Dark Knight Returns, Part 1",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "1281",
+  "title": "Bean",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

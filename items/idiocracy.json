@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "7512",
+  "title": "Idiocracy",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

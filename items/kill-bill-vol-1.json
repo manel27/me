@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "24",
+  "title": "Kill Bill: Vol. 1",
+  "runs": [
+    {
+      "ended": "2022-07-30",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "828",
+  "title": "The Day the Earth Stood Still",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

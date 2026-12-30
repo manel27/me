@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "10674",
+  "title": "Mulan",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

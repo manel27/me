@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "9327",
+  "title": "The Nutty Professor",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

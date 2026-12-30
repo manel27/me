@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "129",
+  "title": "Spirited Away",
+  "runs": [
+    {
+      "ended": "2022-10-25",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

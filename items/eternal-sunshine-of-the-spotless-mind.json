@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "38",
+  "title": "Eternal Sunshine of the Spotless Mind",
+  "runs": [
+    {
+      "ended": "2022-08-28",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "278",
+  "title": "The Shawshank Redemption",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "9387",
+  "title": "Conan the Barbarian",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4
+}

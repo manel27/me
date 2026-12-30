@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "1281331",
+  "title": "The Social Reckoning",
+  "runs": [
+    {
+      "ended": "2026-10-15",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "10110",
+  "title": "Empire of the Sun",
+  "runs": [
+    {
+      "ended": "2022-11-12",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4
+}

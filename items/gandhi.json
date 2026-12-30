@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "783",
+  "title": "Gandhi",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "420818",
+  "title": "The Lion King",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 2
+}

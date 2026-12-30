@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "10228",
+  "title": "Pokémon: The First Movie",
+  "runs": [
+    {
+      "ended": "2026-12-25",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

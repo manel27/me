@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "485942",
+  "title": "Batman Ninja",
+  "runs": [
+    {
+      "ended": "2026-05-24",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4
+}

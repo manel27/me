@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "925",
+  "title": "Do the Right Thing",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 3
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "9297",
+  "title": "Monster House",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 3
+}

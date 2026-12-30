@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "345",
+  "title": "Eyes Wide Shut",
+  "runs": [
+    {
+      "ended": "2026-11-15",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

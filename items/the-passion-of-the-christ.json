@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "615",
+  "title": "The Passion of the Christ",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

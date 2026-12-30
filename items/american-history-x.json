@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "73",
+  "title": "American History X",
+  "runs": [
+    {
+      "ended": "2022-07-23",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

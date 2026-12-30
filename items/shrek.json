@@ -1,0 +1,16 @@
+{
+  "type": "film",
+  "id": "808",
+  "title": "Shrek",
+  "runs": [
+    {
+      "ended": "2022-12-31",
+      "outcome": "finished"
+    },
+    {
+      "ended": "2026-09-12",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10
+}

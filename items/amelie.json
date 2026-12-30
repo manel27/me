@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "194",
+  "title": "Amélie",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

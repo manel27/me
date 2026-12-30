@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "42681",
+  "title": "Filme da Treta",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10
+}

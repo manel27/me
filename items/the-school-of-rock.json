@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "1584",
+  "title": "The School of Rock",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "8193",
+  "title": "Napoleon Dynamite",
+  "runs": [
+    {
+      "ended": "2026-09-04",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4
+}

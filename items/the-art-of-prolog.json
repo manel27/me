@@ -1,0 +1,12 @@
+{
+  "type": "book",
+  "id": "OL3961566W",
+  "title": "The Art of Prolog",
+  "runs": [
+    {
+      "ended": "2022-05-24",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

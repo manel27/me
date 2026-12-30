@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "321528",
+  "title": "Batman vs. Robin",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

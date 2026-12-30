@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "298618",
+  "title": "The Flash",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 2
+}

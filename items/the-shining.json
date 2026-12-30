@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "694",
+  "title": "The Shining",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

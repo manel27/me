@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "380",
+  "title": "Rain Man",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

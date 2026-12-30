@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "3933",
+  "title": "Corpse Bride",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

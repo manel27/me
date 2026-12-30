@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "503354",
+  "title": "Looney Tunes 50th Anniversary",
+  "runs": [
+    {
+      "ended": "2026-11-01",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "10588",
+  "title": "The Cat in the Hat",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "921452",
+  "title": "Jeanne du Barry",
+  "runs": [
+    {
+      "ended": "2026-12-12",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

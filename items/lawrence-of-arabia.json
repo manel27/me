@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "947",
+  "title": "Lawrence of Arabia",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

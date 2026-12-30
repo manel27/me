@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "9040",
+  "title": "Serpico",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "9513",
+  "title": "Garfield: A Tail of Two Kitties",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

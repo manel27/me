@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "395991",
+  "title": "Only the Brave",
+  "runs": [
+    {
+      "ended": "2022-09-24",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4
+}

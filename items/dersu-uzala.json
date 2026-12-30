@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "9764",
+  "title": "Dersu Uzala",
+  "runs": [
+    {
+      "ended": "2022-10-23",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4
+}

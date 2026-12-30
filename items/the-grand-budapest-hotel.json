@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "120467",
+  "title": "The Grand Budapest Hotel",
+  "runs": [
+    {
+      "ended": "2022-07-16",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

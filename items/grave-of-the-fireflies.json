@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "12477",
+  "title": "Grave of the Fireflies",
+  "runs": [
+    {
+      "ended": "2022-09-03",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

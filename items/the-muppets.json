@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "64328",
+  "title": "The Muppets",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

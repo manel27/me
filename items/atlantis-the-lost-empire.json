@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "10865",
+  "title": "Atlantis: The Lost Empire",
+  "runs": [
+    {
+      "ended": "2022-08-07",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5
+}

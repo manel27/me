@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "701387",
+  "title": "Bugonia",
+  "runs": [
+    {
+      "ended": "2026-01-04",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5
+}

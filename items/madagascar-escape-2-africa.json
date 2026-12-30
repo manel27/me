@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "10527",
+  "title": "Madagascar: Escape 2 Africa",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

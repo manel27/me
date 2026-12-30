@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "223702",
+  "title": "Sausage Party",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

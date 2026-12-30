@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "260514",
+  "title": "Cars 3",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

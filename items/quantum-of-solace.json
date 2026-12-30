@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "10764",
+  "title": "Quantum of Solace",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

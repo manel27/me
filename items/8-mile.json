@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "65",
+  "title": "8 Mile",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

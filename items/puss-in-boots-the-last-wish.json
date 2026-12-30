@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "315162",
+  "title": "Puss in Boots: The Last Wish",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10
+}

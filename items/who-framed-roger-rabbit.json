@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "856",
+  "title": "Who Framed Roger Rabbit",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

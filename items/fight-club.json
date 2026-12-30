@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "550",
+  "title": "Fight Club",
+  "runs": [
+    {
+      "ended": "2023-02-25",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

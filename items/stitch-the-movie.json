@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "15567",
+  "title": "Stitch! The Movie",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

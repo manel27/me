@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "3170",
+  "title": "Bambi",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

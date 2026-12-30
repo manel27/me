@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "20352",
+  "title": "Despicable Me",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

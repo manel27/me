@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "671",
+  "title": "Harry Potter and the Philosopher's Stone",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

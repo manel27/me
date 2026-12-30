@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "747",
+  "title": "Shaun of the Dead",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

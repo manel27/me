@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "274",
+  "title": "The Silence of the Lambs",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

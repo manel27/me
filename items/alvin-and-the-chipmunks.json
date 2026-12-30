@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "6477",
+  "title": "Alvin and the Chipmunks",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "22538",
+  "title": "Scott Pilgrim vs. the World",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

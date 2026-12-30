@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "20504",
+  "title": "The Book of Eli",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "9487",
+  "title": "A Bug's Life",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

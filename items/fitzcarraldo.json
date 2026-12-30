@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "9343",
+  "title": "Fitzcarraldo",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

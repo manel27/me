@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "76600",
+  "title": "Avatar: The Way of Water",
+  "runs": [
+    {
+      "ended": "2022-12-23",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5
+}

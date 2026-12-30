@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "1907",
+  "title": "The Beach",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4
+}

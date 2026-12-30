@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "9502",
+  "title": "Kung Fu Panda",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10
+}

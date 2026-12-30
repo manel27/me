@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "77",
+  "title": "Memento",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10
+}

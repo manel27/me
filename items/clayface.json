@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "1400940",
+  "title": "Clayface",
+  "runs": [
+    {
+      "ended": "2026-10-22",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

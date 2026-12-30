@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "149",
+  "title": "Akira",
+  "runs": [
+    {
+      "ended": "2022-06-25",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

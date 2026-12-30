@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "20526",
+  "title": "TRON: Legacy",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

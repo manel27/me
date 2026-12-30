@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "2493",
+  "title": "The Princess Bride",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

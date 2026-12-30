@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "20007",
+  "title": "The Bugs Bunny/Road Runner Movie",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

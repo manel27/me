@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "621",
+  "title": "Grease",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

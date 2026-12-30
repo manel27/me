@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "453",
+  "title": "A Beautiful Mind",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

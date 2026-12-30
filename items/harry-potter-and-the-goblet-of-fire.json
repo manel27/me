@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "674",
+  "title": "Harry Potter and the Goblet of Fire",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

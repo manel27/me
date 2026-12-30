@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "1930",
+  "title": "The Amazing Spider-Man",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "406",
+  "title": "La Haine",
+  "runs": [
+    {
+      "ended": "2022-12-03",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

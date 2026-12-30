@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "556574",
+  "title": "Hamilton",
+  "runs": [
+    {
+      "ended": "2026-02-10",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

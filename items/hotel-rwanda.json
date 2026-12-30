@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "205",
+  "title": "Hotel Rwanda",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

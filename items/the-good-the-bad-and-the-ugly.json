@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "429",
+  "title": "The Good, the Bad and the Ugly",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

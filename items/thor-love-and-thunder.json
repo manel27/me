@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "616037",
+  "title": "Thor: Love and Thunder",
+  "runs": [
+    {
+      "ended": "2022-07-15",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 2
+}

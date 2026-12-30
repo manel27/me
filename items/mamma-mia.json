@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "11631",
+  "title": "Mamma Mia!",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

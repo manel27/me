@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "8839",
+  "title": "Casper",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 3
+}

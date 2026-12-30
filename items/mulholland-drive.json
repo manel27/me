@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "1018",
+  "title": "Mulholland Drive",
+  "runs": [
+    {
+      "ended": "2026-10-07",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

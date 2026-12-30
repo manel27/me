@@ -1,0 +1,16 @@
+{
+  "type": "film",
+  "id": "1003596",
+  "title": "Avengers: Doomsday",
+  "runs": [
+    {
+      "ended": "2026-12-16",
+      "outcome": "finished"
+    },
+    {
+      "ended": "2026-12-24",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

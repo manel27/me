@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "936075",
+  "title": "Michael",
+  "runs": [
+    {
+      "ended": "2026-07-11",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5
+}

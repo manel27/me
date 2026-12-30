@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "273248",
+  "title": "The Hateful Eight",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

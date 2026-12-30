@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "396616",
+  "title": "The King's Choice",
+  "runs": [
+    {
+      "ended": "2023-03-04",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

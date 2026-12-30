@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "545611",
+  "title": "Everything Everywhere All at Once",
+  "runs": [
+    {
+      "ended": "2023-03-11",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

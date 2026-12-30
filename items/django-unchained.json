@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "68718",
+  "title": "Django Unchained",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

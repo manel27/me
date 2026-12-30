@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "122",
+  "title": "The Lord of the Rings: The Return of the King",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

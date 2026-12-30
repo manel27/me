@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "162",
+  "title": "Edward Scissorhands",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

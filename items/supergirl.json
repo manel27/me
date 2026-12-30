@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "1081003",
+  "title": "Supergirl",
+  "runs": [
+    {
+      "ended": "2026-06-27",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

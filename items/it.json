@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "346364",
+  "title": "IT",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5
+}

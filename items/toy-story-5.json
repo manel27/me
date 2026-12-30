@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "1084244",
+  "title": "Toy Story 5",
+  "runs": [
+    {
+      "ended": "2026-06-20",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

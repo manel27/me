@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "7552",
+  "title": "Fun with Dick and Jane",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

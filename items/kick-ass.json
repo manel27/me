@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "23483",
+  "title": "Kick-Ass",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

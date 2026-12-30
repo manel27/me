@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "1170608",
+  "title": "Dune: Part Three",
+  "runs": [
+    {
+      "ended": "2026-12-18",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

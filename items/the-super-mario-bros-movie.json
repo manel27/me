@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "502356",
+  "title": "The Super Mario Bros. Movie",
+  "runs": [
+    {
+      "ended": "2023-04-15",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

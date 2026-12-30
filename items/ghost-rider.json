@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "1250",
+  "title": "Ghost Rider",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5
+}

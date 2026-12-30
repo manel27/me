@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "114",
+  "title": "Pretty Woman",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

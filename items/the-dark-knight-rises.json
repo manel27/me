@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "49026",
+  "title": "The Dark Knight Rises",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

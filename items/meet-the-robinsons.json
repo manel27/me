@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "1267",
+  "title": "Meet the Robinsons",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

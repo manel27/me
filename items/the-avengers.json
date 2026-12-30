@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "24428",
+  "title": "The Avengers",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

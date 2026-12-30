@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "64246",
+  "title": "Colorful",
+  "runs": [
+    {
+      "ended": "2026-11-07",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

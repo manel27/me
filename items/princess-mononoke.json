@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "128",
+  "title": "Princess Mononoke",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 2
+}

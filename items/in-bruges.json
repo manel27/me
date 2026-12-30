@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "8321",
+  "title": "In Bruges",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 2
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "424694",
+  "title": "Bohemian Rhapsody",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

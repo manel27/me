@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "1541",
+  "title": "Thelma & Louise",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

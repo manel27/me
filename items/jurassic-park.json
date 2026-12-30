@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "329",
+  "title": "Jurassic Park",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

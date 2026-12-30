@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "11918",
+  "title": "Superhero Movie",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

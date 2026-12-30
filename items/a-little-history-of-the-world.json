@@ -1,0 +1,15 @@
+{
+  "type": "book",
+  "id": "OL686184W",
+  "title": "A Little History of the World",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2021-09-25",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10
+}

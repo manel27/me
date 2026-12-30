@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "70160",
+  "title": "The Hunger Games",
+  "runs": [
+    {
+      "ended": "2026-11-28",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

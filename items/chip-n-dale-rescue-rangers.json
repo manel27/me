@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "420821",
+  "title": "Chip 'n Dale: Rescue Rangers",
+  "runs": [
+    {
+      "ended": "2022-09-11",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

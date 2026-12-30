@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "585",
+  "title": "Monsters, Inc.",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10
+}

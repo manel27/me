@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "10176",
+  "title": "The Quiet Earth",
+  "runs": [
+    {
+      "ended": "2025-05-24",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4
+}

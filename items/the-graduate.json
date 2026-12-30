@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "37247",
+  "title": "The Graduate",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

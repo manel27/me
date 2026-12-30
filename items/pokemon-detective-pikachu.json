@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "447404",
+  "title": "Pokémon Detective Pikachu",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

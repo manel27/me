@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "1878",
+  "title": "Fear and Loathing in Las Vegas",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "9342",
+  "title": "The Mask of Zorro",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "10201",
+  "title": "Yes Man",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

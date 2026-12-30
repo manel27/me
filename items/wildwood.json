@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "791523",
+  "title": "Wildwood",
+  "runs": [
+    {
+      "ended": "2026-11-05",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

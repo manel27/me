@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "18785",
+  "title": "The Hangover",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

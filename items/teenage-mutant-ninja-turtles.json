@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "98566",
+  "title": "Teenage Mutant Ninja Turtles",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

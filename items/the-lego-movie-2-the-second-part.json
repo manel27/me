@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "280217",
+  "title": "The Lego Movie 2: The Second Part",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5
+}

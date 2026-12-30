@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "280",
+  "title": "Terminator 2: Judgment Day",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

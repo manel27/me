@@ -1,0 +1,15 @@
+{
+  "type": "film",
+  "id": "1233413",
+  "title": "Sinners",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2026-01-31",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4
+}

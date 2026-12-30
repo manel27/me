@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "11970",
+  "title": "Hercules",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "152601",
+  "title": "Her",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

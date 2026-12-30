@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "389",
+  "title": "12 Angry Men",
+  "runs": [
+    {
+      "ended": "2022-07-09",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10
+}

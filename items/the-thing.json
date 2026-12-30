@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "1091",
+  "title": "The Thing",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

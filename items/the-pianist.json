@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "423",
+  "title": "The Pianist",
+  "runs": [
+    {
+      "ended": "2022-12-17",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10
+}

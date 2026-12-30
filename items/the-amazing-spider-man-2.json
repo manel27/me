@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "102382",
+  "title": "The Amazing Spider-Man 2",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

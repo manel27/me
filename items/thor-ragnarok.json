@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "284053",
+  "title": "Thor: Ragnarok",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

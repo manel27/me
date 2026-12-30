@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "11836",
+  "title": "The SpongeBob SquarePants Movie",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

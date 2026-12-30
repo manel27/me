@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "9603",
+  "title": "Clueless",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5
+}

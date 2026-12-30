@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "6479",
+  "title": "I Am Legend",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "72105",
+  "title": "Ted",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

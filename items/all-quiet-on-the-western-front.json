@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "49046",
+  "title": "All Quiet on the Western Front",
+  "runs": [
+    {
+      "ended": "2022-11-05",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "969681",
+  "title": "Spider-Man: Brand New Day",
+  "runs": [
+    {
+      "ended": "2026-07-30",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

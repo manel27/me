@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "785084",
+  "title": "The Whale",
+  "runs": [
+    {
+      "ended": "2023-03-10",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "787",
+  "title": "Mr. & Mrs. Smith",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

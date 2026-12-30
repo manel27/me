@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "57201",
+  "title": "The Lone Ranger",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7
+}

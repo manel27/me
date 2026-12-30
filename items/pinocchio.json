@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "10895",
+  "title": "Pinocchio",
+  "runs": [
+    {
+      "ended": "2022-10-09",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

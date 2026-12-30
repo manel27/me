@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "2062",
+  "title": "Ratatouille",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10
+}

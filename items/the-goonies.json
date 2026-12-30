@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "9340",
+  "title": "The Goonies",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

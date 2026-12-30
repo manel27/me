@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "348",
+  "title": "Alien",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9
+}

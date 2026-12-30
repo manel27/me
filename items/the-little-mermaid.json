@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "10144",
+  "title": "The Little Mermaid",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

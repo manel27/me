@@ -1,0 +1,12 @@
+{
+  "type": "film",
+  "id": "10501",
+  "title": "The Road to El Dorado",
+  "runs": [
+    {
+      "ended": "2022-09-17",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "9325",
+  "title": "The Jungle Book",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8
+}

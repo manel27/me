@@ -1,0 +1,11 @@
+{
+  "type": "film",
+  "id": "481848",
+  "title": "The Call of the Wild",
+  "runs": [
+    {
+      "outcome": "finished"
+    }
+  ],
+  "rating": 3
+}
