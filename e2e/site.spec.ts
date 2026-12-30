@@ -14,7 +14,14 @@ const test = base.extend<{ errors: string[] }>({
     { auto: true },
   ],
 })
-const PAGES = ['', 'library/', 'about/', 'items/the-last-timetable/', 'items/moss-marrow-vol-1/']
+const PAGES = [
+  '',
+  'library/',
+  'about/',
+  'items/the-last-timetable/',
+  'items/moss-marrow-vol-1/',
+  'items/tidewright/',
+]
 const moving = (page: Page) =>
   page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length)
 
@@ -127,6 +134,12 @@ test('the cover turns, and the history on its back is also in the page', async (
   await page.getByRole('button', { name: 'Back' }).click()
   await expect(page.locator('.box')).toHaveAttribute('data-view', 'back')
   await expect(page.locator('.facts')).toContainText('Rewatch 4: 24 December 2026')
+})
+test('a game shows its scores, their average and the platform', async ({ page }) => {
+  await page.goto('items/tidewright/')
+  await expect(page.locator('.scores dd')).toHaveText(['9', '9.5', '10', '10'])
+  await expect(page.locator('.scores')).toContainText('Average 9.63')
+  await expect(page.locator('.facts')).toContainText('Played on')
 })
 test('without JavaScript everything can be read and no dead buttons show', async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false })

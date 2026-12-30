@@ -27,6 +27,15 @@ export const STATUSES = {
 } as const
 export type Status = keyof typeof STATUSES
 
+/** Games only: what the owner scores apart from the rating, from 0 to 10. */
+export const PARTS = {
+  story: 'Story',
+  gameplay: 'Gameplay',
+  soundtrack: 'Soundtrack',
+  art: 'Art',
+} as const
+export type Scores = Partial<Record<keyof typeof PARTS, number>>
+
 /** One time through. No outcome means it is still going. Dates are YYYY, YYYY-MM or YYYY-MM-DD. */
 export interface Run {
   started?: string
@@ -44,7 +53,12 @@ export interface Item {
   /** Games with no ending. */
   endless?: boolean
   runs: Run[]
+  /** 1 to 10, in halves. */
   rating?: number
+  /** Games only. */
+  scores?: Scores
+  /** Games only: what it was played on, as the owner wrote it. */
+  platform?: string
   favourite?: boolean
   tags?: string[]
   review?: string
@@ -57,6 +71,9 @@ const ID: Record<Type, RegExp> = {
   game: /^\d+$/,
   comic: /^40[05]0-\d+$/,
 }
+/** A whole or half number, so 8.5 but not 8.3. */
+const isScore = (n: unknown, min: number) =>
+  typeof n === 'number' && Number.isInteger(n * 2) && n >= min && n <= 10
 const DATE = /^\d{4}(-\d{2}(-\d{2})?)?$/
 
 export function isDate(value: unknown): value is string {
@@ -82,7 +99,8 @@ export function problems(item: Item, now = today()): string[] {
   const out: string[] = []
   if (!item || typeof item !== 'object') return ['The entry is not an object.']
   if (!Object.hasOwn(TYPES, item.type)) return [`Unknown type "${item.type}".`]
-  const known = 'type id title season endless runs rating favourite tags review'.split(' ')
+  const known =
+    'type id title season endless runs rating scores platform favourite tags review'.split(' ')
   for (const key of Object.keys(item)) if (!known.includes(key)) out.push(`Unknown field "${key}".`)
   if (!ID[item.type].test(item.id)) out.push(`"${item.id}" is not a valid ${item.type} id.`)
   if (typeof item.title !== 'string' || !item.title.trim()) out.push('The title is missing.')
@@ -93,11 +111,17 @@ export function problems(item: Item, now = today()): string[] {
   )
     out.push(item.type === 'tv' ? 'TV needs a season number.' : 'Only TV has seasons.')
   if (item.endless && item.type !== 'game') out.push('Only games can be ongoing.')
-  if (
-    item.rating !== undefined &&
-    !(Number.isInteger(item.rating) && item.rating >= 1 && item.rating <= 10)
-  )
-    out.push('The rating must be a whole number from 1 to 10.')
+  if (item.rating !== undefined && !isScore(item.rating, 1))
+    out.push('The rating must be from 1 to 10, in whole or half points.')
+  if ((item.scores !== undefined || item.platform !== undefined) && item.type !== 'game')
+    out.push('Only games have scores and a platform.')
+  if (item.platform !== undefined && typeof item.platform !== 'string')
+    out.push('The platform must be text.')
+  if (item.scores !== undefined) {
+    const scores = Object.entries(item.scores ?? {})
+    if (!scores.length || !scores.every(([k, n]) => Object.hasOwn(PARTS, k) && isScore(n, 0)))
+      out.push(`Scores are ${Object.keys(PARTS).join(', ')}, from 0 to 10 in whole or half points.`)
+  }
   if (item.review !== undefined && typeof item.review !== 'string')
     out.push('The review must be text.')
   if (
@@ -146,7 +170,14 @@ export function statusText(item: Item) {
   return finishes(item).length ? `${doing} · ${again.toLowerCase()}` : doing
 }
 
-export const level = (rating: number) => LEVELS.find((l) => rating >= l.from && rating <= l.to)!
+/** A half point stays in the level below it: 9.5 is very good, only 10 is perfect. */
+export const level = (rating: number) => LEVELS.find((l) => Math.floor(rating) <= l.to)!
+
+/** The mean of the scores that were given, to two decimals. */
+export function average(scores: Scores) {
+  const given = Object.values(scores)
+  return Math.round((given.reduce((a, b) => a + b, 0) / given.length) * 100) / 100
+}
 
 export const name = (item: Item) =>
   item.type === 'tv' ? `${item.title}, ${seasonName(item)}` : item.title

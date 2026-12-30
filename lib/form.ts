@@ -1,5 +1,5 @@
 // Turns what the owner typed, in a GitHub form or the terminal, into an entry or a change.
-import { type Action, type Change, type Item, LEVELS, type Run, today, type Type } from './item.ts'
+import { type Action, type Change, type Item, level, type Run, today, type Type } from './item.ts'
 
 /** Reads the text GitHub makes from an issue form: "### Label", then the answer. */
 export function fields(body: string, labels: string[]): Record<string, string> {
@@ -43,8 +43,8 @@ export const UPDATE_LABELS = [
 ]
 
 /** The rating menu, for example "8 · Good". The forms in .github/ISSUE_TEMPLATE repeat it. */
-export const RATINGS = Array.from({ length: 10 }, (_, i) => 10 - i).map(
-  (n) => `${n} · ${LEVELS.find((l) => n >= l.from && n <= l.to)!.label}`,
+export const RATINGS = Array.from({ length: 19 }, (_, i) => 10 - i / 2).map(
+  (n) => `${n} · ${level(n).label}`,
 )
 
 export const parseType = (text: string): Type => {
@@ -56,7 +56,7 @@ export const parseType = (text: string): Type => {
 }
 
 export function parseRating(text: string): number | undefined {
-  const m = text.match(/^(\d+)( ·.*)?$/)
+  const m = text.match(/^(\d+(?:\.5)?)( ·.*)?$/)
   if (m) return Number(m[1])
   if (!text || /^(not rated|no change)$/i.test(text)) return
   throw new Error(`"${text}" is not a rating.`)

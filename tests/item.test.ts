@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
   ago,
+  average,
   byFinish,
   change,
   history,
@@ -121,7 +122,13 @@ test('bad entries are caught', () => {
     film([{}]),
     film([{ started: '2026' }, done('2026')]),
     film([done('2026')], { rating: 11 }),
-    film([done('2026')], { rating: 7.5 }),
+    film([done('2026')], { rating: 7.3 }),
+    film([done('2026')], { rating: 0.5 }),
+    film([done('2026')], { platform: 'PC' }),
+    film([done('2026')], { scores: { art: 5 } }),
+    game([done('2026')], { scores: {} }),
+    game([done('2026')], { scores: { art: 10.5 } }),
+    game([done('2026')], { scores: { fun: 5 } as Item['scores'] }),
     film([done('2026')], { season: 1 }),
     film([done('2026')], { endless: true }),
     { ...film([done('2026')]), type: 'tv' as const },
@@ -146,6 +153,21 @@ test('every rating from 1 to 10 has the name the owner chose', () => {
       'Perfect',
     ],
   )
+})
+test('a half point stays in the level below', () => {
+  assert.deepEqual(
+    [3.5, 4.5, 6.5, 8.5, 9.5].map((n) => level(n).label),
+    ['Very bad', 'Bad', 'Meh', 'Good', 'Very good'],
+  )
+})
+test('a game keeps scores for its parts, and the average counts only those given', () => {
+  const x = game([done('2026')], {
+    rating: 8.5,
+    scores: { story: 0, gameplay: 9.5, art: 8 },
+    platform: 'PS4',
+  })
+  assert.deepEqual(problems(x, NOW), [])
+  assert.equal(average(x.scores!), 5.83)
 })
 test('"started ... ago" reads naturally', () => {
   const cases = {

@@ -23,13 +23,13 @@ export async function refresh(
 ) {
   const out: Record<string, Cached> = {}
   const failed: string[] = []
-  for (const item of items) {
+  const one = async (item: Item) => {
     const key = metaKey(item)
     const old = cache[key]
     const age = old ? (now - Date.parse(old.fetched)) / DAY : Infinity
     if (old && age < REFRESH_DAYS) {
       out[key] = old
-      continue
+      return
     }
     try {
       const { creator, year, cover, url } = await look(item)
@@ -42,6 +42,13 @@ export async function refresh(
       } else failed.push(why)
     }
   }
+  // Eight at a time; lib/sources.ts keeps each source within its own limit.
+  const queue = items.values()
+  await Promise.all(
+    Array.from({ length: 8 }, async () => {
+      for (const item of queue) await one(item)
+    }),
+  )
   if (failed.length) throw new Error(`Could not get details for:\n- ${failed.join('\n- ')}`)
   return out
 }

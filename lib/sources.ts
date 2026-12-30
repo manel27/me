@@ -1,5 +1,6 @@
 // Looks things up at TMDB, IGDB, Open Library and Comic Vine. Runs on the PC and in GitHub Actions,
 // never in the browser: it needs the private keys.
+import { AUTHORS } from '../settings.ts'
 import { type Item, type Type } from './item.ts'
 
 export interface Match {
@@ -38,6 +39,15 @@ export const searchPage = (type: Type, text: string) =>
   new URLSearchParams({ [type === 'film' || type === 'tv' ? 'query' : 'q']: text }).toString()
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+/** Spaces out the requests to one source, however many are asked for at once. */
+const gate = (ms: number) => {
+  let next = 0
+  return () => {
+    const wait = Math.max(0, next - Date.now())
+    next = Date.now() + wait + ms
+    return sleep(wait)
+  }
+}
 const key = (env: string) => {
   const value = process.env[env]
   if (!value) throw new Error(`The ${env} key is not set. See "Keys" in README.md.`)
@@ -72,7 +82,8 @@ const tmdb = (path: string, params: Record<string, string> = {}) => {
 }
 
 let igdbToken: Promise<string> | undefined
-let igdbNext = 0
+// 4 requests a second at most
+const igdbTurn = gate(300)
 async function igdb(query: string): Promise<any[]> {
   igdbToken ??= get('Twitch (for IGDB)', 'https://id.twitch.tv/oauth2/token', {
     method: 'POST',
@@ -83,10 +94,7 @@ async function igdb(query: string): Promise<any[]> {
     }),
   }).then((r) => r.access_token)
   const token = await igdbToken
-  // 4 requests a second at most
-  const wait = Math.max(0, igdbNext - Date.now())
-  igdbNext = Date.now() + wait + 300
-  await sleep(wait)
+  await igdbTurn()
   return get('IGDB', 'https://api.igdb.com/v4/games', {
     method: 'POST',
     headers: { 'Client-ID': key('IGDB_CLIENT_ID'), Authorization: `Bearer ${token}` },
@@ -94,7 +102,7 @@ async function igdb(query: string): Promise<any[]> {
   })
 }
 
-let vineNext = 0
+const vineTurn = gate(1100)
 async function vine(path: string, params: Record<string, string>): Promise<any> {
   const url = new URL(`https://comicvine.gamespot.com/api/${path}/`)
   url.search = new URLSearchParams({
@@ -102,22 +110,22 @@ async function vine(path: string, params: Record<string, string>): Promise<any> 
     format: 'json',
     ...params,
   }).toString()
-  const wait = Math.max(0, vineNext - Date.now())
-  vineNext = Date.now() + wait + 1100
-  await sleep(wait)
+  await vineTurn()
   const data = await get('Comic Vine', url)
   if (data.status_code !== 1) throw new Error(`Comic Vine said: ${data.error}.`)
   return data.results
 }
 
-const library = (q: string, limit: number) => {
+const libraryTurn = gate(350)
+const library = async (q: string, limit: number) => {
   const url = new URL('https://openlibrary.org/search.json')
   url.search = new URLSearchParams({
     q,
     fields: 'key,title,author_name,first_publish_year,cover_i',
     limit: String(limit),
   }).toString()
-  return get('Open Library', url).then((r) => r.docs as any[])
+  await libraryTurn()
+  return (await get('Open Library', url)).docs as any[]
 }
 
 const year = (date?: string) => (date ? Number(date.slice(0, 4)) || undefined : undefined)
@@ -312,7 +320,10 @@ export async function lookup(
       if (!r) throw new Error('Open Library does not have that book.')
       return {
         title: r.title,
-        creator: r.author_name?.slice(0, 2).join(', '),
+        creator: r.author_name
+          ?.slice(0, 2)
+          .map((a: string) => AUTHORS[a] ?? a)
+          .join(', '),
         year: r.first_publish_year,
         cover: r.cover_i && `https://covers.openlibrary.org/b/id/${r.cover_i}-L.jpg`,
         url: `https://openlibrary.org/works/${id}`,

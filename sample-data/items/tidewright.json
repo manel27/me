@@ -13,6 +13,13 @@
     }
   ],
   "rating": 10,
+  "scores": {
+    "story": 9,
+    "gameplay": 9.5,
+    "soundtrack": 10,
+    "art": 10
+  },
+  "platform": "Switch",
   "favourite": true,
   "tags": [
     "puzzle",
