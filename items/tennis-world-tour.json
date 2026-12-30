@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "36544",
+  "title": "Tennis World Tour",
+  "runs": [
+    {
+      "ended": "2021-01-21",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4,
+  "scores": {
+    "story": 3,
+    "gameplay": 4,
+    "soundtrack": 5,
+    "art": 5
+  },
+  "platform": "PS4",
+  "review": "espera-se mais de um jogo pra ps4"
+}

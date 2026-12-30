@@ -1,0 +1,25 @@
+{
+  "type": "game",
+  "id": "1076",
+  "title": "New Super Mario Bros.",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2006",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 5,
+    "gameplay": 6,
+    "soundtrack": 9,
+    "art": 8
+  },
+  "platform": "Nintendo DS"
+}

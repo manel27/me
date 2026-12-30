@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "152180",
+  "title": "A Little to the Left",
+  "runs": [
+    {
+      "ended": "2025-04-16",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "gameplay": 8,
+    "soundtrack": 6,
+    "art": 6
+  },
+  "platform": "PC"
+}

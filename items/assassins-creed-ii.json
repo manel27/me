@@ -1,0 +1,31 @@
+{
+  "type": "game",
+  "id": "127",
+  "title": "Assassin's Creed II",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "outcome": "finished"
+    },
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2012-12-20",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10,
+  "scores": {
+    "story": 10,
+    "gameplay": 8,
+    "soundtrack": 10,
+    "art": 10
+  },
+  "platform": "PS3",
+  "tags": [
+    "must-play"
+  ]
+}

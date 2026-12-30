@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "2003",
+  "title": "Batman: Arkham Origins",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2015-02-17",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 9,
+    "gameplay": 9,
+    "soundtrack": 10,
+    "art": 9
+  },
+  "platform": "PS3"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1918",
+  "title": "Injustice: Gods Among Us",
+  "runs": [
+    {
+      "ended": "2017-06-25",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 9,
+    "gameplay": 8,
+    "soundtrack": 4,
+    "art": 5
+  },
+  "platform": "PS3"
+}

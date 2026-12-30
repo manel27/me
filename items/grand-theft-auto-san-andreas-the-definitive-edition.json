@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "178126",
+  "title": "Grand Theft Auto: San Andreas - The Definitive Edition",
+  "runs": [
+    {
+      "ended": "2024-08-18",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4,
+  "scores": {
+    "story": 4,
+    "gameplay": 6,
+    "soundtrack": 7,
+    "art": 2
+  },
+  "platform": "PS5"
+}

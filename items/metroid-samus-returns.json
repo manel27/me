@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "37140",
+  "title": "Metroid: Samus Returns",
+  "runs": [
+    {
+      "ended": "2022-08-15",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7.5,
+  "scores": {
+    "story": 6.5,
+    "gameplay": 8,
+    "soundtrack": 8,
+    "art": 5
+  },
+  "platform": "3DS emulator"
+}

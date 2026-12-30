@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "19565",
+  "title": "Marvel's Spider-Man",
+  "runs": [
+    {
+      "ended": "2019",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 9,
+    "gameplay": 9,
+    "soundtrack": 7,
+    "art": 8
+  },
+  "platform": "PS4",
+  "review": "it makes you feel like spider-man, só nao dou mais porque corrigiram a cara do peter desnecessariamente e a gameplay da MJ é completamente inutil, nao adiciona nada"
+}

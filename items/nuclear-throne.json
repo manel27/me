@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "3227",
+  "title": "Nuclear Throne",
+  "runs": [
+    {
+      "ended": "2024-10-05",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 4,
+  "scores": {
+    "gameplay": 6,
+    "soundtrack": 3,
+    "art": 1
+  },
+  "platform": "PC",
+  "review": "Prefiro o enter the gungeon"
+}

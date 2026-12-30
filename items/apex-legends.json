@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "114795",
+  "title": "Apex Legends",
+  "endless": true,
+  "runs": [
+    {
+      "ended": "2020-12-06",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "gameplay": 8,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "PC"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "3351",
+  "title": "Mario & Luigi: Superstar Saga",
+  "runs": [
+    {
+      "ended": "2025-12-06",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 8,
+    "gameplay": 5,
+    "soundtrack": 6.5,
+    "art": 6
+  },
+  "platform": "GameBoy Advance",
+  "review": "Só consegui acabar por ter save states de emulador, senao é uma dor muito grande os bosses, apanhar as frutas dos yoshis sem ajuda externa ia levar uma eternidade tbm"
+}

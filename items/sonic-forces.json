@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "21063",
+  "title": "Sonic Forces",
+  "runs": [
+    {
+      "ended": "2020-03-08",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 1,
+  "scores": {
+    "story": 2,
+    "gameplay": 1,
+    "art": 3
+  },
+  "platform": "PS4",
+  "review": "Desisti. Jogo horrível"
+}

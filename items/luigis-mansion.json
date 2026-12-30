@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "2485",
+  "title": "Luigi's Mansion",
+  "runs": [
+    {
+      "ended": "2023-10-04",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 7,
+    "gameplay": 8,
+    "soundtrack": 10,
+    "art": 8
+  },
+  "platform": "GCB"
+}

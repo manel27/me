@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "11198",
+  "title": "Rocket League",
+  "endless": true,
+  "runs": [
+    {
+      "ended": "2020-12-09",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "gameplay": 7,
+    "soundtrack": 5,
+    "art": 6
+  },
+  "platform": "PS4/PC"
+}

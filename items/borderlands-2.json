@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1011",
+  "title": "Borderlands 2",
+  "runs": [
+    {
+      "ended": "2021-05-25",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 7,
+    "gameplay": 8,
+    "soundtrack": 8,
+    "art": 8
+  },
+  "platform": "PS4"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1136",
+  "title": "Castlevania: Dawn of Sorrow",
+  "runs": [
+    {
+      "ended": "2023-03-09",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 3,
+  "scores": {
+    "gameplay": 4,
+    "soundtrack": 6,
+    "art": 8
+  },
+  "platform": "NDS",
+  "review": "tentei, não gostei"
+}

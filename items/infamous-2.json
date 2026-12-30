@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "515",
+  "title": "Infamous 2",
+  "runs": [
+    {
+      "ended": "2017-10-20",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 6,
+    "gameplay": 8,
+    "art": 6
+  },
+  "platform": "PS3"
+}

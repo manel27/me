@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "293",
+  "title": "Sid Meier's Civilization IV",
+  "endless": true,
+  "runs": [
+    {
+      "ended": "2012",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "gameplay": 9,
+    "soundtrack": 9,
+    "art": 8
+  },
+  "platform": "PC"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "1352",
+  "title": "Journey",
+  "runs": [
+    {
+      "ended": "2020-09-28",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 5,
+    "gameplay": 7,
+    "soundtrack": 7,
+    "art": 10
+  },
+  "platform": "PS4",
+  "review": "jogo bonito e gameplay muito intuitiva mas não vai a lado nenhum , highly forgettable"
+}

@@ -1,0 +1,24 @@
+{
+  "type": "game",
+  "id": "523",
+  "title": "Infamous",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2022-01-08",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 9,
+    "gameplay": 9,
+    "art": 6
+  },
+  "platform": "PS3"
+}

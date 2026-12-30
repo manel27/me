@@ -1,0 +1,25 @@
+{
+  "type": "game",
+  "id": "1770",
+  "title": "Ratchet & Clank: Going Commando",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2015-08-17",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 7,
+    "gameplay": 10,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "PS2/PS3"
+}

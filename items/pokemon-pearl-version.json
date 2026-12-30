@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "1518",
+  "title": "Pokémon Pearl Version",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2006",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 7,
+    "gameplay": 7,
+    "soundtrack": 8,
+    "art": 9
+  },
+  "platform": "Nintendo DS"
+}

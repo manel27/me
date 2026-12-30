@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "6598",
+  "title": "Sonic Advance 2",
+  "runs": [
+    {
+      "ended": "2003",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 5,
+    "gameplay": 8,
+    "soundtrack": 6,
+    "art": 7
+  },
+  "platform": "GameBoy Advance"
+}

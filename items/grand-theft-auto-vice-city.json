@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "733",
+  "title": "Grand Theft Auto: Vice City",
+  "runs": [
+    {
+      "ended": "2022-01-25",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 8,
+    "gameplay": 8,
+    "soundtrack": 10,
+    "art": 9
+  },
+  "platform": "PS2 / PS2 emulador"
+}

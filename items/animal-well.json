@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "191435",
+  "title": "Animal Well",
+  "runs": [
+    {
+      "ended": "2024-05-27",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8.5,
+  "scores": {
+    "story": 9,
+    "gameplay": 8.5,
+    "soundtrack": 9,
+    "art": 10
+  },
+  "platform": "PS5"
+}

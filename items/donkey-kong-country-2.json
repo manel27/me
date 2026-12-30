@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "178237",
+  "title": "Donkey Kong Country 2",
+  "runs": [
+    {
+      "ended": "2008",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 5,
+  "scores": {
+    "story": 5,
+    "gameplay": 6,
+    "soundtrack": 7,
+    "art": 6
+  },
+  "platform": "GameBoy Advance"
+}

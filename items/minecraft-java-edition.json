@@ -1,0 +1,21 @@
+{
+  "type": "game",
+  "id": "121",
+  "title": "Minecraft: Java Edition",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2022-01-04",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "gameplay": 7,
+    "soundtrack": 10,
+    "art": 8
+  },
+  "platform": "PC"
+}

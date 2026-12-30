@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1515",
+  "title": "Pokémon Sapphire Version",
+  "runs": [
+    {
+      "ended": "2003",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 7,
+    "gameplay": 8,
+    "soundtrack": 8,
+    "art": 9
+  },
+  "platform": "GameBoy Advance"
+}

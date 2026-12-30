@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "134581",
+  "title": "Marvel's Spider-Man: Miles Morales",
+  "runs": [
+    {
+      "ended": "2024-02-24",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 7,
+    "gameplay": 7,
+    "soundtrack": 8,
+    "art": 8
+  },
+  "platform": "PS4"
+}

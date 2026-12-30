@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "5601",
+  "title": "The Witness",
+  "runs": [
+    {
+      "ended": "2021-04-12",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 6,
+    "gameplay": 7,
+    "soundtrack": 8,
+    "art": 9
+  },
+  "platform": "PS4",
+  "review": "nao passa de um puzzle game bonito"
+}

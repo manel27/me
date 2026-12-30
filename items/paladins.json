@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "11544",
+  "title": "Paladins",
+  "endless": true,
+  "runs": [
+    {
+      "ended": "2022-01-04",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "gameplay": 7,
+    "soundtrack": 4,
+    "art": 6
+  },
+  "platform": "PC"
+}

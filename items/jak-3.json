@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1530",
+  "title": "Jak 3",
+  "runs": [
+    {
+      "ended": "2016-07-16",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 9,
+    "gameplay": 9,
+    "soundtrack": 7,
+    "art": 8
+  },
+  "platform": "PS3"
+}

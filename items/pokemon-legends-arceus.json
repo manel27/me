@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "144054",
+  "title": "Pokémon Legends: Arceus",
+  "runs": [
+    {
+      "ended": "2022-02-10",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 3,
+    "gameplay": 8,
+    "soundtrack": 7,
+    "art": 7
+  },
+  "platform": "Nintendo Switch Emulator",
+  "review": "Muito potencial, parece o AC Origins nesse aspeto e conhecendo a gameFreak o caminho vai ser igual."
+}

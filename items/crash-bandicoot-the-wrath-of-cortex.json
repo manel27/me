@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1188",
+  "title": "Crash Bandicoot: The Wrath of Cortex",
+  "runs": [
+    {
+      "ended": "2024-02-26",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4,
+  "scores": {
+    "story": 3,
+    "gameplay": 5,
+    "soundtrack": 8,
+    "art": 4
+  },
+  "platform": "PS2 emulator"
+}

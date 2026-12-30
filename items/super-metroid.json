@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1103",
+  "title": "Super Metroid",
+  "runs": [
+    {
+      "ended": "2025-08-31",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7.5,
+  "scores": {
+    "story": 6,
+    "gameplay": 7,
+    "soundtrack": 9,
+    "art": 8
+  },
+  "platform": "NSW"
+}

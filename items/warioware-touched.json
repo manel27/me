@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1705",
+  "title": "WarioWare: Touched!",
+  "runs": [
+    {
+      "ended": "2024-07-05",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 5,
+    "gameplay": 8,
+    "soundtrack": 7,
+    "art": 3
+  },
+  "platform": "Nintendo DS"
+}

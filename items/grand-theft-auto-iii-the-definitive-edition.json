@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "178123",
+  "title": "Grand Theft Auto III: The Definitive Edition",
+  "runs": [
+    {
+      "ended": "2025-08-17",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 3,
+  "scores": {
+    "story": 4,
+    "gameplay": 4,
+    "soundtrack": 5,
+    "art": 5.5
+  },
+  "platform": "PS5"
+}

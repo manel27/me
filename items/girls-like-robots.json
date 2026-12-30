@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "16841",
+  "title": "Girls Like Robots",
+  "runs": [
+    {
+      "ended": "2025-03-16",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 4,
+  "scores": {
+    "story": 6,
+    "gameplay": 3,
+    "soundtrack": 3,
+    "art": 7
+  },
+  "platform": "PC",
+  "review": "seca"
+}

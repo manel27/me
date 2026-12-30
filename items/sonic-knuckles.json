@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "9475",
+  "title": "Sonic & Knuckles",
+  "runs": [
+    {
+      "ended": "2023-08-21",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5.5,
+  "scores": {
+    "story": 7,
+    "gameplay": 6,
+    "soundtrack": 5,
+    "art": 7
+  },
+  "platform": "Sega Genesis"
+}

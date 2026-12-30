@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "4845",
+  "title": "The LEGO Movie Videogame",
+  "runs": [
+    {
+      "ended": "2024-04-11",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 2,
+  "scores": {
+    "story": 5,
+    "gameplay": 3,
+    "soundtrack": 6,
+    "art": 7
+  },
+  "platform": "PS4",
+  "review": "Tentei fazer a plat e fui barrado por um bug nao corrigido sem workaround"
+}

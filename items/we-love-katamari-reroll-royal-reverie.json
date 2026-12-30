@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "228463",
+  "title": "We Love Katamari Reroll + Royal Reverie",
+  "runs": [
+    {
+      "ended": "2025-07-06",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 6,
+    "gameplay": 6.5,
+    "soundtrack": 7,
+    "art": 8
+  },
+  "platform": "PS5"
+}

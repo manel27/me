@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "135451",
+  "title": "Crash Bandicoot: Warped",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2020-08-24",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 7,
+    "gameplay": 8,
+    "soundtrack": 9,
+    "art": 10
+  },
+  "platform": "PS4"
+}

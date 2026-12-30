@@ -4,10 +4,22 @@
   "title": "Pokémon Pokopia",
   "runs": [
     {
-      "started": "2026-07"
+      "started": "2026-07",
+      "ended": "2026-10-29",
+      "outcome": "finished"
+    },
+    {
+      "started": "2026-10-29"
     }
   ],
   "rating": 9,
-  "review": "Cute little game about having Pokémon friends and feeling they are alive. Very well designed until you reach for the legendary types. The 5 legendary birds, mewtwo and mew I very much liked the interactions. The other ones left me in ‘meh’ state.",
-  "endless": true
+  "endless": true,
+  "scores": {
+    "story": 7,
+    "gameplay": 9,
+    "soundtrack": 8.5,
+    "art": 8
+  },
+  "platform": "Nintendo Switch 2",
+  "review": "Cute little game about having Pokémon friends and feeling they are alive. Very well designed until you reach for the legendary types. The 5 legendary birds, mewtwo and mew I very much liked the interactions. The other ones left me in ‘meh’ state."
 }

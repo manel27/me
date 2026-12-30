@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "23240",
+  "title": "Pac-Man Championship Edition 2",
+  "runs": [
+    {
+      "ended": "2020-06-01",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5,
+  "scores": {
+    "gameplay": 5,
+    "soundtrack": 6,
+    "art": 6
+  },
+  "platform": "PS4"
+}

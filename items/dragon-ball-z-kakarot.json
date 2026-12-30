@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "114009",
+  "title": "Dragon Ball Z: Kakarot",
+  "runs": [
+    {
+      "ended": "2024-04-01",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4,
+  "scores": {
+    "story": 6,
+    "gameplay": 4,
+    "soundtrack": 6,
+    "art": 9
+  },
+  "platform": "PS5"
+}

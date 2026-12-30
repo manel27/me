@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "2181",
+  "title": "Wii Sports",
+  "endless": true,
+  "runs": [
+    {
+      "ended": "2007",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "gameplay": 10,
+    "soundtrack": 9,
+    "art": 6
+  },
+  "platform": "Wii"
+}

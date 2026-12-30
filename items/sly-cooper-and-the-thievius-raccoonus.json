@@ -1,0 +1,31 @@
+{
+  "type": "game",
+  "id": "222125",
+  "title": "Sly Cooper and the Thievius Raccoonus",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "outcome": "finished"
+    },
+    {
+      "outcome": "finished"
+    },
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2010-12-26",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 9,
+    "gameplay": 7,
+    "soundtrack": 8,
+    "art": 9
+  },
+  "platform": "PS2 / PS3"
+}

@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "1511",
+  "title": "Pokémon Blue Version",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2001",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 8,
+    "gameplay": 8,
+    "soundtrack": 9,
+    "art": 10
+  },
+  "platform": "GameBoy Color"
+}

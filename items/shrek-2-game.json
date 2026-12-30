@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "3668",
+  "title": "Shrek 2",
+  "runs": [
+    {
+      "ended": "2024-02-26",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 2,
+  "scores": {
+    "story": 5,
+    "gameplay": 2,
+    "art": 4
+  },
+  "platform": "PS2 emulator",
+  "review": "vomit"
+}

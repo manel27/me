@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "2184",
+  "title": "Kirby's Epic Yarn",
+  "runs": [
+    {
+      "ended": "2010",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 5,
+    "gameplay": 7,
+    "soundtrack": 7,
+    "art": 9
+  },
+  "platform": "Wii"
+}

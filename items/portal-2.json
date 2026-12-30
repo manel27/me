@@ -1,0 +1,26 @@
+{
+  "type": "game",
+  "id": "72",
+  "title": "Portal 2",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2022-01-04",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10,
+  "scores": {
+    "story": 9,
+    "gameplay": 10,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "PC",
+  "tags": [
+    "must-play"
+  ],
+  "review": "PLS JOGA"
+}

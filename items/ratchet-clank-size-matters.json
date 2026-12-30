@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1791",
+  "title": "Ratchet & Clank: Size Matters",
+  "runs": [
+    {
+      "ended": "2025-08-17",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 6,
+    "gameplay": 7,
+    "soundtrack": 9,
+    "art": 7.5
+  },
+  "platform": "PS5"
+}

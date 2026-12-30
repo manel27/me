@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "142909",
+  "title": "Bowser's Fury",
+  "runs": [
+    {
+      "ended": "2025-07-19",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8.5,
+  "scores": {
+    "story": 7,
+    "gameplay": 8,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "Nintendo Switch",
+  "review": "Só foi seca esperar que o bowser se transformasse mas de resto muito fixe e muito replayable! Alguns FPS drops tornavam-se incomodativos"
+}

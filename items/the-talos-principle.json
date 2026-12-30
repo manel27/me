@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "7386",
+  "title": "The Talos Principle",
+  "runs": [
+    {
+      "ended": "2024-11-17",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 9,
+    "gameplay": 8.5,
+    "soundtrack": 10,
+    "art": 9
+  },
+  "platform": "PC",
+  "tags": [
+    "must-play"
+  ]
+}

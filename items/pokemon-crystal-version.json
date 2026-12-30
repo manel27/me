@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "1514",
+  "title": "Pokémon Crystal Version",
+  "runs": [
+    {
+      "ended": "2008",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 9,
+    "gameplay": 10,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "GameBoy Color",
+  "tags": [
+    "must-play"
+  ]
+}

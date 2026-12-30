@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "19164",
+  "title": "Borderlands 3",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2021-07-14",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 3,
+    "gameplay": 8,
+    "soundtrack": 8,
+    "art": 8
+  },
+  "platform": "PS5/PC"
+}

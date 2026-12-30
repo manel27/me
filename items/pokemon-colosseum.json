@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "2725",
+  "title": "Pokémon Colosseum",
+  "runs": [
+    {
+      "ended": "2023-08-14",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 3,
+  "scores": {
+    "story": 6,
+    "gameplay": 2,
+    "soundtrack": 5,
+    "art": 6
+  },
+  "platform": "GCB",
+  "review": "Seca como o crl, fights cheias de animações feias"
+}

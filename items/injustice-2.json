@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "19470",
+  "title": "Injustice 2",
+  "endless": true,
+  "runs": [
+    {
+      "ended": "2020-10-24",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 7,
+    "gameplay": 8,
+    "soundtrack": 4,
+    "art": 7
+  },
+  "platform": "PS4"
+}

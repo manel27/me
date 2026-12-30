@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1440",
+  "title": "Fire Emblem: The Sacred Stones",
+  "runs": [
+    {
+      "ended": "2026-09-19",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 5,
+    "gameplay": 8,
+    "soundtrack": 5,
+    "art": 8
+  },
+  "platform": "GBA"
+}

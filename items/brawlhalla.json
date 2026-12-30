@@ -1,0 +1,17 @@
+{
+  "type": "game",
+  "id": "10233",
+  "title": "Brawlhalla",
+  "runs": [
+    {
+      "ended": "2022-01-04",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "gameplay": 6,
+    "art": 3
+  },
+  "platform": "PC"
+}

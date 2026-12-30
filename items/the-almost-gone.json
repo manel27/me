@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "74787",
+  "title": "The Almost Gone",
+  "runs": [
+    {
+      "ended": "2025-04-23",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 8,
+    "gameplay": 6,
+    "soundtrack": 6,
+    "art": 7
+  },
+  "platform": "Nintendo Switch"
+}

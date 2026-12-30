@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "1941",
+  "title": "Infamous: Second Son",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2018-09-10",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 9,
+    "gameplay": 9,
+    "soundtrack": 7,
+    "art": 7
+  },
+  "platform": "PS4"
+}

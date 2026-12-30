@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "2047",
+  "title": "Poker Night 2",
+  "endless": true,
+  "runs": [
+    {
+      "ended": "2022-01-04",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 7,
+    "gameplay": 7,
+    "soundtrack": 8,
+    "art": 8
+  },
+  "platform": "PC"
+}

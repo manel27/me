@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "1073",
+  "title": "Super Mario World 2: Yoshi's Island",
+  "runs": [
+    {
+      "ended": "2025-09-27",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 5,
+  "scores": {
+    "story": 5,
+    "gameplay": 4,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "SNES",
+  "review": "Que ideia maravilhosa é meterem um bebé a chorar quando erramos no jogo. Só isso me fez parar de jogar, fiquei a 4 níveis do fim do mundo 6"
+}

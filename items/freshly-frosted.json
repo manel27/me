@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "117697",
+  "title": "Freshly Frosted",
+  "runs": [
+    {
+      "ended": "2024-11-25",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 5,
+  "scores": {
+    "gameplay": 7,
+    "soundtrack": 3,
+    "art": 3
+  },
+  "platform": "PC"
+}

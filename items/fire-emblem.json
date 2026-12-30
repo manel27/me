@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1439",
+  "title": "Fire Emblem",
+  "runs": [
+    {
+      "ended": "2026-08-25",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 6,
+    "gameplay": 8,
+    "soundtrack": 6,
+    "art": 7
+  },
+  "platform": "GBA"
+}

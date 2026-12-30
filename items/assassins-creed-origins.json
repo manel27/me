@@ -1,0 +1,25 @@
+{
+  "type": "game",
+  "id": "28540",
+  "title": "Assassin's Creed Origins",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2019-05-01",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 9,
+    "gameplay": 8,
+    "soundtrack": 10,
+    "art": 10
+  },
+  "platform": "PS4",
+  "tags": [
+    "must-play"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "15698",
+  "title": "Metroid Dread",
+  "runs": [
+    {
+      "ended": "2022-08-22",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 7,
+    "gameplay": 9,
+    "soundtrack": 8,
+    "art": 9
+  },
+  "platform": "Switch Emulator"
+}

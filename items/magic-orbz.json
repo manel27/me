@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "27002",
+  "title": "Magic Orbz",
+  "runs": [
+    {
+      "ended": "2016-04-24",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "gameplay": 7,
+    "art": 9
+  },
+  "platform": "PS3",
+  "review": "Jogo giro mas curto"
+}

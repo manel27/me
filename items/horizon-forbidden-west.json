@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "112874",
+  "title": "Horizon Forbidden West",
+  "runs": [
+    {
+      "ended": "2024-07-02",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5,
+  "scores": {
+    "story": 2,
+    "gameplay": 8,
+    "soundtrack": 8,
+    "art": 9
+  },
+  "platform": "PS5",
+  "review": "Muitos bugs na voz. Há uma história muito interessante mas está enterrado em extremo bad acting (versão em português). Acabei por ter de dar skip a quase todos os diálogos"
+}

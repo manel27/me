@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1698",
+  "title": "Wario Land 3",
+  "runs": [
+    {
+      "ended": "2025-07-13",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 8,
+    "gameplay": 6.5,
+    "soundtrack": 7,
+    "art": 8
+  },
+  "platform": "GBC"
+}

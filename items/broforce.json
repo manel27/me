@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "5973",
+  "title": "Broforce",
+  "runs": [
+    {
+      "ended": "2022-01-04",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 6,
+    "gameplay": 8,
+    "soundtrack": 8,
+    "art": 8
+  },
+  "platform": "PC"
+}

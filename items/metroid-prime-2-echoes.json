@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "1108",
+  "title": "Metroid Prime 2: Echoes",
+  "runs": [
+    {
+      "ended": "2022-06-11",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 5.5,
+    "gameplay": 7,
+    "soundtrack": 7,
+    "art": 6
+  },
+  "platform": "GameCube emulator",
+  "review": "A cenas dos portais foi chata a nivel de gameplay mas lore wise até foi nice. Os npc eram decentes e é sempre melhor que sacar a lore com o scan"
+}

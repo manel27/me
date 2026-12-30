@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "303811",
+  "title": "Astro Bot",
+  "runs": [
+    {
+      "ended": "2025-04-03",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 6,
+    "gameplay": 8,
+    "soundtrack": 8.5,
+    "art": 10
+  },
+  "platform": "PS5"
+}

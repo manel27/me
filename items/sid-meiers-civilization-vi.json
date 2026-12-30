@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "19130",
+  "title": "Sid Meier's Civilization VI",
+  "endless": true,
+  "runs": [
+    {
+      "ended": "2022-03-02",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "gameplay": 6,
+    "soundtrack": 9,
+    "art": 2
+  },
+  "platform": "PC"
+}

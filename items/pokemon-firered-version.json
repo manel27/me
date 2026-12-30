@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "1559",
+  "title": "Pokémon FireRed Version",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2004",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 8,
+    "gameplay": 6,
+    "soundtrack": 7,
+    "art": 8
+  },
+  "platform": "GameBoy Advance"
+}

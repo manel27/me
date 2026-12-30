@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "127044",
+  "title": "Marvel's Spider-Man 2",
+  "runs": [
+    {
+      "ended": "2026-05-27",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6.5,
+  "scores": {
+    "story": 4,
+    "gameplay": 8,
+    "soundtrack": 6.5,
+    "art": 9
+  },
+  "platform": "PS5"
+}

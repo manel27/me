@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "41877",
+  "title": "Uncharted 2: Among Thieves Remastered",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2018-11-14",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 9,
+    "gameplay": 9,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "PS4"
+}

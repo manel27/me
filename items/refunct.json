@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "13542",
+  "title": "Refunct",
+  "runs": [
+    {
+      "ended": "2024-10-05",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 3,
+  "scores": {
+    "gameplay": 3,
+    "soundtrack": 4,
+    "art": 3
+  },
+  "platform": "PC",
+  "review": "3d platformer POC"
+}

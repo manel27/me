@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "1077",
+  "title": "Super Mario Galaxy",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2007",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 6,
+    "gameplay": 10,
+    "soundtrack": 10,
+    "art": 10
+  },
+  "platform": "Wii"
+}

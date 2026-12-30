@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1219",
+  "title": "Kingdom Hearts",
+  "runs": [
+    {
+      "ended": "2024-11-11",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 7,
+    "gameplay": 5,
+    "soundtrack": 9,
+    "art": 8
+  },
+  "platform": "Ps2 - emulator"
+}

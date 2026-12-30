@@ -1,0 +1,23 @@
+{
+  "type": "game",
+  "id": "99821",
+  "title": "Metal Gear Solid 3: Snake Eater - HD Edition",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2020-09-07",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 9,
+    "gameplay": 8,
+    "soundtrack": 10,
+    "art": 9
+  },
+  "platform": "PS3",
+  "review": "man, joga isto outra vês e cala-te"
+}

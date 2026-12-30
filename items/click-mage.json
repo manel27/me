@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "320391",
+  "title": "Click Mage",
+  "runs": [
+    {
+      "ended": "2026-04-23",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 3,
+  "scores": {
+    "story": 4,
+    "gameplay": 2,
+    "soundtrack": 5,
+    "art": 7
+  },
+  "platform": "PC",
+  "review": "O início é fixe mas chega a uma altura que é sempre o mesmo e sinto que é só trabalho."
+}

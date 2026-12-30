@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "2183",
+  "title": "Mario Kart Wii",
+  "runs": [
+    {
+      "ended": "2010",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "gameplay": 2,
+    "soundtrack": 6,
+    "art": 7
+  },
+  "platform": "Wii"
+}

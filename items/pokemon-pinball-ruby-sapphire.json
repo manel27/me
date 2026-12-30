@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "4069",
+  "title": "Pokémon Pinball: Ruby & Sapphire",
+  "endless": true,
+  "runs": [
+    {
+      "ended": "2022-08-12",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "gameplay": 7.5,
+    "soundtrack": 5,
+    "art": 5
+  },
+  "platform": "GameBoy Advance Emulator"
+}

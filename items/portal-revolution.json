@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "171704",
+  "title": "Portal: Revolution",
+  "runs": [
+    {
+      "ended": "2024-08-16",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 8,
+    "gameplay": 9,
+    "soundtrack": 8,
+    "art": 9
+  },
+  "platform": "PC",
+  "review": "Para um mod é incrivel"
+}

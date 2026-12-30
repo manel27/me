@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "41876",
+  "title": "Uncharted 3: Drake's Deception Remastered",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2018-12-22",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 8,
+    "gameplay": 9,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "PS3 / PS4"
+}

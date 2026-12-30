@@ -1,0 +1,21 @@
+{
+  "type": "game",
+  "id": "251833",
+  "title": "Balatro",
+  "endless": true,
+  "runs": [
+    {
+      "ended": "2026-02-24",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "gameplay": 9,
+    "soundtrack": 10,
+    "art": 8
+  },
+  "tags": [
+    "must-play"
+  ]
+}

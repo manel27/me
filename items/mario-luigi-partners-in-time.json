@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "3364",
+  "title": "Mario & Luigi: Partners in Time",
+  "runs": [
+    {
+      "ended": "2023-05-03",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 4,
+    "gameplay": 6,
+    "soundtrack": 5,
+    "art": 9
+  },
+  "platform": "NDS",
+  "review": "fui até ao último boss, jogo demasiado repetitivo"
+}

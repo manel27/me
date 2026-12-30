@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "243900",
+  "title": "Captain Toad: Treasure Tracker",
+  "runs": [
+    {
+      "ended": "2025-10-30",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6.5,
+  "scores": {
+    "story": 6,
+    "gameplay": 7,
+    "soundtrack": 8,
+    "art": 8
+  },
+  "platform": "Nintendo Switch"
+}

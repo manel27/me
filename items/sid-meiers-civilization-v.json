@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "866",
+  "title": "Sid Meier's Civilization V",
+  "endless": true,
+  "runs": [
+    {
+      "ended": "2022-01-04",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "gameplay": 8,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "PC"
+}

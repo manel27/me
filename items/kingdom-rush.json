@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "6005",
+  "title": "Kingdom Rush",
+  "runs": [
+    {
+      "ended": "2024-11-11",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 5,
+  "scores": {
+    "story": 6,
+    "gameplay": 6,
+    "soundtrack": 4,
+    "art": 8
+  },
+  "platform": "PC"
+}

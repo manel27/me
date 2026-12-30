@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "119304",
+  "title": "Spiritfarer",
+  "runs": [
+    {
+      "ended": "2025-07-30",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 4,
+  "scores": {
+    "story": 8,
+    "gameplay": 2,
+    "soundtrack": 6,
+    "art": 9
+  },
+  "platform": "PC",
+  "review": "Repetitivo af, mais valia ser uma animação do que um jogo"
+}

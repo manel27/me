@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "1528",
+  "title": "Jak and Daxter: The Precursor Legacy",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2012-07-17",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 4,
+    "gameplay": 8,
+    "soundtrack": 8,
+    "art": 8
+  },
+  "platform": "PS2 / PS3"
+}

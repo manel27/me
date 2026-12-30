@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "1074",
+  "title": "Super Mario 64",
+  "runs": [
+    {
+      "ended": "2025-11-18",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 8,
+    "gameplay": 7,
+    "soundtrack": 9,
+    "art": 8
+  },
+  "platform": "Nintendo Switch",
+  "review": "O 8 da história justifica-se com o cuidado no fim dos créditos, muito fofo"
+}

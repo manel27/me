@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "103329",
+  "title": "Control",
+  "runs": [
+    {
+      "ended": "2021-03-05",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 7,
+    "gameplay": 8,
+    "soundtrack": 6,
+    "art": 5
+  },
+  "platform": "PS4"
+}

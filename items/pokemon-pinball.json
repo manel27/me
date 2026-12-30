@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "4068",
+  "title": "Pokémon Pinball",
+  "runs": [
+    {
+      "ended": "2002",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "gameplay": 7,
+    "soundtrack": 6,
+    "art": 8
+  },
+  "platform": "GameBoy Color"
+}

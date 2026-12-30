@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "2323",
+  "title": "Pokémon Mystery Dungeon: Explorers of Sky",
+  "runs": [
+    {
+      "ended": "2011",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 6,
+    "gameplay": 8,
+    "soundtrack": 5,
+    "art": 8
+  },
+  "platform": "Nintendo DS"
+}

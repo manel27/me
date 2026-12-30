@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1520",
+  "title": "Pokémon SoulSilver Version",
+  "runs": [
+    {
+      "ended": "2011",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 9,
+    "gameplay": 10,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "Nintendo DS"
+}

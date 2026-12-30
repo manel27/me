@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1970",
+  "title": "Assassin's Creed IV Black Flag",
+  "runs": [
+    {
+      "ended": "2018-02-10",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 6,
+    "gameplay": 8,
+    "soundtrack": 9,
+    "art": 8
+  },
+  "platform": "PS3"
+}

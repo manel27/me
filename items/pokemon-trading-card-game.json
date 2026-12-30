@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "4567",
+  "title": "Pokémon Trading Card Game",
+  "runs": [
+    {
+      "ended": "2001",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 2,
+    "gameplay": 8,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "GameBoy Color"
+}

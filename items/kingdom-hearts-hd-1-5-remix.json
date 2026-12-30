@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "7356",
+  "title": "Kingdom Hearts HD 1.5 Remix",
+  "runs": [
+    {
+      "ended": "2026-09-20",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 7,
+    "gameplay": 6,
+    "soundtrack": 9,
+    "art": 8
+  },
+  "platform": "PS3",
+  "review": "Melhor quality of life mas ainda tem problemas, porque é que nao posso mudar a dificuldade mid-game? Tem muita hitbox bs"
+}

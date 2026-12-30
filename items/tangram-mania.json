@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "122517",
+  "title": "Tangram Mania",
+  "runs": [
+    {
+      "ended": "2026-11-20",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 4,
+  "scores": {
+    "gameplay": 4,
+    "soundtrack": 3,
+    "art": 2
+  },
+  "platform": "NDS",
+  "review": "Parece-me que a NDS não tinha ecrã com resolução suficiente para ter uma experiência fiável. Como não tem anti-alising as formas geométricas quando não têm lados em linha horizontal ou vertical ficam com degraus. As peças não têm encaixe automático na base então maior parte das vezes nota-se por detrás da peça o fundo da base e fica-se com a ideia que a peça não era no sítio que depois de alguma tentativa-erro verifica-se que estava bem desde o início"
+}

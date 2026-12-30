@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "109532",
+  "title": "Assassin's Creed III Remastered",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2019-09-21",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5,
+  "scores": {
+    "story": 5,
+    "gameplay": 8,
+    "soundtrack": 7,
+    "art": 3
+  },
+  "platform": "PS3 / PS4"
+}

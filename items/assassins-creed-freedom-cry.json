@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "3775",
+  "title": "Assassin's Creed: Freedom Cry",
+  "runs": [
+    {
+      "ended": "2018-02-14",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 6,
+    "gameplay": 7,
+    "soundtrack": 6,
+    "art": 8
+  },
+  "platform": "PS3"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "149657",
+  "title": "Blue Prince",
+  "runs": [
+    {
+      "ended": "2025-06-15",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 6,
+    "gameplay": 4,
+    "soundtrack": 5,
+    "art": 6
+  },
+  "platform": "PS5"
+}

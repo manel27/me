@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "537",
+  "title": "Assassin's Creed Revelations",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2018-02-11",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 10,
+    "gameplay": 8,
+    "soundtrack": 10,
+    "art": 8
+  },
+  "platform": "PS3"
+}

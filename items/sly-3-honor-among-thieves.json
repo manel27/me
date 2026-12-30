@@ -1,0 +1,25 @@
+{
+  "type": "game",
+  "id": "222127",
+  "title": "Sly 3: Honor Among Thieves",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2011-01-24",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 9,
+    "gameplay": 8,
+    "soundtrack": 9,
+    "art": 8
+  },
+  "platform": "PS2 / PS3"
+}

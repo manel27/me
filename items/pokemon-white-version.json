@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1522",
+  "title": "Pokémon White Version",
+  "runs": [
+    {
+      "ended": "2010",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 5,
+    "gameplay": 7,
+    "soundtrack": 8.5,
+    "art": 5
+  },
+  "platform": "Nintendo DS"
+}

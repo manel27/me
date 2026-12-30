@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "8040",
+  "title": "Poker Night at the Inventory",
+  "endless": true,
+  "runs": [
+    {
+      "ended": "2022-01-04",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 7,
+    "gameplay": 7,
+    "soundtrack": 8,
+    "art": 8
+  },
+  "platform": "PC"
+}

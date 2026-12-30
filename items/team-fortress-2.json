@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "891",
+  "title": "Team Fortress 2",
+  "endless": true,
+  "runs": [
+    {
+      "ended": "2022-01-04",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 10,
+    "gameplay": 8,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "PC"
+}

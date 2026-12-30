@@ -1,0 +1,28 @@
+{
+  "type": "game",
+  "id": "113",
+  "title": "Assassin's Creed Brotherhood",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2011-09-05",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 9,
+    "gameplay": 9,
+    "soundtrack": 10,
+    "art": 8
+  },
+  "platform": "PS3",
+  "tags": [
+    "must-play"
+  ]
+}

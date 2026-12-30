@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "52190",
+  "title": "The LEGO Ninjago Movie Video Game",
+  "runs": [
+    {
+      "ended": "2020-10-02",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 2,
+  "scores": {
+    "story": 1,
+    "gameplay": 1,
+    "art": 6
+  },
+  "platform": "PS4",
+  "review": "Desisti. Muito mau, demasiado tempo de loading"
+}

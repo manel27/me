@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "26233",
+  "title": "Patapon Remastered",
+  "runs": [
+    {
+      "ended": "2025-04-06",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 3,
+  "scores": {
+    "story": 4,
+    "gameplay": 3,
+    "soundtrack": 7,
+    "art": 5
+  },
+  "platform": "PS4",
+  "review": "Rage quit"
+}

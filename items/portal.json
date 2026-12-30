@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "71",
+  "title": "Portal",
+  "runs": [
+    {
+      "ended": "2023-09-20",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 9,
+    "gameplay": 10,
+    "soundtrack": 9,
+    "art": 8
+  },
+  "platform": "PC"
+}

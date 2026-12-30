@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "3262",
+  "title": "Grand Theft Auto: Vice City Stories",
+  "runs": [
+    {
+      "ended": "2022-01-25",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8.5,
+  "scores": {
+    "story": 8,
+    "gameplay": 9,
+    "soundtrack": 9,
+    "art": 8
+  },
+  "platform": "PSP / PS2 emulador"
+}

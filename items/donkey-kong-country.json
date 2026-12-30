@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1090",
+  "title": "Donkey Kong Country",
+  "runs": [
+    {
+      "ended": "2023-05-24",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 7,
+    "gameplay": 7,
+    "soundtrack": 10,
+    "art": 9.5
+  },
+  "platform": "SNES"
+}

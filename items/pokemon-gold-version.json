@@ -1,0 +1,25 @@
+{
+  "type": "game",
+  "id": "1558",
+  "title": "Pokémon Gold Version",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2002",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 9,
+    "gameplay": 10,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "GameBoy Color"
+}

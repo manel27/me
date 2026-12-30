@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "2320",
+  "title": "Pokémon Mystery Dungeon: Blue Rescue Team",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2005",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 6,
+    "gameplay": 8,
+    "soundtrack": 5,
+    "art": 8
+  },
+  "platform": "Nintendo DS"
+}

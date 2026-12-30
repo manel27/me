@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "135449",
+  "title": "Crash Bandicoot",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2020-08-17",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 6,
+    "gameplay": 9,
+    "soundtrack": 9,
+    "art": 10
+  },
+  "platform": "PS4"
+}

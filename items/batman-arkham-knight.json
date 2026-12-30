@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "5503",
+  "title": "Batman: Arkham Knight",
+  "runs": [
+    {
+      "ended": "2019-10-27",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 6,
+    "gameplay": 8,
+    "soundtrack": 7,
+    "art": 8
+  },
+  "platform": "PS4"
+}

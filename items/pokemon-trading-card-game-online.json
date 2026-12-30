@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "24423",
+  "title": "Pokémon Trading Card Game Online",
+  "endless": true,
+  "runs": [
+    {
+      "ended": "2013",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 5,
+  "scores": {
+    "story": 6,
+    "gameplay": 5,
+    "soundtrack": 4,
+    "art": 1
+  },
+  "platform": "PC"
+}

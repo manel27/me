@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1628",
+  "title": "Super Smash Bros. Brawl",
+  "runs": [
+    {
+      "ended": "2008",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 8,
+    "gameplay": 8,
+    "soundtrack": 8,
+    "art": 6
+  },
+  "platform": "Wii"
+}

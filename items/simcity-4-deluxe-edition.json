@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "27891",
+  "title": "SimCity 4: Deluxe Edition",
+  "runs": [
+    {
+      "ended": "2024-06-16",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "gameplay": 5,
+    "soundtrack": 8,
+    "art": 3
+  },
+  "platform": "PC"
+}

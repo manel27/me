@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "23695",
+  "title": "Sonic Adventure DX: Director's Cut",
+  "runs": [
+    {
+      "ended": "2023-09-09",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 5,
+    "gameplay": 8,
+    "soundtrack": 9,
+    "art": 3
+  },
+  "platform": "GCB",
+  "review": "Cenas fora dos níveis são extremamente seca, níveis são divertidos e os minigames tbm"
+}

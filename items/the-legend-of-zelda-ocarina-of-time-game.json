@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "1029",
+  "title": "The Legend of Zelda: Ocarina of Time",
+  "runs": [
+    {
+      "ended": "2024-08-26",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7.5,
+  "scores": {
+    "story": 7,
+    "gameplay": 7,
+    "soundtrack": 9,
+    "art": 8
+  },
+  "platform": "NS4 Emulator",
+  "review": "É um jogo muito fixe mas envelheceu um pouco mal. Alguém pós 2004 já está habituado a muitas features de quality of life que o ocarina of time nao tem. Animaçoes repetitivas e dull, movimento lento para atravessar o mapa"
+}

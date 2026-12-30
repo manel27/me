@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "1801",
+  "title": "Sly Cooper: Thieves in Time",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2015-09-06",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 4,
+    "gameplay": 8,
+    "soundtrack": 6,
+    "art": 7
+  },
+  "platform": "PS3"
+}

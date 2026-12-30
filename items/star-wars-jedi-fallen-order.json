@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "74701",
+  "title": "Star Wars Jedi: Fallen Order",
+  "runs": [
+    {
+      "ended": "2023-09-03",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6.5,
+  "scores": {
+    "story": 9,
+    "gameplay": 6,
+    "soundtrack": 8,
+    "art": 4
+  },
+  "platform": "PS4",
+  "review": "Tenta ser uncharted com Star Wars e não consegue, a física de coisas de Star Wars tem de estar impecável para se poder comparar. Cara das personagens não ultrapassou uncanny valley."
+}

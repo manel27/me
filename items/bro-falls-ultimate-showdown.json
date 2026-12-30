@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "153636",
+  "title": "Bro Falls: Ultimate Showdown",
+  "endless": true,
+  "runs": [
+    {
+      "ended": "2022-01-04",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "gameplay": 6,
+    "soundtrack": 6,
+    "art": 8
+  },
+  "platform": "PC"
+}

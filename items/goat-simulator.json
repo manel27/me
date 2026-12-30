@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "5335",
+  "title": "Goat Simulator",
+  "runs": [
+    {
+      "ended": "2021-01-23",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5,
+  "scores": {
+    "gameplay": 6,
+    "soundtrack": 3,
+    "art": 4
+  },
+  "platform": "PS4"
+}

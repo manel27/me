@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "19407",
+  "title": "Rock of Ages 2: Bigger & Boulder",
+  "runs": [
+    {
+      "ended": "2025-01-26",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 8,
+    "gameplay": 6,
+    "soundtrack": 9,
+    "art": 4
+  },
+  "platform": "PC"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "545",
+  "title": "Call of Duty: Black Ops",
+  "runs": [
+    {
+      "ended": "2026-05-12",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 9,
+    "gameplay": 6,
+    "soundtrack": 8,
+    "art": 4
+  },
+  "platform": "PS3",
+  "review": "Loading times gigantes, tive também um problema do jogo encravar no loading de uma missão. A gameplay não é pra mim, não gosto de fps no comando. Este jogo é carregado pela história simplesmente."
+}

@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "68596",
+  "title": "Diamo XL",
+  "endless": true,
+  "runs": [
+    {
+      "ended": "2025-04-16",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "gameplay": 5,
+    "soundtrack": 8,
+    "art": 7
+  },
+  "platform": "PC"
+}

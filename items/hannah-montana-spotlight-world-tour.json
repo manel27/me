@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "50611",
+  "title": "Hannah Montana: Spotlight World Tour",
+  "runs": [
+    {
+      "ended": "2024-02-12",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4,
+  "scores": {
+    "story": 5,
+    "gameplay": 6,
+    "soundtrack": 8,
+    "art": 3
+  },
+  "platform": "PS2 emulator",
+  "review": "pra quem curte hannah montana é muito fixe"
+}

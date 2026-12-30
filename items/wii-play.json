@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "2185",
+  "title": "Wii Play",
+  "endless": true,
+  "runs": [
+    {
+      "ended": "2006",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "gameplay": 7,
+    "soundtrack": 6,
+    "art": 6
+  },
+  "platform": "Wii"
+}

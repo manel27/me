@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "37094",
+  "title": "Shadow of the Colossus",
+  "runs": [
+    {
+      "ended": "2020-06-02",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 7,
+    "gameplay": 7,
+    "soundtrack": 8,
+    "art": 9
+  },
+  "platform": "PS4",
+  "review": "jogo muito bonito, com gameplay decente mas não émasterpiece"
+}

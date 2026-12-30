@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "25837",
+  "title": "The Pedestrian",
+  "runs": [
+    {
+      "ended": "2024-07-31",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "gameplay": 8,
+    "soundtrack": 9,
+    "art": 4
+  },
+  "platform": "PS5"
+}

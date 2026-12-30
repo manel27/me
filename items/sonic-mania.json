@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "21062",
+  "title": "Sonic Mania",
+  "runs": [
+    {
+      "ended": "2020-02-24",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8.5,
+  "scores": {
+    "story": 4,
+    "gameplay": 9,
+    "soundtrack": 9,
+    "art": 10
+  },
+  "platform": "PS4"
+}

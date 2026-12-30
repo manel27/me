@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "1026",
+  "title": "The Legend of Zelda: A Link to the Past",
+  "runs": [
+    {
+      "ended": "2025-09-10",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 9,
+    "gameplay": 7,
+    "soundtrack": 9,
+    "art": 9.5
+  },
+  "platform": "SNES Emulator",
+  "review": "Tive de andar à procura de guides para desencravar e se não fosse isso tinha tido melhor nota de gameplay"
+}

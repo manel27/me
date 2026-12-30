@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "1700",
+  "title": "Wario World",
+  "runs": [
+    {
+      "ended": "2023-08-19",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 5,
+    "gameplay": 6,
+    "soundtrack": 5,
+    "art": 6
+  },
+  "platform": "GCB",
+  "review": "é decente mas repetitivo"
+}

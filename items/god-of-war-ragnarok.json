@@ -1,0 +1,25 @@
+{
+  "type": "game",
+  "id": "112875",
+  "title": "God of War Ragnarök",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2022-12-26",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10,
+  "scores": {
+    "story": 10,
+    "gameplay": 9.5,
+    "soundtrack": 9.5,
+    "art": 9
+  },
+  "platform": "PS4",
+  "tags": [
+    "must-play"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "game",
+  "id": "55041",
+  "title": "Metal Gear Solid 2: Sons of Liberty - HD Edition",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2013-09-11",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8.5,
+  "scores": {
+    "story": 8,
+    "gameplay": 8,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "PS2 / PS3",
+  "review": "história confusa à primeira, mas o jogo é bom o suficiente pra repetir pra perceber melhor"
+}

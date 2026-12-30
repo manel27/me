@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "82117",
+  "title": "Two Point Hospital",
+  "runs": [
+    {
+      "ended": "2025-07-17",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 6,
+    "gameplay": 4,
+    "soundtrack": 6,
+    "art": 6
+  },
+  "platform": "PC"
+}

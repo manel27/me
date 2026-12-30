@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "142941",
+  "title": "Potion Craft",
+  "runs": [
+    {
+      "ended": "2025-08-24",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 7,
+    "gameplay": 4,
+    "soundtrack": 7,
+    "art": 9
+  },
+  "platform": "PC"
+}

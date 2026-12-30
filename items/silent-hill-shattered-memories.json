@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "486",
+  "title": "Silent Hill: Shattered Memories",
+  "runs": [
+    {
+      "ended": "2024-03-12",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 8,
+    "gameplay": 5,
+    "soundtrack": 7,
+    "art": 7
+  },
+  "platform": "PS2 emulator"
+}

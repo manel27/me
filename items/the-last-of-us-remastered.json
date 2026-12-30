@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "6036",
+  "title": "The Last of Us Remastered",
+  "runs": [
+    {
+      "ended": "2020",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 9,
+    "gameplay": 8,
+    "soundtrack": 8,
+    "art": 9
+  },
+  "platform": "PS4"
+}

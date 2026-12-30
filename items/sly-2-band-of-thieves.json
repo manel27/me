@@ -1,0 +1,38 @@
+{
+  "type": "game",
+  "id": "222126",
+  "title": "Sly 2: Band of Thieves",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "outcome": "finished"
+    },
+    {
+      "outcome": "finished"
+    },
+    {
+      "outcome": "finished"
+    },
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2011-01-04",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 10,
+    "gameplay": 9,
+    "soundtrack": 10,
+    "art": 9
+  },
+  "platform": "PS2 / PS3",
+  "tags": [
+    "must-play"
+  ],
+  "review": "merecia o 10 se o arpeggio nao fosse tao fracquinho"
+}

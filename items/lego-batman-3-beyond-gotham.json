@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "7685",
+  "title": "LEGO Batman 3: Beyond Gotham",
+  "runs": [
+    {
+      "ended": "2019-02-03",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7.5,
+  "scores": {
+    "story": 8,
+    "gameplay": 8,
+    "soundtrack": 7,
+    "art": 7
+  },
+  "platform": "PS4",
+  "review": "Quem quer conhecer o DCuniverse joga este menino"
+}

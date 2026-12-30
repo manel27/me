@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "135450",
+  "title": "Crash Bandicoot 2: Cortex Strikes Back",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2020-08-21",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 8,
+    "gameplay": 9,
+    "soundtrack": 9,
+    "art": 10
+  },
+  "platform": "PS4"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "215060",
+  "title": "Assassin's Creed Mirage",
+  "runs": [
+    {
+      "ended": "2025-04-17",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 7,
+    "gameplay": 7.5,
+    "soundtrack": 8.5,
+    "art": 9.5
+  },
+  "platform": "PS5"
+}

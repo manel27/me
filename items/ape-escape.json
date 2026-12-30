@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "3762",
+  "title": "Ape Escape",
+  "runs": [
+    {
+      "ended": "2024-12-15",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 3,
+    "gameplay": 6,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "PS5"
+}

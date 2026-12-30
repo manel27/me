@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "20472",
+  "title": "Klocki",
+  "runs": [
+    {
+      "ended": "2025-03-09",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8.5,
+  "scores": {
+    "gameplay": 9,
+    "soundtrack": 8,
+    "art": 8
+  },
+  "platform": "PC"
+}

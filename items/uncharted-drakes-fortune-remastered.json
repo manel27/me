@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "41878",
+  "title": "Uncharted: Drake's Fortune Remastered",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2018-12-14",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 8,
+    "gameplay": 8,
+    "soundtrack": 9,
+    "art": 8
+  },
+  "platform": "PS3 / PS4"
+}

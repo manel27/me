@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "7408",
+  "title": "Dragon Ball: Xenoverse",
+  "runs": [
+    {
+      "ended": "2017-01-14",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 4,
+  "scores": {
+    "story": 2,
+    "gameplay": 4,
+    "soundtrack": 8,
+    "art": 8
+  },
+  "platform": "PS4"
+}

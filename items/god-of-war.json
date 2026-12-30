@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "19560",
+  "title": "God of War",
+  "runs": [
+    {
+      "ended": "2018-09-28",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 10,
+    "gameplay": 10,
+    "soundtrack": 9,
+    "art": 10
+  },
+  "platform": "PS4",
+  "tags": [
+    "must-play"
+  ]
+}

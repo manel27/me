@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1699",
+  "title": "Wario Land 4",
+  "runs": [
+    {
+      "ended": "2002",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 8,
+    "gameplay": 8,
+    "soundtrack": 8,
+    "art": 9
+  },
+  "platform": "GameBoy Advance"
+}

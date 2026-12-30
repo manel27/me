@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "204381",
+  "title": "The Plucky Squire",
+  "runs": [
+    {
+      "ended": "2024-10-12",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 5,
+  "scores": {
+    "gameplay": 3,
+    "soundtrack": 5,
+    "art": 9
+  },
+  "platform": "PS5",
+  "review": "Demasiado infantil e lento para mim, um first game para uma criança é uma excelente escolha"
+}

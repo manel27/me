@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "7570",
+  "title": "Assassin's Creed Rogue",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2018-02-12",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 8,
+    "gameplay": 8,
+    "soundtrack": 8,
+    "art": 6
+  },
+  "platform": "PS3"
+}

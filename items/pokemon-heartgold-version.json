@@ -1,0 +1,25 @@
+{
+  "type": "game",
+  "id": "1556",
+  "title": "Pokémon HeartGold Version",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2009",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 9,
+    "gameplay": 10,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "Nintendo DS",
+  "tags": [
+    "must-play"
+  ]
+}

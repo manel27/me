@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "18792",
+  "title": "Zenge",
+  "runs": [
+    {
+      "ended": "2025-06-02",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 2,
+  "scores": {
+    "story": 0,
+    "gameplay": 3,
+    "soundtrack": 5,
+    "art": 6
+  },
+  "platform": "PC",
+  "review": "Gameplay muito lenta para um puzzle game deste tipo. as peças não tèm necessidade de ser mexidas só um passo de cada vez. Extremamente cansativo puxar com o rato"
+}

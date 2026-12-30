@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "6797",
+  "title": "Sonic the Hedgehog 3",
+  "runs": [
+    {
+      "ended": "2023-08-15",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 5,
+  "scores": {
+    "story": 6,
+    "gameplay": 5.5,
+    "soundtrack": 5,
+    "art": 7
+  },
+  "platform": "Sega Genesis",
+  "review": "igual ao anterior mas gostei da cenas dos shield term diferentes intuitos"
+}

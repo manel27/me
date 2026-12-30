@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "284716",
+  "title": "Sonic X Shadow Generations",
+  "runs": [
+    {
+      "ended": "2025-03-29",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 7,
+    "gameplay": 8,
+    "soundtrack": 9,
+    "art": 6
+  },
+  "platform": "PS5"
+}

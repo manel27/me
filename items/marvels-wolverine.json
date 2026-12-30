@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "168667",
+  "title": "Marvel's Wolverine",
+  "runs": [
+    {
+      "ended": "2026-09-22",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 8,
+    "gameplay": 6,
+    "soundtrack": 6,
+    "art": 5
+  },
+  "platform": "PS5"
+}

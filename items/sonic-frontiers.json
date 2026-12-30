@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "150010",
+  "title": "Sonic Frontiers",
+  "runs": [
+    {
+      "ended": "2025-02-12",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6.5,
+  "scores": {
+    "story": 8.5,
+    "gameplay": 6.5,
+    "soundtrack": 6,
+    "art": 7
+  },
+  "platform": "PS5",
+  "review": "Nota-se que está inacabado"
+}

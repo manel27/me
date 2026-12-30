@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "314246",
+  "title": "Borderlands 4",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2025-11-24",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 5,
+    "gameplay": 6,
+    "soundtrack": 5,
+    "art": 6
+  },
+  "platform": "PS5"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "347901",
+  "title": "Astérix & Obélix",
+  "runs": [
+    {
+      "ended": "2024-06-03",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 1,
+  "scores": {
+    "story": 3,
+    "gameplay": 1,
+    "art": 6
+  },
+  "platform": "Gameboy Color"
+}

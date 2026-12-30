@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "28815",
+  "title": "LEGO Marvel Super Heroes 2",
+  "runs": [
+    {
+      "ended": "2025-02-12",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 4,
+  "scores": {
+    "story": 3,
+    "gameplay": 3,
+    "soundtrack": 5,
+    "art": 8
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "book",
+  "id": "OL61981W",
+  "title": "Ilíada",
+  "runs": [
+    {
+      "ended": "2026-05-06",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6
+}

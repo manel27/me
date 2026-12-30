@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "501",
+  "title": "Batman: Arkham City",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2016-07-23",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9.5,
+  "scores": {
+    "story": 9,
+    "gameplay": 9,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "PS3"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "2678",
+  "title": "Band Hero",
+  "runs": [
+    {
+      "ended": "2011-06-27",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "gameplay": 6,
+    "soundtrack": 6,
+    "art": 5
+  },
+  "platform": "PS3"
+}

@@ -1,0 +1,23 @@
+{
+  "type": "game",
+  "id": "6836",
+  "title": "LEGO Batman 2: DC Super Heroes",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2018-02-01",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4,
+  "scores": {
+    "story": 3,
+    "gameplay": 5,
+    "soundtrack": 7,
+    "art": 7
+  },
+  "platform": "PS3",
+  "review": "meh"
+}

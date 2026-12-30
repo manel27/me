@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "25083",
+  "title": "LEGO Harry Potter Collection",
+  "runs": [
+    {
+      "ended": "2023-12-01",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5,
+  "scores": {
+    "story": 6,
+    "gameplay": 4,
+    "soundtrack": 9,
+    "art": 8
+  },
+  "platform": "PS4",
+  "review": "cansativo e as animações de montar legos eram sempre a mesma, parece falta de criatividade"
+}

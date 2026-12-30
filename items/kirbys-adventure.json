@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "3717",
+  "title": "Kirby's Adventure",
+  "runs": [
+    {
+      "ended": "2025-01-18",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 4,
+  "scores": {
+    "story": 5,
+    "gameplay": 4,
+    "soundtrack": 8,
+    "art": 8
+  },
+  "platform": "NES emulator",
+  "review": "Many fps issues, gotta try that GBA port/remake"
+}

@@ -1,0 +1,23 @@
+{
+  "type": "game",
+  "id": "380",
+  "title": "Metal Gear Solid 4: Guns of the Patriots",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2013-09-06",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 10,
+    "gameplay": 9,
+    "soundtrack": 9.5,
+    "art": 8
+  },
+  "platform": "PS3",
+  "review": "é jogar a saga e piar fininho"
+}

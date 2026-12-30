@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "18100",
+  "title": "Pokémon Sun",
+  "runs": [
+    {
+      "ended": "2016",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 1,
+  "scores": {
+    "story": 1,
+    "gameplay": 1,
+    "soundtrack": 3,
+    "art": 6
+  },
+  "platform": "Nintendo 2DS"
+}

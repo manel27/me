@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "127589",
+  "title": "Mystic Pillars",
+  "runs": [
+    {
+      "ended": "2024-03-30",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 2,
+    "gameplay": 6,
+    "soundtrack": 7,
+    "art": 7
+  },
+  "platform": "PS5",
+  "review": "Bonito e com sentimento mas repetitivo"
+}

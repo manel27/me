@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "102321",
+  "title": "LEGO DC Super-Villains",
+  "runs": [
+    {
+      "ended": "2023-11-26",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5,
+  "scores": {
+    "story": 6,
+    "gameplay": 4,
+    "soundtrack": 5,
+    "art": 8
+  },
+  "platform": "PS4"
+}

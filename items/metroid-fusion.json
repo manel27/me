@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "1104",
+  "title": "Metroid Fusion",
+  "runs": [
+    {
+      "ended": "2022-07-25",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 8,
+    "gameplay": 7.5,
+    "soundtrack": 6,
+    "art": 7
+  },
+  "platform": "GBA emulator",
+  "review": "Zero mission melhor porque está mais afinado mas este tem uma narrativa o que é pedir muito a este franchise"
+}

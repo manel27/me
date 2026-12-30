@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "7328",
+  "title": "Infamous: First Light",
+  "runs": [
+    {
+      "ended": "2018-09-10",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4,
+  "scores": {
+    "story": 3,
+    "gameplay": 6,
+    "art": 6
+  },
+  "platform": "PS4"
+}

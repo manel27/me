@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1071",
+  "title": "Super Mario Land 2: 6 Golden Coins",
+  "runs": [
+    {
+      "ended": "2008",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 6,
+    "gameplay": 6,
+    "soundtrack": 9,
+    "art": 7
+  },
+  "platform": "GameBoy Color"
+}

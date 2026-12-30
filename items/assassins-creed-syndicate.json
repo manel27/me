@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "8263",
+  "title": "Assassin's Creed Syndicate",
+  "runs": [
+    {
+      "ended": "2018-11-03",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 3,
+  "scores": {
+    "story": 1,
+    "gameplay": 2,
+    "soundtrack": 5,
+    "art": 7
+  },
+  "platform": "PS4"
+}

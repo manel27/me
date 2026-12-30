@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "90101",
+  "title": "Super Smash Bros. Ultimate",
+  "runs": [
+    {
+      "ended": "2025-04-24",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 6,
+    "gameplay": 9,
+    "soundtrack": 10,
+    "art": 9
+  },
+  "platform": "Nintendo Switch"
+}

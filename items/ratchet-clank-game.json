@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "11065",
+  "title": "Ratchet & Clank",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2017-07-24",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 5,
+    "gameplay": 8,
+    "soundtrack": 8,
+    "art": 9
+  },
+  "platform": "PS4"
+}

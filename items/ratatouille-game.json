@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "78482",
+  "title": "Ratatouille",
+  "runs": [
+    {
+      "ended": "2024-02-18",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 5,
+    "gameplay": 6,
+    "soundtrack": 9,
+    "art": 3
+  },
+  "platform": "PS2 emulator"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "game",
+  "id": "9784",
+  "title": "Bridge Constructor",
+  "runs": [
+    {
+      "ended": "2025-05-08",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 4,
+  "scores": {
+    "gameplay": 5,
+    "soundtrack": 3,
+    "art": 5
+  }
+}

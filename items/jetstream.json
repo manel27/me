@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "108280",
+  "title": "Jetstream",
+  "runs": [
+    {
+      "ended": "2025-06-06",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "gameplay": 7,
+    "soundtrack": 7,
+    "art": 9
+  },
+  "platform": "PC"
+}

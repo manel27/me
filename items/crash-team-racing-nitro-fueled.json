@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "113113",
+  "title": "Crash Team Racing Nitro-Fueled",
+  "runs": [
+    {
+      "ended": "2020-07-04",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 5,
+    "gameplay": 9,
+    "soundtrack": 9,
+    "art": 9.5
+  },
+  "platform": "PS4"
+}

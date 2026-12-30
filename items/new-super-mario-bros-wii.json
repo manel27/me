@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "2178",
+  "title": "New Super Mario Bros. Wii",
+  "runs": [
+    {
+      "ended": "2011",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 3,
+  "scores": {
+    "story": 5,
+    "gameplay": 3,
+    "soundtrack": 8,
+    "art": 6
+  },
+  "platform": "Wii"
+}

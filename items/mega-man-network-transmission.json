@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "1766",
+  "title": "Mega Man Network Transmission",
+  "runs": [
+    {
+      "ended": "2023-10-05",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 6,
+    "gameplay": 5,
+    "soundtrack": 5,
+    "art": 7
+  },
+  "platform": "GCB",
+  "review": "Jogo meh mas a cena de receber poderes diferentes durante os níveis é fixe mas o platforming é muito mecânico quase rudimentar"
+}

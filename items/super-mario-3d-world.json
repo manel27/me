@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "229339",
+  "title": "Super Mario 3D World",
+  "runs": [
+    {
+      "ended": "2025-07-04",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6.5,
+  "scores": {
+    "story": 5.5,
+    "gameplay": 6,
+    "soundtrack": 8,
+    "art": 8
+  },
+  "platform": "Nintendo Switch"
+}

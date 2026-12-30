@@ -1,0 +1,17 @@
+{
+  "type": "game",
+  "id": "23024",
+  "title": "Cuboid",
+  "runs": [
+    {
+      "ended": "2017-06-01",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "gameplay": 6,
+    "art": 9
+  },
+  "platform": "PS3"
+}

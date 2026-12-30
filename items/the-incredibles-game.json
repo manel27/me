@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "210442",
+  "title": "The Incredibles",
+  "runs": [
+    {
+      "ended": "2004",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 7,
+    "gameplay": 6,
+    "soundtrack": 7,
+    "art": 4
+  },
+  "platform": "GameBoy Advance"
+}

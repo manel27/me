@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "165347",
+  "title": "Marvel's Midnight Suns",
+  "runs": [
+    {
+      "ended": "2024-04-28",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 4,
+    "gameplay": 6,
+    "soundtrack": 2,
+    "art": 8
+  },
+  "platform": "PS5"
+}

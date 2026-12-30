@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "76960",
+  "title": "MediEvil",
+  "runs": [
+    {
+      "ended": "2021-12-30",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4,
+  "scores": {
+    "story": 3,
+    "gameplay": 2,
+    "soundtrack": 5,
+    "art": 4
+  },
+  "platform": "PS1 / PSP / PS4",
+  "review": "Jogo decente na altura que saiu mas muito fraco agora. Didn't age well as they say."
+}

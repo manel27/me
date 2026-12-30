@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "7331",
+  "title": "Uncharted 4: A Thief's End",
+  "runs": [
+    {
+      "ended": "2017-09-23",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10,
+  "scores": {
+    "story": 10,
+    "gameplay": 9,
+    "soundtrack": 10,
+    "art": 10
+  },
+  "platform": "PS4",
+  "tags": [
+    "must-play"
+  ]
+}

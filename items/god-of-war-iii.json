@@ -1,0 +1,25 @@
+{
+  "type": "game",
+  "id": "499",
+  "title": "God of War III",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2018-06-06",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 9,
+    "gameplay": 8,
+    "soundtrack": 8,
+    "art": 10
+  },
+  "platform": "PS3"
+}

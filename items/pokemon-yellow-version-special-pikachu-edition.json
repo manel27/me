@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1512",
+  "title": "Pokémon Yellow Version: Special Pikachu Edition",
+  "runs": [
+    {
+      "ended": "2008",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 5,
+    "gameplay": 8,
+    "soundtrack": 9,
+    "art": 10
+  },
+  "platform": "GameBoy Color"
+}

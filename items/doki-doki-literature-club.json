@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "55935",
+  "title": "Doki Doki Literature Club!",
+  "runs": [
+    {
+      "ended": "2022-01-04",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 1,
+  "scores": {
+    "story": 3,
+    "gameplay": 1,
+    "art": 4
+  },
+  "platform": "PC"
+}

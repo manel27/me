@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "8284",
+  "title": "Pokémon Black Version 2",
+  "runs": [
+    {
+      "ended": "2021",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 2,
+    "gameplay": 7,
+    "art": 5
+  },
+  "platform": "Nintendo DS Emulator"
+}

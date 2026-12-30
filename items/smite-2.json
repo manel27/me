@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "282566",
+  "title": "Smite 2",
+  "endless": true,
+  "runs": [
+    {
+      "ended": "2025-01-29",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "gameplay": 6,
+    "soundtrack": 5,
+    "art": 9
+  },
+  "platform": "PC",
+  "review": "Muito waiting time"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "3832",
+  "title": "Bomberman Generation",
+  "runs": [
+    {
+      "ended": "2023-09-17",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 3,
+  "scores": {
+    "story": 5,
+    "gameplay": 3,
+    "soundtrack": 5,
+    "art": 6
+  },
+  "platform": "GCB",
+  "review": "Good in theory bad in practice"
+}

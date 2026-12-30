@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "127985",
+  "title": "LEGO Builder's Journey",
+  "runs": [
+    {
+      "ended": "2023-02-17",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 7,
+    "gameplay": 9,
+    "soundtrack": 9,
+    "art": 9.5
+  },
+  "platform": "PC",
+  "review": "Extremamente criativo"
+}

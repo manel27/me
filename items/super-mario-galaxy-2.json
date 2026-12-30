@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "1078",
+  "title": "Super Mario Galaxy 2",
+  "runs": [
+    {
+      "ended": "2010",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 6,
+    "gameplay": 9,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "Wii"
+}

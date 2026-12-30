@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "1751",
+  "title": "Mega Man X: Command Mission",
+  "runs": [
+    {
+      "ended": "2023-10-05",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 2,
+  "scores": {
+    "gameplay": 2,
+    "art": 7
+  },
+  "platform": "GCB",
+  "review": "Não curti da cena de random fights e por turnos, parece pokemon + mega man"
+}

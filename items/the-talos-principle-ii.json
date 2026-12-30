@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "79864",
+  "title": "The Talos Principle II",
+  "runs": [
+    {
+      "ended": "2024-11-24",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10,
+  "scores": {
+    "story": 10,
+    "gameplay": 9.5,
+    "soundtrack": 9,
+    "art": 10
+  },
+  "platform": "PC",
+  "tags": [
+    "must-play"
+  ]
+}

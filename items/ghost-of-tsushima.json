@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "75235",
+  "title": "Ghost of Tsushima",
+  "runs": [
+    {
+      "ended": "2024-07-25",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 9,
+    "gameplay": 8.5,
+    "soundtrack": 9,
+    "art": 10
+  },
+  "platform": "PS5"
+}

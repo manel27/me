@@ -1,0 +1,28 @@
+{
+  "type": "game",
+  "id": "11182",
+  "title": "Enter the Gungeon",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "outcome": "finished"
+    },
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2021-08-02",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 7,
+    "gameplay": 10,
+    "soundtrack": 8,
+    "art": 9
+  },
+  "platform": "PS4"
+}

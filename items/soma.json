@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "9727",
+  "title": "Soma",
+  "runs": [
+    {
+      "ended": "2025-02-08",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 9,
+    "gameplay": 4,
+    "soundtrack": 7,
+    "art": 8
+  },
+  "platform": "PC"
+}

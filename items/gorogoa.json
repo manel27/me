@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "9136",
+  "title": "Gorogoa",
+  "runs": [
+    {
+      "ended": "2025-04-16",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 4,
+    "gameplay": 6.5,
+    "soundtrack": 5,
+    "art": 7
+  },
+  "platform": "PC",
+  "review": "Animaçoes bugadas e rato \"atrasado\" na animação"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "8682",
+  "title": "Grim Fandango Remastered",
+  "runs": [
+    {
+      "ended": "2022-05-08",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 6,
+    "gameplay": 2,
+    "soundtrack": 9,
+    "art": 7
+  },
+  "platform": "PC",
+  "review": "nao acabei por ser point click mas percebo o appeal"
+}

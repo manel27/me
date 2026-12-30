@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "2001",
+  "title": "Far Cry 3: Blood Dragon",
+  "runs": [
+    {
+      "ended": "2022-10-01",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 8,
+    "gameplay": 9,
+    "soundtrack": 10,
+    "art": 9
+  },
+  "platform": "PC",
+  "review": "man crazy por anos 80"
+}

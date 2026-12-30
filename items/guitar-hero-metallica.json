@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "2674",
+  "title": "Guitar Hero: Metallica",
+  "runs": [
+    {
+      "ended": "2013-10-18",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 8,
+    "gameplay": 9,
+    "soundtrack": 8,
+    "art": 8
+  },
+  "platform": "PS3"
+}

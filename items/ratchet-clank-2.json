@@ -1,0 +1,25 @@
+{
+  "type": "game",
+  "id": "1289",
+  "title": "Ratchet & Clank",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2015-08-03",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 8,
+    "gameplay": 8,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "PS2 / PS3"
+}

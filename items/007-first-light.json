@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "141114",
+  "title": "007 First Light",
+  "runs": [
+    {
+      "ended": "2026-12-06",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 8,
+    "gameplay": 8,
+    "soundtrack": 10,
+    "art": 7
+  },
+  "platform": "PS5",
+  "review": "The game is alright but I feel like they took too many notes from uncharted. I'd rather watch a Daniel Craig 007 film or play Uncharted"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "7390",
+  "title": "PlayStation All-Stars Battle Royale",
+  "runs": [
+    {
+      "ended": "2017-09-03",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 4,
+  "scores": {
+    "story": 6,
+    "gameplay": 5,
+    "soundtrack": 6,
+    "art": 3
+  },
+  "platform": "PS3",
+  "review": "...tanto potencial..."
+}

@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "1107",
+  "title": "Metroid: Zero Mission",
+  "runs": [
+    {
+      "ended": "2022-07-17",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8.5,
+  "scores": {
+    "story": 4,
+    "gameplay": 8,
+    "soundtrack": 8,
+    "art": 8
+  },
+  "platform": "GBA emulator",
+  "review": "Completamente inesperado"
+}

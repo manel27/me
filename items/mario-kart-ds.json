@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "2345",
+  "title": "Mario Kart DS",
+  "runs": [
+    {
+      "ended": "2006",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "gameplay": 10,
+    "soundtrack": 8,
+    "art": 8
+  },
+  "platform": "Nintendo DS"
+}

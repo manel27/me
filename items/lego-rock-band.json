@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "2695",
+  "title": "LEGO Rock Band",
+  "runs": [
+    {
+      "ended": "2011-07-17",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 9,
+    "gameplay": 8,
+    "soundtrack": 9,
+    "art": 10
+  },
+  "platform": "PS3"
+}

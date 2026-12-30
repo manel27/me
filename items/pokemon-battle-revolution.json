@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "2325",
+  "title": "Pokémon Battle Revolution",
+  "runs": [
+    {
+      "ended": "2006",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "gameplay": 6,
+    "soundtrack": 3,
+    "art": 7
+  },
+  "platform": "Wii"
+}

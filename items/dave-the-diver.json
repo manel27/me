@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "203722",
+  "title": "Dave the Diver",
+  "runs": [
+    {
+      "ended": "2024-05-12",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 3,
+    "gameplay": 6,
+    "soundtrack": 9,
+    "art": 9.5
+  },
+  "platform": "PS5"
+}

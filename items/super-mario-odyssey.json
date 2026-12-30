@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "26758",
+  "title": "Super Mario Odyssey",
+  "runs": [
+    {
+      "ended": "2026-03-22",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 9,
+  "scores": {
+    "story": 8,
+    "gameplay": 9,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "Nintendo Switch",
+  "review": "Só não leva 10 porque as boss fights são sempre as mesmas"
+}

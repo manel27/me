@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "3789",
+  "title": "Asterix & Obelix XXL",
+  "runs": [
+    {
+      "ended": "2023-09-16",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 6,
+    "gameplay": 7,
+    "soundtrack": 9,
+    "art": 7
+  },
+  "platform": "PS2"
+}

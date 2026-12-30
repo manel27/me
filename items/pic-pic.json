@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "85344",
+  "title": "Pic Pic",
+  "runs": [
+    {
+      "ended": "2026-11-20",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 3,
+  "scores": {
+    "gameplay": 4,
+    "soundtrack": 3,
+    "art": 6
+  },
+  "platform": "NDS",
+  "review": "It's only mazes. Como não houve mais criatividade a dificuldade do jogo só se eleva pelo tamanho do labirinto. Isto traz problemas não só de aborrrecimento mas atravessar o mapa ou mexer para prever o movimento é lento quando o jogo em si é rápido de se resolver."
+}

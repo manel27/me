@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "472",
+  "title": "The Elder Scrolls V: Skyrim",
+  "runs": [
+    {
+      "ended": "2018-01-06",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "gameplay": 4,
+    "soundtrack": 9,
+    "art": 7
+  },
+  "platform": "PS3",
+  "review": "nao terminei a main quest do jogo"
+}

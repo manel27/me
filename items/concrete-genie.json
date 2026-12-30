@@ -1,0 +1,18 @@
+{
+  "type": "game",
+  "id": "75238",
+  "title": "Concrete Genie",
+  "runs": [
+    {
+      "ended": "2021-02-15",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 2,
+  "scores": {
+    "story": 4,
+    "gameplay": 2,
+    "art": 6
+  },
+  "platform": "PS4"
+}

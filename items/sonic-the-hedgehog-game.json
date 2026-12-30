@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "3192",
+  "title": "Sonic the Hedgehog",
+  "runs": [
+    {
+      "ended": "2023-08-12",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 5.5,
+  "scores": {
+    "story": 5,
+    "gameplay": 5,
+    "soundtrack": 6,
+    "art": 7
+  },
+  "platform": "Sega Genesis",
+  "review": "muito repetitivo, not fun to be fast and be constantly stopped"
+}

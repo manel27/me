@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "1070",
+  "title": "Super Mario World",
+  "runs": [
+    {
+      "ended": "2023-05-19",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7.5,
+  "scores": {
+    "story": 7,
+    "gameplay": 6,
+    "soundtrack": 8,
+    "art": 8
+  },
+  "platform": "SNES (Nintendo Switch)",
+  "review": "nao acabei, é mais do mesmo do resto dos marios. Mas vejo que é um jogo positivo - 2023/05/19 | a critica anterior tinha sido por ter sido jogado no pc com teclado. A experiência é radicalmente diferente com comando ou na Nintendo switch na cama 😏. O jogo tem spikes de dificuldade e muitas life traps que não são fixes porque é só time waster mas é um jogo até porreiro"
+}

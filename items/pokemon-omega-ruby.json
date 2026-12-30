@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "6897",
+  "title": "Pokémon Omega Ruby",
+  "runs": [
+    {
+      "ended": "2014",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 5,
+    "gameplay": 6,
+    "soundtrack": 8,
+    "art": 5
+  },
+  "platform": "Nintendo 2DS"
+}

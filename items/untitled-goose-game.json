@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "72813",
+  "title": "Untitled Goose Game",
+  "runs": [
+    {
+      "ended": "2024-02-17",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 6,
+    "gameplay": 3,
+    "soundtrack": 8,
+    "art": 9
+  },
+  "platform": "PS4",
+  "review": "Seca mas bonito"
+}

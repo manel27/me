@@ -1,0 +1,22 @@
+{
+  "type": "game",
+  "id": "1529",
+  "title": "Jak II",
+  "runs": [
+    {
+      "outcome": "finished"
+    },
+    {
+      "ended": "2016-05-12",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10,
+  "scores": {
+    "story": 10,
+    "gameplay": 9,
+    "soundtrack": 8,
+    "art": 10
+  },
+  "platform": "PS2 / PS3"
+}

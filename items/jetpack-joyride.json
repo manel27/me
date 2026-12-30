@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "8978",
+  "title": "Jetpack Joyride",
+  "endless": true,
+  "runs": [
+    {
+      "ended": "2013-02-01",
+      "outcome": "retired"
+    }
+  ],
+  "rating": 8,
+  "scores": {
+    "story": 5,
+    "gameplay": 8,
+    "soundtrack": 10,
+    "art": 9
+  },
+  "platform": "PS3 / mobile iOS"
+}

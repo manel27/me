@@ -1,0 +1,19 @@
+{
+  "type": "game",
+  "id": "103054",
+  "title": "Assassin's Creed Odyssey",
+  "runs": [
+    {
+      "ended": "2019-08-24",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 6.5,
+  "scores": {
+    "story": 4,
+    "gameplay": 8,
+    "soundtrack": 4,
+    "art": 9
+  },
+  "platform": "PS4"
+}

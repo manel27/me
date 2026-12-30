@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "731",
+  "title": "Grand Theft Auto IV",
+  "runs": [
+    {
+      "ended": "2013-06-30",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 7,
+  "scores": {
+    "story": 8,
+    "gameplay": 7,
+    "soundtrack": 6,
+    "art": 8
+  },
+  "platform": "PS3",
+  "review": "Desistido. O salto prapS3 foi bem executado mas a exxtensão do jogo deixou ver que a gameplay é repetitiva."
+}

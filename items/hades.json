@@ -1,0 +1,23 @@
+{
+  "type": "game",
+  "id": "113112",
+  "title": "Hades",
+  "runs": [
+    {
+      "ended": "2022-03-12",
+      "outcome": "finished"
+    }
+  ],
+  "rating": 10,
+  "scores": {
+    "story": 10,
+    "gameplay": 10,
+    "soundtrack": 9,
+    "art": 10
+  },
+  "platform": "PS4",
+  "tags": [
+    "must-play"
+  ],
+  "review": "I'm a sucker for mythology and roguelikes, what can i say"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "game",
+  "id": "2844",
+  "title": "The Simpsons: Hit & Run",
+  "runs": [
+    {
+      "ended": "2024",
+      "outcome": "dropped"
+    }
+  ],
+  "rating": 6,
+  "scores": {
+    "story": 3,
+    "gameplay": 6,
+    "soundtrack": 9,
+    "art": 9
+  },
+  "platform": "GameCube emulator",
+  "review": "repetitivo af"
+}
