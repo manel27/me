@@ -4,8 +4,9 @@
   "title": "Jane Eyre",
   "runs": [
     {
+      "ended": "2026-11-05",
       "outcome": "finished"
     }
   ],
-  "rating": 7
+  "rating": 6
 }
