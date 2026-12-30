@@ -37,7 +37,7 @@ const scores = (Object.keys(PARTS) as (keyof typeof PARTS)[]).flatMap((k) => {
   return n === undefined ? [] : [{ label: PARTS[k], n }]
 })
 const verdict = entry.rating ? `${level(entry.rating).label} · ${entry.rating}. ` : ''
-const summary = verdict + (paragraphs?.[0] ?? '')
+const summary = verdict + ((!entry.spoilers && paragraphs?.[0]) || '')
 ---
 
 <Page
@@ -56,9 +56,18 @@ const summary = verdict + (paragraphs?.[0] ?? '')
       <Rating rating={entry.rating} big />
       {entry.favourite && <p class="fav">♥ Favourite</p>}
       <div class="prose">
-        {paragraphs
-          ? paragraphs.map((p) => <p>{p}</p>)
-          : !scores.length && <p>No review for this one.</p>}
+        {entry.spoilers ? (
+          <details>
+            <summary>This review has spoilers</summary>
+            {paragraphs?.map((p) => (
+              <p>{p}</p>
+            ))}
+          </details>
+        ) : paragraphs ? (
+          paragraphs.map((p) => <p>{p}</p>)
+        ) : (
+          !scores.length && <p>No review for this one.</p>
+        )}
       </div>
       {entry.scores && (
         <section class="scores" aria-labelledby="h-scores">

@@ -630,6 +630,16 @@ button.button {
   line-height: 1.65;
   margin-top: var(--s5);
 }
+.prose p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.prose summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 44px;
+  align-content: center;
+}
 .prose p:last-child {
   margin: 0;
 }

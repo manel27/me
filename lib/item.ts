@@ -50,7 +50,7 @@ export interface Item {
   title: string
   /** TV only. */
   season?: number
-  /** Games with no ending. */
+  /** Games kept going with no end in sight: they have no ending, or it was finished before. */
   endless?: boolean
   runs: Run[]
   /** 1 to 10, in halves. */
@@ -62,6 +62,8 @@ export interface Item {
   favourite?: boolean
   tags?: string[]
   review?: string
+  /** The review gives the plot away, so its page hides it until asked. */
+  spoilers?: boolean
 }
 
 const ID: Record<Type, RegExp> = {
@@ -100,7 +102,9 @@ export function problems(item: Item, now = today()): string[] {
   if (!item || typeof item !== 'object') return ['The entry is not an object.']
   if (!Object.hasOwn(TYPES, item.type)) return [`Unknown type "${item.type}".`]
   const known =
-    'type id title season endless runs rating scores platform favourite tags review'.split(' ')
+    'type id title season endless runs rating scores platform favourite tags review spoilers'.split(
+      ' ',
+    )
   for (const key of Object.keys(item)) if (!known.includes(key)) out.push(`Unknown field "${key}".`)
   if (!ID[item.type].test(item.id)) out.push(`"${item.id}" is not a valid ${item.type} id.`)
   if (typeof item.title !== 'string' || !item.title.trim()) out.push('The title is missing.')
@@ -124,6 +128,7 @@ export function problems(item: Item, now = today()): string[] {
   }
   if (item.review !== undefined && typeof item.review !== 'string')
     out.push('The review must be text.')
+  if (item.spoilers && !item.review) out.push('Spoilers need a review.')
   if (
     item.tags &&
     !(Array.isArray(item.tags) && item.tags.every((t) => typeof t === 'string' && t))
@@ -142,7 +147,7 @@ export function problems(item: Item, now = today()): string[] {
     if (run.outcome && !['finished', 'dropped', 'retired'].includes(run.outcome))
       out.push(`Unknown outcome "${run.outcome}".`)
     if (run.outcome === 'retired' && !item.endless) out.push('Only an ongoing game can be retired.')
-    if (run.outcome === 'finished' && item.endless)
+    if (run.outcome === 'finished' && item.endless && n === item.runs.length - 1)
       out.push('An ongoing game has no finish. Retire it instead.')
     if (!run.outcome && run.ended) out.push('It has an end date but no outcome.')
     if (!run.outcome && !run.started) out.push('Something in progress needs a start date.')
@@ -165,6 +170,7 @@ export function status(item: Item): Status {
 
 export function statusText(item: Item) {
   const s = status(item)
+  if (item.endless && finishes(item).length) return `${STATUSES[s]} · finished`
   if (s !== 'progress') return STATUSES[s]
   const { doing, again } = TYPES[item.type]
   return finishes(item).length ? `${doing} · ${again.toLowerCase()}` : doing
@@ -217,14 +223,18 @@ export function history(item: Item): string[] {
   const when = (d?: string) => (d ? formatDate(d) : 'date not recorded')
   let done = 0
   return item.runs.flatMap((run) => {
-    const label = done ? `${again} ${done}` : ''
+    // Going back to a finished game now and then is not a replay.
+    const kept = done && item.endless && (!run.outcome || run.outcome === 'retired')
+    const label = done && !kept ? `${again} ${done}` : ''
     if (run.outcome === 'finished') {
       done++
       const start = run.started ? ` (started ${formatDate(run.started)})` : ''
       return [`${label || 'First finished'}: ${when(run.ended)}${start}`]
     }
     const start = run.started
-      ? [`${label ? `${label} started` : 'Started'}: ${formatDate(run.started)}`]
+      ? [
+          `${kept ? 'Ongoing from' : label ? `${label} started` : 'Started'}: ${formatDate(run.started)}`,
+        ]
       : []
     if (!run.outcome) return start
     const word = run.outcome === 'retired' ? 'Retired' : 'Dropped'
@@ -234,7 +244,7 @@ export function history(item: Item): string[] {
 
 export function repeats(item: Item) {
   const done = finishes(item).length
-  const n = Math.max(done - 1, 0) + (done && open(item) ? 1 : 0)
+  const n = Math.max(done - 1, 0) + (done && open(item) && !item.endless ? 1 : 0)
   if (!n) return 'No repeats'
   const { again, plural } = TYPES[item.type]
   return `${n} ${n === 1 ? again.toLowerCase() : plural}`
@@ -286,11 +296,13 @@ export function change(item: Item, c: Change, now = today()): Item {
       break
     case 'ongoing':
       if (item.type !== 'game') throw new Error('Only games can be ongoing.')
-      if (!current) throw new Error(`${name(item)} is not in progress.`)
       if (item.endless) throw new Error(`${name(item)} is already an ongoing game.`)
-      if (finishes(item).length)
-        throw new Error(`${name(item)} has been finished before, so it can't be an ongoing game.`)
-      if (c.date) throw new Error('Leave the date empty: the game keeps the start date it has.')
+      if (!current && !finishes(item).length)
+        throw new Error(`${name(item)} is not in progress or finished.`)
+      if (current && c.date)
+        throw new Error('Leave the date empty: the game keeps the start date it has.')
+      // A finished game keeps its finish, and goes on from here.
+      if (!current) next.runs.push({ started: date })
       next.endless = true
       break
     case 'drop':

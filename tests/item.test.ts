@@ -81,15 +81,33 @@ test('a game in progress can become ongoing, and nothing else can', () => {
       () => change({ ...film([{ started: '2026' }]), type }, ongoing, NOW),
       /Only games can be ongoing/,
     )
-  assert.throws(() => change(game([done('2025')]), ongoing, NOW), /not in progress/)
   assert.throws(
-    () => change(game([done('2025'), { started: '2026' }]), ongoing, NOW),
-    /finished before/,
+    () => change(game([{ ended: '2025', outcome: 'dropped' }]), ongoing, NOW),
+    /not in progress or finished/,
   )
   assert.throws(
     () => change(game([{ started: '2026' }]), { ...ongoing, date: '2026-02' }, NOW),
     /date/,
   )
+})
+test('a finished game can become ongoing, and its page tells both parts', () => {
+  const x = change(
+    game([{ started: '2026-07', ended: '2026-10-29', outcome: 'finished' }]),
+    { action: 'ongoing', date: '2026-11' },
+    NOW,
+  )
+  assert.equal(status(x), 'ongoing')
+  assert.equal(statusText(x), 'Ongoing · finished')
+  assert.equal(repeats(x), 'No repeats')
+  const lines = [
+    'First finished: 29 October 2026 (started July 2026)',
+    'Ongoing from: November 2026',
+  ]
+  assert.deepEqual(history(x), lines)
+  assert.throws(() => change(x, { action: 'finish' }, NOW), /already|Retire it instead/)
+  const r = change(x, { action: 'retire' }, NOW)
+  assert.equal(statusText(r), 'Retired · finished')
+  assert.deepEqual(history(r), [...lines, 'Retired: 29 December 2026'])
 })
 test('only an ongoing game can be stopped, so nothing is dropped by mistake', () => {
   for (const x of [film([{ started: '2026' }]), game([{ started: '2026' }])])
@@ -131,6 +149,8 @@ test('bad entries are caught', () => {
     game([done('2026')], { scores: { fun: 5 } as Item['scores'] }),
     film([done('2026')], { season: 1 }),
     film([done('2026')], { endless: true }),
+    game([done('2026')], { endless: true }),
+    film([done('2026')], { spoilers: true }),
     { ...film([done('2026')]), type: 'tv' as const },
     { ...film([done('2026')]), id: '../x' },
     { ...film([done('2026')]), nots: 1 } as Item,

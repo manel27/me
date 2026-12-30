@@ -5,7 +5,12 @@
   "endless": true,
   "runs": [
     {
-      "started": "2024-05-01"
+      "started": "2024-05-01",
+      "ended": "2024-08-20",
+      "outcome": "finished"
+    },
+    {
+      "started": "2024-09"
     }
   ],
   "rating": 8,
