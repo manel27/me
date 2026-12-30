@@ -24,6 +24,7 @@ export const STATUSES = {
   dropped: 'Dropped',
   ongoing: 'Ongoing',
   retired: 'Retired',
+  issues: 'Issue by issue',
 } as const
 export type Status = keyof typeof STATUSES
 
@@ -43,16 +44,34 @@ export interface Run {
   outcome?: 'finished' | 'dropped' | 'retired'
 }
 
+/** Facts the owner gives, used instead of what the source says. */
+export interface Details {
+  creator?: string
+  /** Negative means BC. */
+  year?: number
+  /** A picture in public/covers. */
+  cover?: string
+}
+
+/** One issue of a comic series, as printed: "15" or "Annual 2026". */
+export interface Issue {
+  number: string
+  rating?: number
+}
+
 export interface Item {
   type: Type
-  /** The entry's id at its source: TMDB, IGDB, Open Library or Comic Vine. */
+  /** Its id at TMDB, IGDB, Open Library or Comic Vine, or "own-…" when the source doesn't have it. */
   id: string
   title: string
   /** TV only. */
   season?: number
   /** Games kept going with no end in sight: they have no ending, or it was finished before. */
   endless?: boolean
+  /** Empty only for a series read issue by issue. */
   runs: Run[]
+  /** Comics only: the issues of the series that were read, in order. */
+  issues?: Issue[]
   /** 1 to 10, in halves. */
   rating?: number
   /** Games only. */
@@ -64,7 +83,11 @@ export interface Item {
   review?: string
   /** The review gives the plot away, so its page hides it until asked. */
   spoilers?: boolean
+  details?: Details
 }
+
+/** An entry its source doesn't have: everything about it comes from the owner. */
+export const isOwn = (item: Pick<Item, 'id'>) => /^own-[a-z0-9-]+$/.test(item.id)
 
 const ID: Record<Type, RegExp> = {
   book: /^OL\d+W$/,
@@ -102,11 +125,12 @@ export function problems(item: Item, now = today()): string[] {
   if (!item || typeof item !== 'object') return ['The entry is not an object.']
   if (!Object.hasOwn(TYPES, item.type)) return [`Unknown type "${item.type}".`]
   const known =
-    'type id title season endless runs rating scores platform favourite tags review spoilers'.split(
+    'type id title season endless runs issues rating scores platform favourite tags review spoilers details'.split(
       ' ',
     )
   for (const key of Object.keys(item)) if (!known.includes(key)) out.push(`Unknown field "${key}".`)
-  if (!ID[item.type].test(item.id)) out.push(`"${item.id}" is not a valid ${item.type} id.`)
+  if (!ID[item.type].test(item.id) && !isOwn(item))
+    out.push(`"${item.id}" is not a valid ${item.type} id.`)
   if (typeof item.title !== 'string' || !item.title.trim()) out.push('The title is missing.')
   if (
     item.type === 'tv'
@@ -128,13 +152,39 @@ export function problems(item: Item, now = today()): string[] {
   }
   if (item.review !== undefined && typeof item.review !== 'string')
     out.push('The review must be text.')
+  if (item.details !== undefined) {
+    const { creator, year, cover, ...rest } = item.details ?? {}
+    if (
+      Object.keys(rest).length ||
+      (creator !== undefined && typeof creator !== 'string') ||
+      (year !== undefined && !Number.isInteger(year)) ||
+      (cover !== undefined && !/^[a-z0-9-]+\.(webp|png|jpg)$/.test(cover))
+    )
+      out.push('Details are a creator, a year and the file name of a cover.')
+  }
   if (item.spoilers && !item.review) out.push('Spoilers need a review.')
   if (
     item.tags &&
     !(Array.isArray(item.tags) && item.tags.every((t) => typeof t === 'string' && t))
   )
     out.push('Tags must be a list of words.')
-  if (!Array.isArray(item.runs) || !item.runs.length)
+  if (item.issues !== undefined) {
+    const { issues } = item
+    if (item.type !== 'comic') out.push('Only comics have issues.')
+    if (
+      !Array.isArray(issues) ||
+      !issues.length ||
+      new Set(issues.map((i) => i?.number)).size !== issues.length ||
+      !issues.every(
+        (i) =>
+          typeof i?.number === 'string' &&
+          i.number.trim() &&
+          (i.rating === undefined || isScore(i.rating, 1)),
+      )
+    )
+      out.push('Issues need a number each, once, and a rating from 1 to 10 if there is one.')
+  }
+  if (!Array.isArray(item.runs) || (!item.runs.length && !item.issues))
     return [...out, 'There is no start or finish.']
   item.runs.forEach((run, n) => {
     for (const date of [run.started, run.ended]) {
@@ -157,11 +207,12 @@ export function problems(item: Item, now = today()): string[] {
   return [...new Set(out)]
 }
 
-export const open = (item: Item) => (item.runs.at(-1)!.outcome ? undefined : item.runs.at(-1))
+export const open = (item: Item) => (item.runs.at(-1)?.outcome ? undefined : item.runs.at(-1))
 export const finishes = (item: Item) => item.runs.filter((r) => r.outcome === 'finished')
 
 export function status(item: Item): Status {
-  const last = item.runs.at(-1)!
+  const last = item.runs.at(-1)
+  if (!last) return 'issues'
   if (!last.outcome) return item.endless ? 'ongoing' : 'progress'
   // Giving up on a rewatch does not undo having finished it.
   if (last.outcome === 'dropped' && finishes(item).length) return 'finished'
@@ -170,6 +221,8 @@ export function status(item: Item): Status {
 
 export function statusText(item: Item) {
   const s = status(item)
+  if (s === 'issues')
+    return `${item.issues!.length} ${item.issues!.length === 1 ? 'issue' : 'issues'} read`
   if (item.endless && finishes(item).length) return `${STATUSES[s]} · finished`
   if (s !== 'progress') return STATUSES[s]
   const { doing, again } = TYPES[item.type]
@@ -180,9 +233,14 @@ export function statusText(item: Item) {
 export const level = (rating: number) => LEVELS.find((l) => Math.floor(rating) <= l.to)!
 
 /** The mean of the scores that were given, to two decimals. */
-export function average(scores: Scores) {
-  const given = Object.values(scores)
-  return Math.round((given.reduce((a, b) => a + b, 0) / given.length) * 100) / 100
+export const average = (scores: Scores) => mean(Object.values(scores))
+const mean = (given: number[]) =>
+  Math.round((given.reduce((a, b) => a + b, 0) / given.length) * 100) / 100
+
+/** The mean of the issues that were rated, or nothing when none was. */
+export function issuesAverage(item: Item) {
+  const given = item.issues?.flatMap((i) => i.rating ?? []) ?? []
+  return given.length ? mean(given) : undefined
 }
 
 export const name = (item: Item) =>
@@ -242,7 +300,10 @@ export function history(item: Item): string[] {
   })
 }
 
+export const formatYear = (year: number) => (year < 0 ? `${-year} BC` : String(year))
+
 export function repeats(item: Item) {
+  if (status(item) === 'issues') return statusText(item)
   const done = finishes(item).length
   const n = Math.max(done - 1, 0) + (done && open(item) && !item.endless ? 1 : 0)
   if (!n) return 'No repeats'

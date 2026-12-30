@@ -4,8 +4,10 @@ import {
   ago,
   average,
   byFinish,
+  formatYear,
   change,
   history,
+  issuesAverage,
   type Item,
   level,
   problems,
@@ -151,11 +153,34 @@ test('bad entries are caught', () => {
     film([done('2026')], { endless: true }),
     game([done('2026')], { endless: true }),
     film([done('2026')], { spoilers: true }),
+    film([done('2026')], { details: { cover: '../x.png' } }),
+    film([done('2026')], { details: { year: 19.5 } }),
     { ...film([done('2026')]), type: 'tv' as const },
     { ...film([done('2026')]), id: '../x' },
     { ...film([done('2026')]), nots: 1 } as Item,
   ])
     assert.notDeepEqual(problems(bad, NOW), [], JSON.stringify(bad))
+})
+test('an entry the source does not have, and a corrected year, are allowed', () => {
+  assert.deepEqual(problems(game([done('2024')], { id: 'own-pokemon-prism' }), NOW), [])
+  assert.deepEqual(problems(film([done()], { details: { year: -750, creator: 'H' } }), NOW), [])
+  assert.deepEqual([formatYear(-750), formatYear(1955)], ['750 BC', '1955'])
+})
+test('a series read issue by issue is neither finished nor in progress', () => {
+  const x: Item = {
+    ...film([], {
+      issues: [{ number: '4', rating: 9 }, { number: '5' }, { number: '6', rating: 6 }],
+    }),
+    type: 'comic',
+    id: '4050-1',
+  }
+  assert.deepEqual(problems(x, NOW), [])
+  assert.deepEqual([status(x), statusText(x), issuesAverage(x)], ['issues', '3 issues read', 7.5])
+  assert.deepEqual([history(x), repeats(x)], [[], '3 issues read'])
+  const twice = { ...x, issues: [{ number: '4' }, { number: '4' }] }
+  assert.notDeepEqual(problems(twice, NOW), [])
+  assert.notDeepEqual(problems({ ...x, type: 'film', id: '1' }, NOW), [])
+  assert.equal(status(change(x, { action: 'finish', date: '2026' }, NOW)), 'finished')
 })
 test('every rating from 1 to 10 has the name the owner chose', () => {
   assert.deepEqual(

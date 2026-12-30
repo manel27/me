@@ -673,6 +673,33 @@ button.button {
   background: var(--line);
   fill: var(--game);
 }
+.issues {
+  margin-top: var(--s6);
+}
+.issues ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: var(--s2);
+  margin: var(--s4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.issues li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s1) var(--s2);
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.issues li span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  font-size: var(--text-s);
+}
 .facts {
   grid-area: facts;
   padding: var(--s5);

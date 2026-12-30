@@ -21,6 +21,7 @@ const PAGES = [
   'items/the-last-timetable/',
   'items/moss-marrow-vol-1/',
   'items/tidewright/',
+  'items/sergeant-soup/',
 ]
 const moving = (page: Page) =>
   page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length)
@@ -118,7 +119,7 @@ test('library filters combine, live in the address, and clear', async ({ page })
   await page.goto('library/?type=film&status=retired&year=nonsense')
   await expect(page.getByText('No results')).toBeVisible()
   await page.getByRole('button', { name: 'Clear filters' }).click()
-  await expect(page.locator('[data-count]')).toHaveText('25 items')
+  await expect(page.locator('[data-count]')).toHaveText('26 items')
   await page.goto('library/?favourite=yes')
   await expect(page.locator('[data-count]')).toHaveText('7 items')
 })
@@ -134,6 +135,7 @@ test('the cover turns, and the history on its back is also in the page', async (
   await page.getByRole('button', { name: 'Back' }).click()
   await expect(page.locator('.box')).toHaveAttribute('data-view', 'back')
   await expect(page.locator('.facts')).toContainText('Rewatch 4: 24 December 2026')
+  await expect(page.locator('.facts')).toContainText('Times finished5')
 })
 test('a game shows its scores, their average and the platform', async ({ page }) => {
   await page.goto('items/tidewright/')
@@ -150,6 +152,13 @@ test('a review with spoilers stays closed until asked', async ({ page }) => {
   await page.getByText('This review has spoilers').click()
   await expect(text).toBeVisible()
 })
+test('a series shows its issues, their ratings and average', async ({ page }) => {
+  await page.goto('items/sergeant-soup/')
+  await expect(page.locator('.issues li')).toHaveCount(12)
+  await expect(page.locator('.issues')).toContainText('Average 7.55, from 11 rated issues')
+  await expect(page.locator('.facts')).toContainText('12 issues read')
+  await expect(page.locator('.facts')).not.toContainText('Times finished')
+})
 test('a finished game that is still played shows both', async ({ page }) => {
   await page.goto('items/pebble-parish/')
   await expect(page.locator('.facts')).toContainText('Ongoing · finished')
@@ -158,7 +167,7 @@ test('a finished game that is still played shows both', async ({ page }) => {
 test('without JavaScript everything can be read and no dead buttons show', async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false })
   await page.goto('http://localhost:4392/me/library/')
-  await expect(page.locator('[data-item]')).toHaveCount(25)
+  await expect(page.locator('[data-item]')).toHaveCount(26)
   await expect(page.locator('button:visible')).toHaveCount(0)
   await page.close()
 })

@@ -1,5 +1,5 @@
 // Details fetched from the sources, kept in a cache that never enters the repo.
-import { type Item, name } from './item.ts'
+import { isOwn, type Item, name } from './item.ts'
 import { lookup, type Meta } from './sources.ts'
 
 export type Cached = Meta & { fetched: string }
@@ -13,7 +13,7 @@ export const REFRESH_DAYS = 14
 export const MAX_DAYS = 150
 
 /**
- * Returns details for exactly these items. Fresh ones come from the cache. If a source is down, details up
+ * Returns details for exactly these items, except the owner's own, which have no source. Fresh ones come from the cache. If a source is down, details up
  * to MAX_DAYS old are reused; otherwise this throws, the build stops and the site online stays as it is.
  */
 export async function refresh(
@@ -43,7 +43,7 @@ export async function refresh(
     }
   }
   // Eight at a time; lib/sources.ts keeps each source within its own limit.
-  const queue = items.values()
+  const queue = items.filter((i) => !isOwn(i)).values()
   await Promise.all(
     Array.from({ length: 8 }, async () => {
       for (const item of queue) await one(item)
