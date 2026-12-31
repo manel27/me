@@ -1,0 +1,24 @@
+---
+// A review. One with spoilers stays closed until asked.
+interface Props {
+  text: string
+  spoilers?: boolean
+}
+export const paragraphs = (text: string) =>
+  text
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+const { text, spoilers } = Astro.props
+---
+
+{spoilers ? (
+  <details>
+    <summary class="button raised">This review has spoilers: show or hide</summary>
+    {paragraphs(text).map((p) => (
+      <p>{p}</p>
+    ))}
+  </details>
+) : (
+  paragraphs(text).map((p) => <p>{p}</p>)
+)}

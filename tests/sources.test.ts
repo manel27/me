@@ -192,3 +192,54 @@ test('details: fresh ones are reused, older ones refreshed, very old ones never 
   await assert.rejects(refresh([item], {}, { now, look: down, log }), /did not answer/)
   assert.deepEqual(await refresh([], old(1), { now, log }), {}, 'deleted entries leave the cache')
 })
+test('details: a series is looked up again when it gets a new issue', async () => {
+  const series = (...n: string[]) =>
+    ({
+      type: 'comic',
+      id: '4050-1',
+      title: 'S',
+      runs: [],
+      issues: n.map((number) => ({ number })),
+    }) as Item
+  let calls = 0
+  const look = async (i: Item) => {
+    calls++
+    return { url: 'u', issueCovers: Object.fromEntries(i.issues!.map((x) => [x.number, null])) }
+  }
+  const cache = await refresh([series('1')], {}, { look })
+  await refresh([series('1')], cache, { look })
+  assert.equal(calls, 1)
+  await refresh([series('1', '2')], cache, { look })
+  assert.equal(calls, 2)
+})
+test('a series gets the covers of its issues, over several pages, and of an annual filed elsewhere', async () => {
+  const page = (from: number, n: number) => ({
+    status_code: 1,
+    results: Array.from({ length: n }, (_, i) => ({
+      issue_number: String(from + i),
+      image: { small_url: `https://c/${from + i}.jpg` },
+    })),
+  })
+  answer({
+    'offset=100': page(101, 5),
+    '/issues/': page(1, 100),
+    '/issue/4000-9/': { status_code: 1, results: { image: { small_url: 'https://c/annual.jpg' } } },
+    '/volume/': {
+      status_code: 1,
+      results: { name: 'S', start_year: '2024', site_detail_url: 'u' },
+    },
+  })
+  const issues = [
+    { number: '2' },
+    { number: '103' },
+    { number: '500' },
+    { number: 'Annual', id: '4000-9' },
+  ]
+  const { issueCovers } = await lookup({ type: 'comic', id: '4050-1', issues })
+  assert.deepEqual(issueCovers, {
+    2: 'https://c/2.jpg',
+    103: 'https://c/103.jpg',
+    500: null,
+    Annual: 'https://c/annual.jpg',
+  })
+})

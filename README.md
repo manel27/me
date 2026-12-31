@@ -9,7 +9,7 @@ A static [Astro](https://astro.build) site. There is no server, database or logi
 | Where          | What                                                                                        |
 | -------------- | ------------------------------------------------------------------------------------------- |
 | `main` branch  | The code. Changes go through a pull request.                                                |
-| `data` branch  | One JSON file per entry: the source's id, the title and my own words. Nothing else.         |
+| `data` branch  | One JSON file per entry: the source's id, the title and my own words. Also `worlds.json`.   |
 | GitHub Actions | Fetches creators, years and cover links from the sources, builds the site and publishes it. |
 
 Everything in both branches is public for good, including old versions of reviews.
@@ -21,6 +21,15 @@ Everything in both branches is public for good, including old versions of review
   matches; answer with a number, or with a link to the right page. It only listens to the owner of the repository.
 
 Finishing something that isn't in progress logs a repeat, for example this year's viewing of a Christmas film.
+
+## Worlds on the Stats page
+
+`worlds.json` on the `data` branch lists the worlds I compare across media. An entry belongs to one when its
+title has any of the `titles`, as whole words. `not` takes page addresses that match but don't belong:
+
+```json
+{ "name": "Homer", "titles": ["The Odyssey", "Circe"], "not": ["some-other-circe"] }
+```
 
 ## Try it with invented entries
 

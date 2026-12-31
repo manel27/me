@@ -29,7 +29,8 @@
     },
     {
       "number": "7",
-      "rating": 10
+      "rating": 10,
+      "review": "The one with the ladle. Read it standing up."
     },
     {
       "number": "8",
@@ -41,7 +42,9 @@
     },
     {
       "number": "10",
-      "rating": 8
+      "rating": 8,
+      "review": "The soup was the narrator all along.",
+      "spoilers": true
     },
     {
       "number": "11",
@@ -51,6 +54,5 @@
       "number": "12",
       "rating": 8
     }
-  ],
-  "review": "#7: The one with the ladle. Read it standing up."
+  ]
 }

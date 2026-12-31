@@ -6,7 +6,7 @@ import { isSample, url } from '../lib/library.ts'
 interface Props {
   title: string
   description?: string
-  current?: 'home' | 'library' | 'about'
+  current?: 'home' | 'library' | 'stats' | 'about'
   image?: string
 }
 const {
@@ -30,6 +30,7 @@ const policy = [
 const links = [
   { key: 'home', label: 'Home', href: url() },
   { key: 'library', label: 'Library', href: url('library/') },
+  { key: 'stats', label: 'Stats', href: url('stats/') },
   { key: 'about', label: 'About', href: url('about/') },
 ]
 ---

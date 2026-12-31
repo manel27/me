@@ -177,6 +177,10 @@ test('a series read issue by issue is neither finished nor in progress', () => {
   assert.deepEqual(problems(x, NOW), [])
   assert.deepEqual([status(x), statusText(x), issuesAverage(x)], ['issues', '3 issues read', 7.5])
   assert.deepEqual([history(x), repeats(x)], [[], '3 issues read'])
+  const read = (issue: object) => problems({ ...x, issues: [{ number: '4', ...issue }] })
+  assert.deepEqual(read({ review: 'Good.', spoilers: true, id: '4000-12' }), [])
+  for (const wrong of [{ review: ' ' }, { spoilers: true }, { id: '12' }])
+    assert.match(read(wrong).join(), /Issues need/)
   const twice = { ...x, issues: [{ number: '4' }, { number: '4' }] }
   assert.notDeepEqual(problems(twice, NOW), [])
   assert.notDeepEqual(problems({ ...x, type: 'film', id: '1' }, NOW), [])

@@ -67,53 +67,80 @@ if (object) {
   })
 }
 
-// Library filters. Without this script the form stays hidden and every item shows.
+// Library filters and order. Without this script the form stays hidden and every item shows by title.
 const form = $<HTMLFormElement>('[data-filters]')
 if (form) {
   const items = [...document.querySelectorAll<HTMLElement>('[data-item]')]
+  const list = items[0]?.parentElement
   const count = $('[data-count]')!
   const empty = $('[data-empty]')!
-  const names = ['type', 'status', 'rating', 'favourite', 'year']
+  const order = form.elements.namedItem('sort') as HTMLSelectElement
+  let sorted = ''
+
+  const sort = () => {
+    if (order.value === sorted) return
+    sorted = order.value
+    const up = sorted.startsWith('-')
+    const key = `by-${sorted.replace('-', '')}`.replace(/-(.)/, (_, c) => c.toUpperCase())
+    // The ones without a value come last both ways. Equal ones stay in title order.
+    const value = (item: HTMLElement) => {
+      const n = item.dataset[key]
+      return n === undefined ? -Infinity : up ? -n : +n
+    }
+    list?.append(...(sorted ? items.toSorted((a, b) => value(b) - value(a) || 0) : items))
+  }
 
   const apply = () => {
     const chosen = [...new FormData(form)].filter(([, v]) => v) as [string, string][]
+    const filters = chosen.filter(([n]) => n !== 'sort')
     let shown = 0
     for (const item of items) {
-      const match = chosen.every(([n, v]) => item.dataset[n]!.split(' ').includes(v))
+      const match = filters.every(([n, v]) => item.dataset[n]!.split(' ').includes(v))
       item.hidden = !match
       if (match) shown++
     }
+    sort()
     count.textContent = `${shown} ${shown === 1 ? 'item' : 'items'}`
     empty.hidden = shown > 0
     const query = new URLSearchParams(chosen).toString()
     history.replaceState(null, '', query ? `?${query}` : location.pathname)
   }
 
-  const params = new URLSearchParams(location.search)
-  for (const n of names) {
-    const wanted = params.get(n)
-    const radio = [...form.querySelectorAll<HTMLInputElement>(`input[name="${n}"]`)].find(
-      (r) => r.value === wanted,
-    )
-    // Browsers restore old form choices on reload; the address decides instead.
-    if (!radio) {
-      form.querySelector<HTMLInputElement>(`input[name="${n}"][value=""]`)!.checked = true
-      continue
-    }
-    radio.checked = true
-    const group = radio.closest('details')
-    if (group && radio.value) group.open = true
+  // Browsers restore old form choices on reload; the address decides instead.
+  form.reset()
+  for (const [n, wanted] of new URLSearchParams(location.search)) {
+    const field = form.elements.namedItem(n)
+    if (field instanceof RadioNodeList) {
+      field.value = wanted
+    } else if (field instanceof HTMLSelectElement) {
+      field.value = wanted
+      if (field.selectedIndex < 0) field.value = ''
+    } else continue
+    const input = field instanceof RadioNodeList ? (field[0] as HTMLElement) : field
+    const group = input.closest('details')
+    if (group && field.value) group.open = true
   }
   form.hidden = false
+  $('[data-sort]')!.hidden = false
   form.addEventListener('change', apply)
+  // It sits outside the form, next to the results.
+  order.addEventListener('change', apply)
   form.addEventListener('submit', (event) => event.preventDefault())
   $('[data-reset]')!.addEventListener('click', () => {
+    // The order is not a filter, so it stays.
+    const { value } = order
     form.reset()
+    order.value = value
     apply()
     form.querySelector('input')!.focus()
   })
   apply()
 }
+
+// Home shows a different finding from the Stats page every day.
+const facts = [...document.querySelectorAll<HTMLElement>('[data-fact]')]
+const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60_000) / 86_400_000)
+facts.forEach((fact, n) => (fact.hidden = n !== day % facts.length))
 
 // A tile grows into its item page, and shrinks back, where the browser supports it.
 const tileFor = (address?: string | null) =>

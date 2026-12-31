@@ -1,11 +1,67 @@
 ---
-import { level, LEVELS, STATUSES, status, TYPES, years } from '../../lib/item.ts'
+import {
+  finishes,
+  issuesAverage,
+  lastFinished,
+  level,
+  LEVELS,
+  slugify,
+  STATUSES,
+  status,
+  TYPES,
+  years,
+} from '../../lib/item.ts'
+import { belongs, creators, decade, decadeName, GAPS, gapKey } from '../../lib/stats.ts'
 import Pills from '../components/Pills.astro'
 import Tile from '../components/Tile.astro'
 import Page from '../layouts/Page.astro'
-import { byTitle } from '../lib/library.ts'
+import { byTitle, worlds } from '../lib/library.ts'
+import { ranked } from '../lib/stats.ts'
 
 const allYears = [...new Set(byTitle.flatMap(years))].sort().reverse()
+const decades = [...new Set(byTitle.flatMap((e) => (e.year === undefined ? [] : decade(e.year))))]
+const people = [...new Set(Object.values(ranked).flatMap((r) => r.map((n) => n.who)))]
+const selects = [
+  {
+    name: 'creator',
+    label: 'Made by',
+    options: people
+      .sort((a, b) => a.localeCompare(b))
+      .map((who) => ({ value: slugify(who), label: who })),
+  },
+  {
+    name: 'world',
+    label: 'World',
+    options: worlds.map((w) => ({ value: slugify(w.name), label: w.name })),
+  },
+  {
+    name: 'decade',
+    label: 'Released in',
+    options: decades
+      .sort((a, b) => (parseInt(b) || 0) - (parseInt(a) || 0))
+      .map((d) => ({ value: d, label: decadeName(d) })),
+  },
+  {
+    name: 'gap',
+    label: 'Final rating of a game',
+    options: Object.entries(GAPS).map(([value, label]) => ({ value, label })),
+  },
+  {
+    name: 'again',
+    label: 'Times finished',
+    options: [{ value: 'yes', label: 'More than once' }],
+  },
+].filter((s) => s.options.length)
+// The script sorts by these numbers, biggest first unless the value starts with "-".
+const sorts = {
+  '': 'Title, A to Z',
+  rating: 'Highest rated',
+  '-rating': 'Lowest rated',
+  finished: 'Last finished',
+  released: 'Newest release',
+  '-released': 'Oldest release',
+  times: 'Most times finished',
+}
 ---
 
 <Page title="Library · me" current="library">
@@ -13,7 +69,7 @@ const allYears = [...new Set(byTitle.flatMap(years))].sort().reverse()
     <h1>Library</h1>
     <p>Everything, with a verdict where I have one.</p>
   </Fragment>
-  <form class="panel filters" data-filters aria-label="Filter the library" hidden>
+  <form class="panel filters" id="filters" data-filters aria-label="Filter the library" hidden>
     <Pills
       name="type"
       legend="Type"
@@ -53,6 +109,22 @@ const allYears = [...new Set(byTitle.flatMap(years))].sort().reverse()
         />
       </div>
     </details>
+    <details>
+      <summary class="raised">Names, worlds and more</summary>
+      <div class="selects">
+        {selects.map((s) => (
+          <label class="select">
+            {s.label}
+            <select name={s.name}>
+              <option value="">All</option>
+              {s.options.map((o) => (
+                <option value={o.value}>{o.label}</option>
+              ))}
+            </select>
+          </label>
+        ))}
+      </div>
+    </details>
     <p>
       <button type="button" class="button raised" data-reset>
         Clear filters
@@ -60,10 +132,20 @@ const allYears = [...new Set(byTitle.flatMap(years))].sort().reverse()
     </p>
   </form>
   <section aria-label="Results">
-    <div role="status">
-      <h2 class="count" data-count>
-        {byTitle.length} {byTitle.length === 1 ? 'item' : 'items'}
-      </h2>
+    <div class="results-head">
+      <div role="status">
+        <h2 class="count" data-count>
+          {byTitle.length} {byTitle.length === 1 ? 'item' : 'items'}
+        </h2>
+      </div>
+      <label class="select" data-sort hidden>
+        Sort by
+        <select name="sort" form="filters">
+          {Object.entries(sorts).map(([value, label]) => (
+            <option value={value}>{label}</option>
+          ))}
+        </select>
+      </label>
     </div>
     <div class="no-results" data-empty hidden>
       <h3>No results</h3>
@@ -78,6 +160,18 @@ const allYears = [...new Set(byTitle.flatMap(years))].sort().reverse()
           data-rating={entry.rating ? level(entry.rating).key : 'none'}
           data-favourite={entry.favourite ? 'yes' : 'no'}
           data-year={years(entry).join(' ')}
+          data-creator={creators(entry).map(slugify).join(' ')}
+          data-world={worlds
+            .filter((w) => belongs(entry, w))
+            .map((w) => slugify(w.name))
+            .join(' ')}
+          data-decade={entry.year === undefined ? '' : decade(entry.year)}
+          data-gap={gapKey(entry) ?? ''}
+          data-again={finishes(entry).length > 1 ? 'yes' : 'no'}
+          data-by-rating={entry.rating ?? issuesAverage(entry)}
+          data-by-finished={lastFinished(entry).replaceAll('-', '').padEnd(8, '0')}
+          data-by-released={entry.year}
+          data-by-times={finishes(entry).length}
         >
           <Tile entry={entry} mode="library" />
         </li>
