@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Batman",
+    "titles": ["Batman", "Batwoman", "Batgirl", "Barbara Gordon", "Catwoman", "Joker"]
+  },
+  { "name": "Superman", "titles": ["Superman", "Supergirl", "Action Comics", "Man of Steel"] },
+  { "name": "Spider-Man", "titles": ["Spider-Man", "Spider-Verse"] },
+  { "name": "Ninja Turtles", "titles": ["Ninja Turtles", "TMNT"] },
+  {
+    "name": "Homer",
+    "titles": ["Ilíada", "Odisseia", "The Odyssey", "Circe", "Song of Achilles", "Troy"]
+  },
+  { "name": "Pokémon", "titles": ["Pokémon"] },
+  { "name": "Mario", "titles": ["Mario"] },
+  { "name": "Sonic", "titles": ["Sonic"] },
+  { "name": "Star Wars", "titles": ["Star Wars", "Boba Fett", "Obi-Wan Kenobi", "Rogue One"] },
+  { "name": "Harry Potter", "titles": ["Harry Potter", "Hogwarts", "Fantastic Beasts"] }
+]
