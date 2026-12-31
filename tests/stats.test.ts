@@ -36,6 +36,8 @@ test('names need enough entries, share a joint work, and leave series out', () =
     e({ creator: 'A, B', rating: 8 }),
     e({ creator: 'A, A', rating: 6 }),
     e({ creator: 'A', rating: undefined }),
+    e({ creator: '', rating: 7 }),
+    e({ creator: '', rating: 7 }),
     e({ type: 'comic', creator: 'B', rating: 9, issues: [{ number: '1' }] }),
   ]
   assert.deepEqual(s.names(list, 2), [{ who: 'A', mean: 7, count: 2 }])

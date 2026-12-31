@@ -67,7 +67,8 @@ export const parts = (entries: Fact[]) =>
     }))
     .sort((a, b) => b.weight - a.weight)
 
-export const creators = (e: Fact) => [...new Set(e.creator?.split(', '))]
+/** Some sources name nobody: that comes as an empty text and counts as no one. */
+export const creators = (e: Fact) => [...new Set(e.creator?.split(', ').filter(Boolean))]
 
 /** Everyone with at least `min` rated entries, best average first. Series are left out: their source only names the publisher. */
 export function names(entries: Fact[], min: number) {
