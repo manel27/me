@@ -1,0 +1,26 @@
+---
+// Bars from 0 to `max`. Each one is a link to the entries it counts, with its value beside it.
+import { url } from '../lib/library.ts'
+interface Props {
+  rows: { label: string; note?: string; value: number; href: string; type?: string }[]
+  max?: number
+}
+const { rows, max = 10 } = Astro.props
+---
+
+<ul class="bars">
+  {rows.map((r) => (
+    <li>
+      <a href={url(r.href)} class={r.type && `t-${r.type}`}>
+        <span>
+          <strong>{r.label}</strong> {r.note && <small>{r.note}</small>}
+        </span>
+        <b>{r.value}</b>
+        <svg aria-hidden="true">
+          <rect class="track" width="100%" height="12" rx="4" />
+          <rect class="bar" width={`${(r.value / max) * 100}%`} height="12" rx="4" />
+        </svg>
+      </a>
+    </li>
+  ))}
+</ul>

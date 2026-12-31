@@ -5,6 +5,7 @@ import { byFinish, isOwn, level, name, open, status } from '../../lib/item.ts'
 import { type Meta } from '../../lib/sources.ts'
 import { type Entry, readAll } from '../../lib/store.ts'
 import { metaKey } from '../../lib/meta.ts'
+import { checkWorlds, type World } from '../../lib/stats.ts'
 import { SHOW_COMIC_COVERS } from '../../settings.ts'
 
 export const dataDir = process.env.ME_DATA ?? 'data'
@@ -38,6 +39,11 @@ export const byTitle = [...all].sort(
     sortTitle(a).localeCompare(sortTitle(b), 'en', { numeric: true }) ||
     (a.season ?? 0) - (b.season ?? 0),
 )
+
+const worldsFile = join(dataDir, 'worlds.json')
+export const worlds: World[] = existsSync(worldsFile)
+  ? checkWorlds(JSON.parse(readFileSync(worldsFile, 'utf8')), all)
+  : []
 
 const latest = (e: Full) => open(e)?.started ?? e.runs.at(-1)?.ended ?? ''
 const newest = [...byTitle].sort((a, b) => latest(b).localeCompare(latest(a)))

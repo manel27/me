@@ -1,0 +1,363 @@
+---
+import { average, LEVELS, name, slugify, TYPES } from '../../lib/item.ts'
+import { decadeName, round } from '../../lib/stats.ts'
+import Bars from '../components/Bars.astro'
+import Page from '../layouts/Page.astro'
+import { url } from '../lib/library.ts'
+import {
+  again,
+  compared,
+  counted,
+  dropped,
+  filmDecades,
+  findings,
+  gameYears,
+  gaps,
+  levels,
+  MIN,
+  number,
+  parts,
+  percent,
+  ranked,
+  worldStats,
+} from '../lib/stats.ts'
+
+const TOP = 5
+const LAST = 3
+const people = Object.entries(ranked).map(([title, all]) => {
+  const type = { Films: 'film', Games: 'game' }[title]
+  const rows = all.map((n) => ({
+    label: n.who,
+    note: type ? counted(n.count, type as 'film' | 'game') : `${n.count} rated`,
+    value: round(n.mean),
+    href: `library/?${type ? `type=${type}&` : ''}creator=${slugify(n.who)}`,
+    type,
+  }))
+  return { title, top: rows.slice(0, TOP), last: rows.slice(TOP).slice(-LAST) }
+})
+// The biggest disagreements, each way.
+const down = compared.filter((c) => c.key === 'lower').slice(0, 4)
+const up = compared
+  .filter((c) => c.key === 'higher')
+  .slice(-4)
+  .reverse()
+
+const peak = gameYears.reduce((m, y) => Math.max(m, y.count), 1)
+const slot = 100 / gameYears.length
+const shade = (part: number, whole: number) =>
+  part ? 1 + [0.1, 0.2, 0.35].filter((n) => part / whole >= n).length : 0
+const repeated = again.slice(0, 8)
+---
+
+<Page title="Stats · me" description="What all those ratings say about me." current="stats">
+  <Fragment slot="masthead">
+    <h1>Stats</h1>
+    <p>
+      What all those ratings say about me. Press anything in a chart to see the entries behind it.
+    </p>
+  </Fragment>
+  {findings.map((f) => (
+    <section class="panel stat" id={f.id} aria-labelledby={`h-${f.id}`}>
+      <h2 id={`h-${f.id}`}>{f.title}</h2>
+      <p class="finding">{f.text}</p>
+      {f.id === 'rate' && (
+        <>
+          <table class="heat">
+            <thead>
+              <tr>
+                <th scope="col">
+                  <span class="word">Level</span>
+                </th>
+                {levels.map((l) => (
+                  <th scope="col">
+                    <img
+                      src={url(`icons/${l.type}.svg`)}
+                      alt={TYPES[l.type].label}
+                      width="32"
+                      height="32"
+                    />
+                    <span class="word" aria-hidden="true">
+                      {TYPES[l.type].label}
+                    </span>
+                    <small>{number(l.total)}</small>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {LEVELS.map((level, i) => ({ level, i }))
+                .reverse()
+                .map(({ level, i }) => (
+                  <tr>
+                    <th scope="row">
+                      <span>
+                        <img
+                          src={url(`badges/${level.key}.svg`)}
+                          alt={level.label}
+                          width="32"
+                          height="32"
+                        />
+                        <span class="word" aria-hidden="true">
+                          {level.label}
+                        </span>
+                      </span>
+                    </th>
+                    {levels.map((l) => (
+                      <td class={`shade-${shade(l.counts[i], l.total)}`}>
+                        {l.counts[i] ? (
+                          <a
+                            href={url(`library/?type=${l.type}&rating=${level.key}`)}
+                            title={counted(l.counts[i], l.type)}
+                          >
+                            {percent(l.counts[i], l.total)}
+                          </a>
+                        ) : (
+                          '0'
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+          <p class="note">
+            Each column adds up to 100% of that type. The number under a type is how many I rated.
+          </p>
+        </>
+      )}
+      {f.id === 'average' && (
+        <>
+          <ul class="links">
+            {gaps
+              .filter((g) => g.count)
+              .map((g) => (
+                <li>
+                  <a class="button raised" href={url(`library/?gap=${g.key}`)}>
+                    {g.label}: {g.count}
+                  </a>
+                </li>
+              ))}
+          </ul>
+          <p>
+            {parts[0].label} is the score that moves with my final rating the most.{' '}
+            {parts.at(-1)!.label} is the one that moves with it the least.
+          </p>
+          <p class="key">
+            {(['average', 'final'] as const).map((k) => (
+              <span>
+                <svg width="20" height="20" aria-hidden="true">
+                  <circle class={k} cx="10" cy="10" r="7" />
+                </svg>
+                {k === 'average' ? 'Average of the scores' : 'Final rating'}
+              </span>
+            ))}
+          </p>
+          <div class="columns">
+            {[
+              { title: 'Better on paper', rows: down },
+              { title: 'Better than its scores', rows: up },
+            ]
+              .filter((g) => g.rows.length)
+              .map((g) => (
+                <div>
+                  <h3>{g.title}</h3>
+                  <ul class="bars gaps">
+                    {g.rows.map(({ entry }) => {
+                      const mean = average(entry.scores!)
+                      return (
+                        <li>
+                          <a href={url(`items/${entry.slug}/`)}>
+                            <strong>{entry.title}</strong>
+                            <span>
+                              Average {mean}, final <b>{entry.rating}</b>
+                            </span>
+                            <svg aria-hidden="true">
+                              <rect class="track" y="8" width="100%" height="4" rx="2" />
+                              <line
+                                class="span"
+                                x1={`${mean * 9.6 + 2}%`}
+                                x2={`${entry.rating! * 9.6 + 2}%`}
+                                y1="10"
+                                y2="10"
+                              />
+                              <circle class="average" cx={`${mean * 9.6 + 2}%`} cy="10" r="7" />
+                              <circle
+                                class="final"
+                                cx={`${entry.rating! * 9.6 + 2}%`}
+                                cy="10"
+                                r="8"
+                              />
+                            </svg>
+                          </a>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              ))}
+          </div>
+          <p class="note">
+            From {counted(compared.length, 'game')} with scores and a final rating. The final rating
+            is my own call and never comes from the average. Up to a quarter of a point apart counts
+            as the same.
+          </p>
+        </>
+      )}
+      {f.id === 'names' && (
+        <>
+          <div class="columns">
+            {people
+              .filter((p) => p.top.length)
+              .map((p) => (
+                <div>
+                  <h3>{p.title}</h3>
+                  <Bars rows={p.top} />
+                  {p.last.length > 0 && (
+                    <>
+                      <h3>{p.title}: the other end</h3>
+                      <Bars rows={p.last} />
+                    </>
+                  )}
+                </div>
+              ))}
+          </div>
+          <p class="note">
+            Average final rating. Counts anyone with at least {MIN.film} rated films, {MIN.game}{' '}
+            games, or {MIN.page} books or comics. Series I read issue by issue are left out.
+          </p>
+        </>
+      )}
+      {f.id === 'worlds' && (
+        <>
+          <div class="columns">
+            {worldStats.map((w) => (
+              <div class="world">
+                <h3>{w.name}</h3>
+                <Bars
+                  rows={w.media.map((m) => ({
+                    label: TYPES[m.type].label,
+                    note: `${m.count} rated`,
+                    value: round(m.mean),
+                    href: `library/?type=${m.type}&world=${slugify(w.name)}`,
+                    type: m.type,
+                  }))}
+                />
+              </div>
+            ))}
+          </div>
+          <p class="note">
+            Average final rating. A comic series I read issue by issue counts once, with the average
+            of its issues.
+          </p>
+        </>
+      )}
+      {f.id === 'years' && (
+        <>
+          <h3>Games I had on, by year</h3>
+          <svg
+            class="years"
+            role="img"
+            aria-label={`Games by year, from ${gameYears[0].year} to ${gameYears.at(-1)!.year}. The numbers are below.`}
+          >
+            {gameYears.map(({ year, count }, i) => (
+              <g>
+                <title>
+                  {year}: {counted(count, 'game')}
+                </title>
+                <rect class="hit" x={`${i * slot}%`} width={`${slot}%`} height="85%" />
+                {count > 0 && (
+                  <rect
+                    class="bar"
+                    x={`${(i + 0.2) * slot}%`}
+                    y={`${85 - (count / peak) * 72}%`}
+                    width={`${slot * 0.6}%`}
+                    height={`${(count / peak) * 72}%`}
+                    rx="3"
+                  />
+                )}
+                {count === peak && (
+                  <text
+                    class="peak"
+                    x={`${Math.min(Math.max((i + 0.5) * slot, 4), 96)}%`}
+                    y={`${82 - (count / peak) * 72}%`}
+                  >
+                    {count}
+                  </text>
+                )}
+                {year % 5 === 0 && (
+                  <text x={`${Math.min(Math.max((i + 0.5) * slot, 6), 94)}%`} y="97%">
+                    {year}
+                  </text>
+                )}
+              </g>
+            ))}
+            <line class="base" x1="0" x2="100%" y1="85%" y2="85%" />
+          </svg>
+          <details>
+            <summary class="raised">Numbers and games of each year</summary>
+            <ul class="links">
+              {gameYears
+                .filter((y) => y.count)
+                .reverse()
+                .map((y) => (
+                  <li>
+                    <a class="button raised" href={url(`library/?type=game&year=${y.year}`)}>
+                      {y.year}: {y.count}
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </details>
+          <h3>Films I rated, by the decade they came out</h3>
+          <Bars
+            rows={filmDecades.map((d) => ({
+              label: decadeName(d.key),
+              note: counted(d.count, 'film'),
+              value: round(d.mean),
+              href: `library/?type=film&decade=${d.key}`,
+              type: 'film',
+            }))}
+          />
+          <p class="note">
+            Only games are shown by year: I rarely wrote down when I saw a film. A game started one
+            year and ended in another counts in both. Decades need at least {MIN.decade} rated
+            films.
+          </p>
+        </>
+      )}
+      {f.id === 'again' && (
+        <>
+          <Bars
+            max={repeated[0].times}
+            rows={repeated.map(({ entry, times }) => ({
+              label: name(entry),
+              note: TYPES[entry.type].label,
+              value: times,
+              href: `items/${entry.slug}/`,
+              type: entry.type,
+            }))}
+          />
+          <p class="more">
+            <a class="button raised" href={url('library/?again=yes&sort=times')}>
+              See all {again.length} I finished more than once
+            </a>
+          </p>
+          {dropped.length > 0 && (
+            <>
+              <h3>And the ones I dropped</h3>
+              <ul class="links">
+                {dropped.map((d) => (
+                  <li>
+                    <a class="button raised" href={url(`library/?type=${d.type}&status=dropped`)}>
+                      {d.count} of {counted(d.total, d.type)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </>
+      )}
+    </section>
+  ))}
+</Page>

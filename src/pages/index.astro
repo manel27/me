@@ -3,6 +3,7 @@ import Tile from '../components/Tile.astro'
 import Tiles from '../components/Tiles.astro'
 import Page from '../layouts/Page.astro'
 import { favourites, inProgress, ongoing, perfect, recent, url, veryBad } from '../lib/library.ts'
+import { findings } from '../lib/stats.ts'
 ---
 
 <Page title="me" current="home">
@@ -56,6 +57,19 @@ import { favourites, inProgress, ongoing, perfect, recent, url, veryBad } from '
       class="shelf"
     />
   </section>
+  {findings.length > 0 && (
+    <section class="panel fact" aria-labelledby="h-fact">
+      <h2 id="h-fact">By the numbers</h2>
+      {findings.map((f, n) => (
+        <div data-fact hidden={n > 0}>
+          <p>{f.text}</p>
+          <a class="button raised" href={url(`stats/#${f.id}`)}>
+            See the chart
+          </a>
+        </div>
+      ))}
+    </section>
+  )}
   <section aria-labelledby="h-fav">
     <h2 id="h-fav">Favourites</h2>
     <Tiles

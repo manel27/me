@@ -17,6 +17,7 @@ const test = base.extend<{ errors: string[] }>({
 const PAGES = [
   '',
   'library/',
+  'stats/',
   'about/',
   'items/the-last-timetable/',
   'items/moss-marrow-vol-1/',
@@ -113,7 +114,7 @@ test('home starts with what is in progress, longest-running first', async ({ pag
 test('library filters combine, live in the address, and clear', async ({ page }) => {
   await page.goto('library/?rating=perfect')
   await expect(page.locator('[data-count]')).toHaveText('4 items')
-  await page.locator('label', { hasText: 'Game' }).click()
+  await page.locator('.pills label', { hasText: 'Game' }).click()
   await expect(page.locator('[data-count]')).toHaveText('1 item')
   await expect(page).toHaveURL(/type=game&rating=perfect/)
   await page.goto('library/?type=film&status=retired&year=nonsense')
@@ -122,6 +123,75 @@ test('library filters combine, live in the address, and clear', async ({ page })
   await expect(page.locator('[data-count]')).toHaveText('26 items')
   await page.goto('library/?favourite=yes')
   await expect(page.locator('[data-count]')).toHaveText('7 items')
+})
+const titles = (page: Page) =>
+  page.locator('[data-item]:visible h3').evaluateAll((all) => all.map((h) => h.textContent))
+test('library sorts, keeps the order with filters, and puts what has no value last', async ({
+  page,
+}) => {
+  await page.goto('library/')
+  const byTitle = await titles(page)
+  const sort = page.getByLabel('Sort by')
+  const numbers = (key: string) =>
+    page
+      .locator('[data-item]')
+      .evaluateAll((all, k) => all.map((e) => (e as HTMLElement).dataset[k]), key)
+  for (const [value, key, up] of [
+    ['rating', 'byRating', false],
+    ['-rating', 'byRating', true],
+    ['finished', 'byFinished', false],
+    ['released', 'byReleased', false],
+    ['-released', 'byReleased', true],
+    ['times', 'byTimes', false],
+  ] as const) {
+    await sort.selectOption(value)
+    const got = await numbers(key)
+    const known = got.filter((n) => n !== undefined).map(Number)
+    expect(known, value).toEqual([...known].sort((a, b) => (up ? a - b : b - a)))
+    expect(
+      got.slice(known.length).every((n) => n === undefined),
+      value,
+    ).toBe(true)
+  }
+  await page.goto('library/?type=film&sort=-released')
+  await expect(sort).toHaveValue('-released')
+  await page.getByRole('button', { name: 'Clear filters' }).click()
+  await expect(page).toHaveURL(/\?sort=-released$/)
+  await sort.selectOption('')
+  expect(await titles(page)).toEqual(byTitle)
+  await expect(page).toHaveURL(/library\/$/)
+})
+test('every number on the stats page opens as many entries', async ({ page }) => {
+  await page.goto('stats/')
+  await expect(page.locator('.stat')).toHaveCount(6)
+  const cells = await page
+    .locator('.heat td a')
+    .evaluateAll((all) =>
+      all.map((a) => [(a as HTMLAnchorElement).href, parseInt((a as HTMLElement).title)] as const),
+    )
+  const pills = await page
+    .locator('#average .links a, #years .links a')
+    .evaluateAll((all) =>
+      all.map((a) => [(a as HTMLAnchorElement).href, +a.textContent!.split(':')[1]] as const),
+    )
+  expect(pills.length).toBeGreaterThan(3)
+  for (const [href, count] of [...cells.slice(0, 6), ...pills.slice(0, 6)]) {
+    await page.goto(href)
+    await expect(page.locator('[data-count]'), href).toHaveText(new RegExp(`^${count} item`))
+  }
+  await page.goto('library/?world=the-sea')
+  await expect(page.locator('[data-count]')).toHaveText('4 items')
+  await expect(page.getByLabel('World')).toBeVisible()
+})
+test('home shows one finding, another one the next day', async ({ page }) => {
+  const seen = new Set<string>()
+  for (const day of ['2027-01-01T12:00:00', '2027-01-02T12:00:00']) {
+    await page.clock.setFixedTime(new Date(day))
+    await page.goto('')
+    await expect(page.locator('[data-fact]:visible')).toHaveCount(1)
+    seen.add(await page.locator('[data-fact]:visible p').innerText())
+  }
+  expect(seen.size).toBe(2)
 })
 test('a cover that fails to load becomes our own tile', async ({ page, errors }) => {
   await page.route('**/sample-covers/the-tinsel-heist.svg', (r) => r.abort())
