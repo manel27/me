@@ -229,6 +229,18 @@ test('a series shows its issues, their ratings and average', async ({ page }) =>
   await expect(page.locator('.facts')).toContainText('12 issues read')
   await expect(page.locator('.facts')).not.toContainText('Times finished')
 })
+test('each issue shows its cover, and its own review when it has one', async ({ page }) => {
+  await page.goto('items/sergeant-soup/')
+  await expect(page.locator('.issue-cover img[data-cover]')).toHaveCount(11)
+  await expect(page.locator('.issue-cover .nocover:visible')).toHaveText('#5')
+  const seven = page.locator('.issues li', { has: page.getByRole('heading', { name: '#7' }) })
+  await expect(seven).toContainText('Perfect · 10')
+  await expect(seven).toContainText('The one with the ladle')
+  const spoiler = page.getByText('The soup was the narrator')
+  await expect(spoiler).toBeHidden()
+  await page.getByText('This review has spoilers').click()
+  await expect(spoiler).toBeVisible()
+})
 test('a finished game that is still played shows both', async ({ page }) => {
   await page.goto('items/pebble-parish/')
   await expect(page.locator('.facts')).toContainText('Ongoing · finished')

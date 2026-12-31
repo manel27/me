@@ -1,7 +1,7 @@
 // Looks things up at TMDB, IGDB, Open Library and Comic Vine. Runs on the PC and in GitHub Actions,
 // never in the browser: it needs the private keys.
 import { AUTHORS } from '../settings.ts'
-import { type Item, type Type } from './item.ts'
+import { type Issue, type Item, type Type } from './item.ts'
 
 export interface Match {
   id: string
@@ -17,6 +17,8 @@ export interface Meta {
   year?: number
   cover?: string
   url: string
+  /** Comic series: the cover of each issue that was read, or null when there is none. */
+  issueCovers?: Record<string, string | null>
 }
 
 export const SOURCES: Record<Type, { name: string; url: string }> = {
@@ -116,6 +118,27 @@ async function vine(path: string, params: Record<string, string>): Promise<any> 
   return data.results
 }
 
+/** The covers of these issues of a series. */
+async function issueCovers(series: string, issues: Issue[]) {
+  const covers: Record<string, string | null> = {}
+  for (const i of issues) covers[i.number] = null
+  for (const i of issues.filter((i) => i.id))
+    covers[i.number] =
+      (await vine(`issue/${i.id}`, { field_list: 'image' })).image?.small_url ?? null
+  const missing = new Set(issues.filter((i) => !i.id).map((i) => i.number))
+  // A hundred at a time is the most it gives, and some series are longer.
+  for (let offset = 0; missing.size; offset += 100) {
+    const page: any[] = await vine('issues', {
+      filter: `volume:${series.slice(5)}`,
+      field_list: 'issue_number,image',
+      offset: String(offset),
+    })
+    for (const r of page)
+      if (missing.delete(r.issue_number)) covers[r.issue_number] = r.image?.small_url ?? null
+    if (page.length < 100) break
+  }
+  return covers
+}
 const libraryTurn = gate(350)
 const library = async (q: string, limit: number) => {
   const url = new URL('https://openlibrary.org/search.json')
@@ -282,7 +305,7 @@ export async function fromLink(
 
 /** The title and details of one exact item. */
 export async function lookup(
-  item: Pick<Item, 'type' | 'id' | 'season'>,
+  item: Pick<Item, 'type' | 'id' | 'season' | 'issues'>,
 ): Promise<Meta & { title: string }> {
   const { type, id, season } = item
   switch (type) {
@@ -364,6 +387,7 @@ export async function lookup(
         year: issue ? year(r.cover_date) : Number(r.start_year) || undefined,
         cover: r.image?.medium_url,
         url: r.site_detail_url,
+        ...(item.issues && !issue && { issueCovers: await issueCovers(id, item.issues) }),
       }
     }
   }

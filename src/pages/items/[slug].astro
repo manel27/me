@@ -18,6 +18,7 @@ import { SOURCES } from '../../../lib/sources.ts'
 import Chip from '../../components/Chip.astro'
 import Cover from '../../components/Cover.astro'
 import Rating from '../../components/Rating.astro'
+import Words, { paragraphs } from '../../components/Words.astro'
 import Page from '../../layouts/Page.astro'
 import { all, byTitle, type Full, url } from '../../lib/library.ts'
 
@@ -31,10 +32,6 @@ const started = open(entry)?.started
 const others = byTitle.filter(
   (e) => e.type === 'tv' && entry.type === 'tv' && e.id === entry.id && e !== entry,
 )
-const paragraphs = entry.review
-  ?.split(/\n\s*\n/)
-  .map((p) => p.trim())
-  .filter(Boolean)
 const scores = (Object.keys(PARTS) as (keyof typeof PARTS)[]).flatMap((k) => {
   const n = entry.scores?.[k]
   return n === undefined ? [] : [{ label: PARTS[k], n }]
@@ -42,7 +39,7 @@ const scores = (Object.keys(PARTS) as (keyof typeof PARTS)[]).flatMap((k) => {
 const issues = issuesAverage(entry)
 const rated = entry.issues?.filter((i) => i.rating).length
 const verdict = entry.rating ? `${level(entry.rating).label} · ${entry.rating}. ` : ''
-const summary = verdict + ((!entry.spoilers && paragraphs?.[0]) || '')
+const summary = verdict + ((!entry.spoilers && entry.review && paragraphs(entry.review)[0]) || '')
 ---
 
 <Page
@@ -61,15 +58,8 @@ const summary = verdict + ((!entry.spoilers && paragraphs?.[0]) || '')
       {(entry.rating || !entry.issues) && <Rating rating={entry.rating} big />}
       {entry.favourite && <p class="fav">♥ Favourite</p>}
       <div class="prose">
-        {entry.spoilers ? (
-          <details>
-            <summary class="button raised">This review has spoilers: show or hide</summary>
-            {paragraphs?.map((p) => (
-              <p>{p}</p>
-            ))}
-          </details>
-        ) : paragraphs ? (
-          paragraphs.map((p) => <p>{p}</p>)
+        {entry.review ? (
+          <Words text={entry.review} spoilers={entry.spoilers} />
         ) : (
           !scores.length && !entry.issues && <p>No review for this one.</p>
         )}
@@ -105,24 +95,36 @@ const summary = verdict + ((!entry.spoilers && paragraphs?.[0]) || '')
             </p>
           )}
           <ul>
-            {entry.issues.map((i) => (
-              <li>
-                <strong>{/^\d/.test(i.number) ? `#${i.number}` : i.number}</strong>
-                {i.rating ? (
-                  <span>
-                    <img
-                      src={url(`badges/${level(i.rating).key}.svg`)}
-                      alt={level(i.rating).label}
-                      width="28"
-                      height="28"
-                    />
-                    {i.rating}
-                  </span>
-                ) : (
-                  <span>Not rated</span>
-                )}
-              </li>
-            ))}
+            {entry.issues.map((i) => {
+              const label = /^\d/.test(i.number) ? `#${i.number}` : i.number
+              return (
+                <li class:list={{ reviewed: i.review }}>
+                  <div class="issue-cover">
+                    {i.cover && (
+                      <img
+                        data-cover
+                        src={i.cover}
+                        alt=""
+                        width="320"
+                        height="480"
+                        loading="lazy"
+                        decoding="async"
+                        referrerpolicy="no-referrer"
+                      />
+                    )}
+                    <span class="nocover" hidden={Boolean(i.cover)} aria-hidden="true">
+                      <img src={url('icons/comic.svg')} alt="" width="64" height="64" />
+                      <span>{label}</span>
+                    </span>
+                  </div>
+                  <div class="issue-text">
+                    <h3>{label}</h3>
+                    <Rating rating={i.rating} />
+                    {i.review && <Words text={i.review} spoilers={i.spoilers} />}
+                  </div>
+                </li>
+              )
+            })}
           </ul>
         </section>
       )}

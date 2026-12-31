@@ -27,13 +27,16 @@ export async function refresh(
     const key = metaKey(item)
     const old = cache[key]
     const age = old ? (now - Date.parse(old.fetched)) / DAY : Infinity
-    if (old && age < REFRESH_DAYS) {
+    // A series that got a new issue needs its cover too.
+    const complete = item.issues?.every((i) => i.number in (old?.issueCovers ?? {})) ?? true
+    if (old && complete && age < REFRESH_DAYS) {
       out[key] = old
       return
     }
     try {
-      const { creator, year, cover, url } = await look(item)
-      out[key] = { creator, year, cover, url, fetched: new Date(now).toISOString() }
+      const { creator, year, cover, url, issueCovers } = await look(item)
+      const fetched = new Date(now).toISOString()
+      out[key] = { creator, year, cover, url, issueCovers, fetched }
     } catch (e) {
       const why = `${name(item)}: ${(e as Error).message}`
       if (old && age < MAX_DAYS) {

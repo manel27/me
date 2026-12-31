@@ -914,27 +914,52 @@ button.button {
 }
 .issues ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
-  gap: var(--s2);
+  grid-template-columns: repeat(auto-fill, minmax(min(45%, 140px), 1fr));
+  gap: var(--s5) var(--s4);
   margin: var(--s4) 0 0;
   padding: 0;
   list-style: none;
 }
 .issues li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s1) var(--s2);
-  padding: var(--s2) var(--s3);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  min-width: 0;
 }
-.issues li span {
-  display: inline-flex;
-  align-items: center;
+.issue-cover {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 2 / 3;
+}
+.issue-cover > img {
+  width: auto;
+  max-height: 100%;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.issue-cover > .nocover {
+  width: 100%;
+}
+.issue-text {
+  display: grid;
   gap: var(--s1);
-  font-size: var(--text-s);
+  justify-items: start;
+  margin-top: var(--s2);
+}
+.issue-text p {
+  margin: var(--s2) 0 0;
+  max-width: 60ch;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+/* An issue I wrote about gets a row to itself: cover on one side, words on the other. */
+.issues .reviewed {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: clamp(80px, 28%, 140px) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s4);
+}
+.reviewed .issue-text {
+  margin-top: 0;
 }
 .facts {
   grid-area: facts;

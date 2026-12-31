@@ -57,6 +57,11 @@ export interface Details {
 export interface Issue {
   number: string
   rating?: number
+  review?: string
+  /** This review gives the plot away. */
+  spoilers?: boolean
+  /** Its own Comic Vine id, "4000-…", when it isn't filed under the series, like most annuals. */
+  id?: string
 }
 
 export interface Item {
@@ -179,10 +184,15 @@ export function problems(item: Item, now = today()): string[] {
         (i) =>
           typeof i?.number === 'string' &&
           i.number.trim() &&
-          (i.rating === undefined || isScore(i.rating, 1)),
+          (i.rating === undefined || isScore(i.rating, 1)) &&
+          (i.review === undefined || (typeof i.review === 'string' && i.review.trim())) &&
+          (!i.spoilers || i.review) &&
+          (i.id === undefined || /^4000-\d+$/.test(i.id)),
       )
     )
-      out.push('Issues need a number each, once, and a rating from 1 to 10 if there is one.')
+      out.push(
+        'Issues need a number each, once. A rating from 1 to 10, a review and a Comic Vine id are optional.',
+      )
   }
   if (!Array.isArray(item.runs) || (!item.runs.length && !item.issues))
     return [...out, 'There is no start or finish.']
